@@ -1,4 +1,5 @@
 import type { User } from "@prisma/client";
+import { getAddress } from "viem";
 import { db } from "./db";
 import { publicClient } from "./identity";
 import { ADDR } from "./chain";
@@ -174,6 +175,36 @@ export async function progressFor(user: User, startSec: number, endSec: number) 
   const done = required.map((d) => have.has(d));
   const frozen = required.map((d) => have.get(d) === true);
   return { required, done, frozen, completed: done.filter(Boolean).length };
+}
+
+/** Anonymous: no wallet or username ever leaves this function, just counts. "Still in" means every required
+ *  date before the learner's own local today is done (a lesson, or a Mercy day freeze) - today itself is
+ *  never held against anyone, same as the personal progress view. `perDay[i]` is how many of everyone
+ *  staked completed required day i, so a rough day shows up as a dip instead of being buried in one number.
+ *  One batched read for every staker, not one query each, so this stays cheap for a large challenge. */
+export async function stillInBoard(id: number, startSec: number, endSec: number) {
+  const stakers = await stakersOf(id);
+  if (stakers.size === 0) return { total: 0, stillIn: 0, perDay: [] as number[] };
+
+  const users = await db.user.findMany({ where: { wallet: { in: [...stakers].map(getAddress) } }, select: { id: true, timezone: true } });
+  const perUser = users.map((u) => ({ id: u.id, required: requiredDates(startSec, endSec, u.timezone), today: localDate(new Date(), u.timezone) }));
+  const allDates = [...new Set(perUser.flatMap((u) => u.required))];
+  const rows = await db.streakDay.findMany({ where: { userId: { in: users.map((u) => u.id) }, date: { in: allDates } }, select: { userId: true, date: true } });
+  const haveByUser = new Map<string, Set<string>>();
+  for (const r of rows) (haveByUser.get(r.userId) ?? haveByUser.set(r.userId, new Set()).get(r.userId)!).add(r.date);
+
+  const days = perUser[0]?.required.length ?? 0;
+  const perDay = new Array(days).fill(0);
+  let stillIn = 0;
+  for (const u of perUser) {
+    const have = haveByUser.get(u.id) ?? new Set<string>();
+    const done = u.required.map((d) => have.has(d));
+    done.forEach((d, i) => { if (d) perDay[i]++; });
+    const pastIdx = u.required.findIndex((d) => d >= u.today);
+    const upToYesterday = pastIdx === -1 ? done : done.slice(0, pastIdx);
+    if (upToYesterday.every(Boolean)) stillIn++;
+  }
+  return { total: perUser.length, stillIn, perDay };
 }
 
 export async function mirrorCohort(c: { id: number; start: number; end: number; min: string; max: string; settled: boolean; voided?: boolean }) {

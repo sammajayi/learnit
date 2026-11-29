@@ -1,5 +1,5 @@
 import { requireUser, authFail } from "../auth";
-import { readCohort, memberCount, myState, progressFor } from "../cohorts";
+import { readCohort, memberCount, myState, progressFor, stillInBoard } from "../cohorts";
 
 export async function GET(req: Request, { params }: { params: { id: string } }) {
   try {
@@ -9,6 +9,12 @@ export async function GET(req: Request, { params }: { params: { id: string } }) 
     const c = await readCohort(id);
     if (!c) return Response.json({ error: "Not found" }, { status: 404 });
     const mine = await myState(id, user);
-    return Response.json({ ...c, members: await memberCount(id), mine, progress: await progressFor(user, c.start, c.end) });
+    const staked = !!mine && BigInt(mine.stake) > 0n;
+    const now = Date.now() / 1000;
+    const running = now >= c.start + 86400 && now < c.end;
+    return Response.json({
+      ...c, members: await memberCount(id), mine, progress: await progressFor(user, c.start, c.end),
+      stillIn: staked && running ? await stillInBoard(id, c.start, c.end) : null,
+    });
   } catch (e) { return authFail(e); }
 }

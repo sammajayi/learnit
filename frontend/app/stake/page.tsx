@@ -21,6 +21,7 @@ type Cohort = {
   id: number; start: number; end: number; min: string; max: string; pot: string; settled: boolean; voided: boolean; resultsFinal: boolean; bonusBps: number; voidableAt: number | null; joinable: boolean; members: number | null;
   mine: { stake: string; finished: boolean; withdrawn: boolean; payout: string } | null;
   progress: { required: string[]; done: boolean[]; frozen: boolean[]; completed: number } | null;
+  stillIn: { total: number; stillIn: number; perDay: number[] } | null;
 };
 type Step = null | "checking" | "approve" | "stake" | "withdraw" | "cancel";
 
@@ -311,6 +312,24 @@ export default function Stake() {
                       if (i < 0) return null;
                       return <p className="mt-4 text-sm text-ink-2">{c.progress.done[i] ? "Done today." : "Finish a lesson today."}</p>;
                     })()}
+                    {/* Anonymous: everyone staked in this challenge, as numbers only, never a name. */}
+                    {c.stillIn && (
+                      <div className="mt-5 border-t border-line pt-4">
+                        <p className="text-sm text-muted">
+                          <span className="tabular font-semibold text-ink">{c.stillIn.stillIn}</span> of <span className="tabular font-semibold text-ink">{c.stillIn.total}</span> still in
+                        </p>
+                        <div className="mt-2 flex items-end gap-1" style={{ height: 28 }} aria-hidden>
+                          {c.stillIn.perDay.map((n, i) => (
+                            <span key={i} className="flex h-full flex-1 flex-col justify-end overflow-hidden rounded-sm bg-sunken">
+                              <span className="w-full bg-sage-600" style={{ height: `${c.stillIn!.total ? Math.round((n / c.stillIn!.total) * 100) : 0}%` }} />
+                            </span>
+                          ))}
+                        </div>
+                        <p className="sr-only">
+                          Day by day, how many of everyone staked completed that day: {c.stillIn.perDay.map((n, i) => `day ${i + 1}, ${n} of ${c.stillIn!.total}`).join("; ")}.
+                        </p>
+                      </div>
+                    )}
                   </div>
                 )}
 
