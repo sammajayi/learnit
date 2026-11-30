@@ -1,6 +1,6 @@
 import { requireUser, authFail } from "../auth";
 import { db } from "../db";
-import { listCohortIds, readCohort, memberCount, myState, progressFor, mirrorCohort, cohortSpans, joinableByLength } from "../cohorts";
+import { listCohortIds, readCohort, memberCount, myState, progressFor, stillInBoard, mirrorCohort, cohortSpans, joinableByLength } from "../cohorts";
 import { topUpStakeEvents } from "../stakeIndex";
 
 /** Cohorts that ended longer ago than this drop off the list unless a payout is still waiting. */
@@ -40,8 +40,13 @@ export async function GET(req: Request) {
       const c = await readCohort(id);
       if (!c) return null;
       await mirrorCohort(c);
-      const [members, progress] = await Promise.all([memberCount(id), staked ? progressFor(user, c.start, c.end) : Promise.resolve(null)]);
-      return { ...c, joinable, members, mine, progress };
+      const running = now >= span.start + 86400 && now < span.end; // the join window is over, this is not shown while people are still joining
+      const [members, progress, stillIn] = await Promise.all([
+        memberCount(id),
+        staked ? progressFor(user, c.start, c.end) : Promise.resolve(null),
+        staked && running ? stillInBoard(id, c.start, c.end) : Promise.resolve(null),
+      ]);
+      return { ...c, joinable, members, mine, progress, stillIn };
     }));
     const list = rows.filter((r): r is NonNullable<typeof r> => r !== null);
     const isIn = (x: (typeof list)[number]) => !!x.mine && BigInt(x.mine.stake) > 0n;
