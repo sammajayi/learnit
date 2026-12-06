@@ -19,6 +19,7 @@ import { ReminderPrompt } from "./ReminderPrompt";
 import { VoteCard } from "./VoteCard";
 import { InviteCard } from "./InviteCard";
 import { VotePrompt } from "./VotePrompt";
+import { LessonPrompt } from "./LessonPrompt";
 import { StatusChips } from "./StatusChips";
 import { fmtWait, useProjectedLives, useSecondsUntil } from "./Lives";
 import { Flag } from "./Flag";
@@ -80,6 +81,7 @@ export function Home() {
         </div>
       </div>
       {me && <VotePrompt />}
+      {me && <LessonPrompt />}
     </AppShell>
   );
 }
