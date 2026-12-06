@@ -19,6 +19,8 @@ import { GoalPrompt } from "./GoalPrompt";
 import { VerifyCard } from "./VerifyCard";
 import { playBeat, playCorrect, playFinish, playFlame, playTap, playTile, playWrong, soundEnabled, setSoundEnabled } from "@/lib/sounds";
 import { ClockMark, FlameMark } from "./FinishIcons";
+import { accuracyOf, dropPack, gradeLocal, isOnline, packFor, queueResult, storedPacks, toPlayable, type Pack } from "@/lib/offline";
+import { PACKS_REFRESH } from "./OfflineSync";
 
 type Loaded = { id: string; title: string; speechLang: string; token: string; lives?: LivesInfo; intro?: { target: string; english: string }[]; tip?: { title: string; body: string } | null; /** How many of the first questions are a review of earlier words. The new-words card comes after them. */ review?: number; exercises: PublicExercise[] };
 type Pair = { target: string; english: string };
@@ -49,6 +51,11 @@ export function LessonPlayer({ id, onDone }: { id: string; onDone?: (r: Result) 
   const missed = useRef<number[]>([]);
   const firstRef = useRef<Record<string, Ans>>({}); // mirrors `first` so submit never reads a stale value
   const [introSeen, setIntroSeen] = useState(false);
+  // Offline: the lesson came from the device and is graded there. `queued` is set once its answers are waiting to be sent.
+  const [offline, setOffline] = useState(false);
+  const [queued, setQueued] = useState<{ accuracy: number; durationS: number } | null>(null);
+  const packRef = useRef<Pack | null>(null);
+  const startedMs = useRef(Date.now());
   const [round, setRound] = useState(1); // 2 and up: retrying missed exercises
   /** Questions right in a row, first try or retry. A miss resets it. */
   const [combo, setCombo] = useState(0);
@@ -64,15 +71,30 @@ export function LessonPlayer({ id, onDone }: { id: string; onDone?: (r: Result) 
   const base = isCheckpoint(id) ? `/api/checkpoints/${id}` : `/api/lessons/${id}`;
 
   useEffect(() => {
+    startedMs.current = Date.now();
+    /** Plays the downloaded copy of this lesson, if there is one. Checkpoints are exams and are never kept offline. */
+    const fromDevice = () => {
+      const p = isCheckpoint(id) ? null : packFor(id);
+      if (!p) return false;
+      packRef.current = p; setOffline(true);
+      const d: Loaded = { id: p.id, title: p.title, speechLang: p.speechLang, token: p.token, intro: p.intro, tip: p.tip, review: p.review, exercises: p.exercises.map(toPlayable) };
+      setData(d); setQueue(d.exercises.map((_, i) => i));
+      preloadSpeech([...d.intro!.map((w) => w.target), ...d.exercises.flatMap((e) => (e.type === "mc" && e.speak ? [e.speak] : []))], d.speechLang);
+      return true;
+    };
+    if (!isOnline() && fromDevice()) return;
     api<Loaded>(base).then((d) => {
+      packRef.current = null; setOffline(false);
       setData(d); setQueue(d.exercises.map((_, i) => i)); setLivesInfo(livesOn ? d.lives ?? null : null);
       preloadSpeech([...(d.intro ?? []).map((w) => w.target), ...d.exercises.flatMap((e) => (e.type === "mc" && e.speak ? [e.speak] : []))], d.speechLang);
     }).catch((e) => {
+      // Not an answer from our server, so there is no connection: fall back to the downloaded lesson.
+      if (!(e instanceof ApiError) && fromDevice()) return;
       if (e instanceof ApiError && e.body.code === "no-lives") setGate(e.body.lives as LivesInfo);
       else if (e instanceof ApiError && e.body.code === "not-verified") setNeedVerify(true);
-      else setErr(e.message);
+      else setErr(e instanceof ApiError ? e.message : "You are offline and this lesson is not saved on your phone. Open the app with a connection once to download the next lessons.");
     });
-  }, [api, base, livesOn, loadKey]);
+  }, [api, base, livesOn, loadKey, id]);
 
   const ex = data && queue[pos] !== undefined ? data.exercises[queue[pos]] : null;
   // The new-words card comes after the review of earlier words, so it waits until the first pass reaches the lesson's own questions.
@@ -89,6 +111,17 @@ export function LessonPlayer({ id, onDone }: { id: string; onDone?: (r: Result) 
   const check = useCallback(async () => {
     if (!data || !ex || cur === null) return;
     playTap(); // inside the press, so the browser allows audio
+    if (offline && packRef.current) {
+      const full = packRef.current.exercises.find((e) => e.id === ex.id);
+      if (full) {
+        const g = gradeLocal(full, cur);
+        if (g.correct) { playCorrect(combo + 1); setCombo(combo + 1); } else { playWrong(); setCombo(0); }
+        record(ex.id, cur);
+        if (!g.correct && !missed.current.includes(queue[pos])) missed.current.push(queue[pos]);
+        setFb({ correct: g.correct, answer: g.answer });
+        return;
+      }
+    }
     setBusy(true);
     try {
       // Plain fetch: this endpoint needs no login token, only the signed start token, so it skips the auth round trip.
@@ -101,15 +134,23 @@ export function LessonPlayer({ id, onDone }: { id: string; onDone?: (r: Result) 
       if (r.lives) { setLivesInfo(r.lives); void qc.invalidateQueries({ queryKey: ["today"] }); }
       setFb(r);
     } catch (e) { setErr(e instanceof Error ? e.message : "We could not check that answer. Try again."); } finally { setBusy(false); }
-  }, [data, ex, cur, queue, pos, record, qc, combo]);
+  }, [data, ex, cur, queue, pos, record, qc, combo, offline]);
 
   const submit = useCallback(async (answers: Record<string, Ans>) => {
     if (!data) return;
+    if (offline && packRef.current) {
+      // No connection: keep the answers on the phone. The server grades them for real when they are sent.
+      const durationS = Math.round((Date.now() - startedMs.current) / 1000);
+      queueResult({ id: data.id, token: data.token, answers, elapsedS: durationS, at: Date.now() });
+      setQueued({ accuracy: accuracyOf(packRef.current, answers), durationS });
+      dropPack(data.id);
+      return;
+    }
     setErr(null); setSubmitState("sending");
     const send = () => api<Result>(`${base}/submit`, { method: "POST", body: JSON.stringify({ token: data.token, answers }) });
     // Worth one quiet retry: the server or the connection failed, not the answers.
     const transient = (e: unknown) => !(e instanceof ApiError) || e.status >= 500;
-    const refresh = () => { for (const key of ["today", "me", "leaderboard", "cohorts", "vouchers"]) void qc.invalidateQueries({ queryKey: [key] }); };
+    const refresh = () => { for (const key of ["today", "me", "leaderboard", "cohorts", "vouchers"]) void qc.invalidateQueries({ queryKey: [key] }); window.dispatchEvent(new Event(PACKS_REFRESH)); };
     try {
       let r: Result;
       try { r = await send(); }
@@ -123,7 +164,7 @@ export function LessonPlayer({ id, onDone }: { id: string; onDone?: (r: Result) 
       setSubmitState("retry");
       setErr(e instanceof ApiError && e.status < 500 ? e.message : "We could not save your lesson just now. Your answers are kept, so try again.");
     }
-  }, [api, qc, data, base, onDone]);
+  }, [api, qc, data, base, onDone, offline]);
 
   const next = useCallback(() => {
     if (!data) return;
@@ -144,7 +185,7 @@ export function LessonPlayer({ id, onDone }: { id: string; onDone?: (r: Result) 
     if (mistake) setCombo(0);
     if (mistake && !missed.current.includes(queue[pos])) missed.current.push(queue[pos]);
     // A match is judged on the device, so tell the server. It costs one life however many pairs were wrong.
-    if (mistake && livesOn) {
+    if (mistake && livesOn && !offline) {
       const left = Math.max(0, lives - 1);
       setLivesInfo((p) => (p ? { ...p, lives: left } : p));
       const told = api<{ lives: LivesInfo }>("/api/lives/lose", { method: "POST", body: "{}" })
@@ -187,6 +228,7 @@ export function LessonPlayer({ id, onDone }: { id: string; onDone?: (r: Result) 
     </main>
   );
   if (!data) return <LessonSkeleton />;
+  if (queued) return <QueuedResults accuracy={queued.accuracy} durationS={queued.durationS} />;
   if (result) return <Results r={result} id={id} />;
   if (introDue && data.intro) return <Intro words={data.intro} tip={data.tip} lang={data.speechLang} title={data.title} lives={livesOn ? livesInfo : null} onStart={() => setIntroSeen(true)} />;
   if (!ex) return <LessonSkeleton label="Submitting your answers" />;
@@ -669,6 +711,26 @@ function OutOfLives({ info, onReady }: { info: LivesInfo; onReady: () => void })
           </div>
         </Card>
       </motion.div>
+    </main>
+  );
+}
+
+
+/** Shown after a lesson played with no connection. The real result, streak and any reward come once it is sent. */
+function QueuedResults({ accuracy, durationS }: { accuracy: number; durationS: number }) {
+  const next = storedPacks()[0];
+  const pct = Math.round(accuracy * 100);
+  return (
+    <main className="mx-auto grid min-h-[100dvh] max-w-md content-center gap-6 px-5 py-10 text-center">
+      <div className="mx-auto"><ProgressRing value={accuracy} size={150} stroke={9} tone="sage" label={`${pct}% accuracy`}><span className="tabular text-4xl font-semibold leading-none tracking-[-0.04em] text-ink">{pct}%</span></ProgressRing></div>
+      <div>
+        <h1 className="text-2xl font-semibold tracking-[-0.02em] text-ink">Lesson done</h1>
+        <p className="mt-2 text-ink-2">Saved on your phone. It counts toward your streak and rewards as soon as you are back online. {fmtTime(durationS)} taken.</p>
+      </div>
+      <div className="grid gap-3">
+        {next && <ButtonLink href={`/learn/${next.id}`} size="lg" iconRight={ArrowRight}>Next lesson</ButtonLink>}
+        <ButtonLink href="/learn" variant={next ? "ghost" : "primary"} size="md">Back to your path</ButtonLink>
+      </div>
     </main>
   );
 }

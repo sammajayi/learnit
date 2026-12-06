@@ -86,3 +86,10 @@ export function lessonExercises(lesson: Lesson, seed: number): { exercises: Exer
   const review = reviewFor(lesson.id, seed);
   return { exercises: [...review, ...lesson.exercises], review: review.length };
 }
+
+/** The lessons a learner can take next without a connection: the first few unfinished ones in their current unit. Checkpoints are exams and never go offline. */
+export const OFFLINE_PACK_SIZE = 3;
+export function offlineLessonsFor(course: Lang, passedIds: Set<string>) {
+  const unit = currentUnitFor(course, passedIds);
+  return { unit, lessons: unit.lessons.filter((l) => !passedIds.has(l.id)).slice(0, OFFLINE_PACK_SIZE) };
+}

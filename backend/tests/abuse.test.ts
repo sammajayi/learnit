@@ -33,3 +33,24 @@ describe("detectAnomaly", () => {
     expect(detectAnomaly([at(150, 0.9, 0), at(MIN + 70, 0.9, 60), at(170, 0.9, 200)])).toBeNull();
   });
 });
+
+import { detectOfflineAnomaly, offlineDuration } from "../src/abuse";
+describe("offline lessons", () => {
+  it("flags a perfect lesson finished faster than anyone can read it", () => {
+    expect(detectOfflineAnomaly(10, 9, 1)).toBe("offline-too-fast");
+  });
+  it("accepts a quick but human lesson, and a slow one", () => {
+    expect(detectOfflineAnomaly(40, 9, 1)).toBeNull();
+    expect(detectOfflineAnomaly(300, 9, 1)).toBeNull();
+  });
+  it("does not flag a fast lesson with misses", () => {
+    expect(detectOfflineAnomaly(10, 9, 0.6)).toBeNull();
+  });
+  it("counts the reported time, capped by the time since download and an hour", () => {
+    expect(offlineDuration(90, 5000)).toBe(90);
+    expect(offlineDuration(90, 30)).toBe(30);
+    expect(offlineDuration(99999, 999999)).toBe(3600);
+    expect(offlineDuration("fast", 100)).toBe(0);
+    expect(offlineDuration(-5, 100)).toBe(0);
+  });
+});

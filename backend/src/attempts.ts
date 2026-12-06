@@ -4,7 +4,7 @@ import { db } from "./db";
 import { readStart, type Start } from "./token";
 import { gradeAll, outcomeFor, type Answer } from "./grading";
 import { localDate, streakCount, freezeGapDate, FREEZE_MILESTONE_DAYS, FREEZE_CAP } from "./streak";
-import { detectAnomaly } from "./abuse";
+import { detectAnomaly, detectOfflineAnomaly, offlineDuration } from "./abuse";
 import { ensureMembership } from "./leagues";
 
 export async function streakFor(user: User) {
@@ -29,12 +29,15 @@ export class SubmitError extends Error { constructor(m: string, public status = 
 export async function submitAttempt(opts: {
   user: User; kind: "lesson" | "checkpoint"; targetId: string; token: string;
   answers: Record<string, Answer>; exercises: (start: Start) => Exercise[];
+  /** Seconds the device says an offline lesson took. Ignored for a lesson the server timed itself. */
+  elapsedS?: number;
 }) {
   const start = readStart(opts.token);
   if (!start || start.userId !== opts.user.id || start.kind !== opts.kind || start.targetId !== opts.targetId) throw new SubmitError("This lesson session has expired. Start the lesson again.");
   const now = Date.now();
-  if (now - start.startedAt > 6 * 3600_000) throw new SubmitError("This attempt expired. Start again.");
-  const durationS = Math.floor((now - start.startedAt) / 1000);
+  // An offline lesson is downloaded ahead and may be played days later, so it lives longer and reports its own time.
+  if (now - start.startedAt > (start.offline ? 7 * 86400_000 : 6 * 3600_000)) throw new SubmitError("This attempt expired. Start again.");
+  const durationS = start.offline ? offlineDuration(opts.elapsedS, (now - start.startedAt) / 1000) : Math.floor((now - start.startedAt) / 1000);
   const exercises = opts.exercises(start);
   // Finishing means every question was answered. Without this an empty request would count as a finished lesson.
   if (!exercises.every((e) => e.id in opts.answers)) throw new SubmitError("Answer every question to finish.");
@@ -64,7 +67,8 @@ export async function submitAttempt(opts: {
       ensureMembership(opts.user.id).catch((e) => console.error("league membership", e)),
     ]);
     newDay = created.count > 0;
-    const flag = detectAnomaly(recent);
+    // An offline lesson reports its own time and is sent in whenever the phone is back online, so lessons arriving together say nothing about pace.
+    const flag = start.offline ? detectOfflineAnomaly(durationS, exercises.length, accuracy) : detectAnomaly(recent);
     if (flag) {
       await Promise.all([
         db.abuseFlag.create({ data: { userId: opts.user.id, attemptId: attempt.id, reason: flag } }),

@@ -9,12 +9,16 @@ import { LearnPath } from "@/components/LearnPath";
 import { Badge, PageHeader } from "@/components/ui";
 import { langOf } from "@/lib/languages";
 import { useToday } from "@/lib/useToday";
+import { useOnline } from "@/lib/offline";
+import { OfflineLessons } from "@/components/OfflineLessons";
 
 export default function Learn() {
   const { ready, authenticated } = useAuth();
   const router = useRouter();
-  useEffect(() => { if (ready && !authenticated) router.replace("/"); }, [ready, authenticated, router]);
+  const online = useOnline();
+  useEffect(() => { if (online && ready && !authenticated) router.replace("/"); }, [online, ready, authenticated, router]);
   const { data } = useToday();
+  if (!data && !online) return <OfflineLessons />;
   if (!data) return <LearnSkeleton />;
   const lang = langOf(data.course);
   return (

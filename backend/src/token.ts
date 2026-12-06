@@ -7,7 +7,9 @@ const secret = () => {
 };
 const sign = (payload: string) => createHmac("sha256", secret()).update(payload).digest("base64url");
 
-export type Start = { userId: string; kind: "lesson" | "checkpoint"; targetId: string; startedAt: number; seed: number };
+export type Start = { userId: string; kind: "lesson" | "checkpoint"; targetId: string; startedAt: number; seed: number;
+  /** Issued ahead of time for a lesson taken without a connection. Lives longer, and the time taken is reported by the device. */
+  offline?: true };
 
 /** Server-issued start token: lets the server measure time spent and re-derive a checkpoint draw. */
 export function issueStart(s: Start) {

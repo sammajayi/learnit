@@ -23,3 +23,17 @@ export function detectAnomaly(recent: RecentAttempt[]): string | null {
 
   return null;
 }
+
+/** Seconds per question below which a lesson taken offline was not read, only tapped through. The device reports its own time, so this is the floor it cannot go under. */
+export const OFFLINE_MIN_SECONDS_PER_QUESTION = 2.5;
+
+/** An offline lesson reports its own duration. A perfect score in less than a person could read the questions is not a person. */
+export function detectOfflineAnomaly(durationS: number, questions: number, accuracy: number): string | null {
+  return accuracy >= 0.99 && durationS < questions * OFFLINE_MIN_SECONDS_PER_QUESTION ? "offline-too-fast" : null;
+}
+
+/** What an offline lesson's reported time counts as: at least the floor, never more than the time since the lesson was downloaded, and at most an hour. */
+export function offlineDuration(reportedS: unknown, sinceIssuedS: number): number {
+  const r = typeof reportedS === "number" && Number.isFinite(reportedS) ? Math.floor(reportedS) : 0;
+  return Math.max(0, Math.min(r, 3600, Math.floor(sinceIssuedS)));
+}

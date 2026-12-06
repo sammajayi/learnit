@@ -38,3 +38,21 @@ describe("lesson review", () => {
     expect(exercises.slice(review)).toEqual(l.exercises);
   });
 });
+
+import { offlineLessonsFor, OFFLINE_PACK_SIZE } from "../src/lessons";
+describe("offline pack", () => {
+  it("is the next few unfinished lessons of the current unit", () => {
+    const first = COURSES.fr[0].lessons;
+    const { lessons } = offlineLessonsFor("fr", new Set([first[0].id]));
+    expect(lessons.map((l) => l.id)).toEqual(first.slice(1, 1 + OFFLINE_PACK_SIZE).map((l) => l.id));
+  });
+  it("never includes a checkpoint", () => {
+    const { lessons } = offlineLessonsFor("fr", new Set());
+    expect(lessons.every((l) => !l.id.endsWith("-cp"))).toBe(true);
+  });
+  it("is short at the end of a unit", () => {
+    const u = COURSES.fr[0];
+    const done = new Set(u.lessons.slice(0, 9).map((l) => l.id));
+    expect(offlineLessonsFor("fr", done).lessons).toHaveLength(1);
+  });
+});
