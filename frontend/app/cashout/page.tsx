@@ -24,6 +24,7 @@ const THEME = {
 };
 
 type CashOutRow = { id: string; status: string; amountG: string; receive: { naira: number }; createdAt: string };
+const STATUS_LABEL: Record<string, string> = { paid: "Paid", sent: "Sent", pending: "Pending", failed: "Failed", refunded: "Refunded", expired: "Expired" };
 const STATUS_TONE = { paid: "sage", failed: "coral", refunded: "coral", expired: "outline" } as const;
 
 function CashoutInner() {
@@ -49,21 +50,21 @@ function CashoutInner() {
 
   return (
     <AppShell>
-      <PageHeader eyebrow="Rewards and staking" title="Cash out" description="Convert the G$ you've earned straight to naira, in your own bank account." action={<RewardsTabs />} />
+      <PageHeader eyebrow="Rewards and staking" title="Cash out" description="Turn the G$ you've earned into naira in your bank account." action={<RewardsTabs />} />
 
-      <Card className="mt-8 p-6">
+      <Card className="mt-8 p-5">
         <p className="text-sm font-medium text-muted">Your G$ balance</p>
         {loading ? (
           <Sk className="mt-3 h-9 w-36 rounded-lg" />
         ) : balance !== null ? (
           <p className="font-mono tabular mt-3 flex items-center gap-2 text-[2rem] font-semibold leading-none tracking-[-0.03em] text-ink"><GMark size={26} />{fmtGD(balance)}</p>
         ) : (
-          <p className="mt-3 text-sm text-muted">Balance isn&apos;t shown with test keys.</p>
+          <p className="mt-3 text-sm text-muted">Balance unavailable.</p>
         )}
 
         {tooLow ? (
           <Notice tone="info" className="mt-4" action={<ButtonLink href="/earn" variant="outline" size="sm">Go earn more</ButtonLink>}>
-            You need at least {fmtGD(minWei, 0)} G$ to cash out. You&apos;re not there yet.
+            You need at least {fmtGD(minWei, 0)} G$ to cash out.
           </Notice>
         ) : (
           address && walletClient && (
@@ -79,20 +80,20 @@ function CashoutInner() {
             </div>
           )
         )}
-        <p className="mt-4 text-xs text-muted">Minimum {fmtGD(minWei, 0)} G$ per cash out. Your bank details are entered on GoodCash&apos;s own secure screen - LearnIt never sees them.</p>
+        <p className="mt-4 text-xs text-muted">Minimum {fmtGD(minWei, 0)} G$ per cash out. You enter your bank details on GoodCash&apos;s own secure screen. LearnIt never sees them.</p>
       </Card>
 
       {!!history?.cashOuts.length && (
         <Card className="mt-6 overflow-hidden">
-          <div className="border-b border-line px-6 py-4"><h2 className="text-sm font-semibold text-ink">Recent cash outs</h2></div>
+          <div className="border-b border-line px-5 py-3"><h2 className="text-sm font-semibold text-ink">Recent cash outs</h2></div>
           <ul className="divide-y divide-line">
             {history.cashOuts.map((c) => (
-              <li key={c.id} className="flex items-center justify-between gap-4 px-6 py-4">
+              <li key={c.id} className="flex items-center justify-between gap-4 px-5 py-3">
                 <div>
                   <p className="text-sm font-medium text-ink">{fmtGD(c.amountG)} G$ &rarr; &#8358;{c.receive.naira.toLocaleString()}</p>
-                  <p className="text-xs text-muted">{new Date(c.createdAt).toLocaleDateString()}</p>
+                  <p className="text-xs text-muted">{new Date(c.createdAt).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}</p>
                 </div>
-                <Badge tone={STATUS_TONE[c.status as keyof typeof STATUS_TONE] ?? "outline"}>{c.status}</Badge>
+                <Badge tone={STATUS_TONE[c.status as keyof typeof STATUS_TONE] ?? "outline"}>{STATUS_LABEL[c.status] ?? c.status}</Badge>
               </li>
             ))}
           </ul>
