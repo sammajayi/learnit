@@ -25,6 +25,7 @@
     "schema": "prisma/schema.prisma"
   },
   "dependencies": {
+    "@goodcash/sdk": "^0.2.2",
     "@prisma/adapter-pg": "^6.19.3",
     "@prisma/client": "^6.0.0",
     "@privy-io/server-auth": "^1.32.5",
