@@ -2,7 +2,23 @@
 
 Learn French or Spanish in short daily lessons and earn small G$ rewards for real progress. Built on [GoodDollar](https://docs.gooddollar.org) and Celo.
 
-> **Beta.** The smart contracts are unaudited. Caps and stake limits are tiny on purpose. Do not put in money you cannot lose.
+## Project status
+
+Live on Celo mainnet. The `RewardsPool` and `StreakVault` contracts have been audited. Caps and stake limits are still small while the product grows, and the numbers on the public dashboard at `/admin` are the current truth.
+
+**Working today**
+- French and Spanish, graded on the server, with a drawn scene and the new words at the start of each lesson.
+- Daily G$ UBI claim inside the app, then straight into a lesson. Verified users earn lesson rewards through signed vouchers.
+- Daily streak with banked freezes. When a freeze covers a missed day the app says so, and warns plainly when no freeze is left.
+- Weekly and all-time leaderboards, and daily reminders (PWA).
+- Stake challenges of 7, 14 or 30 days on the upgradeable `StreakVault`, created by the admin.
+- AI chat with a conversation partner (Joe) who corrects mistakes inline. Each message costs a credit. New people get a free trial, and credit packs are bought with G$.
+- Admin dashboard: learners, claims, challenges, the rewards pool, and AI chat use and cost.
+
+**Next** (dates and detail in [`docs/ROADMAP.md`](docs/ROADMAP.md))
+- Accountability features for stake challenges: goal note, still-in board, evening stake-at-risk reminder, optional lives mode.
+- Length bonus for longer challenges once the reserve is funded.
+- More lesson content and scenes, and offline lessons.
 
 ## What it does
 
