@@ -5,9 +5,7 @@ import { decideInstall } from "./installDecision";
 /** Chrome fires beforeinstallprompt once, early. We catch it at the app root and hold it until the user taps Install. */
 type BIPEvent = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: "accepted" | "dismissed" }> };
 
-const SNOOZE_KEY = "learnit.install.dismissed";
 const INSTALLED_KEY = "learnit.installed"; // set once, never cleared: installed means never ask again
-const SNOOZE_MS = 14 * 24 * 3600_000;
 
 let deferred: BIPEvent | null = null;
 let installed = false;
@@ -35,31 +33,28 @@ export function startInstallListener() {
 
 const isStandalone = () => window.matchMedia("(display-mode: standalone)").matches || (navigator as unknown as { standalone?: boolean }).standalone === true;
 const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-function snoozed() { try { const t = Number(localStorage.getItem(SNOOZE_KEY) ?? 0); return t > 0 && Date.now() - t < SNOOZE_MS; } catch { return false; } }
+const isTouch = () => navigator.maxTouchPoints > 0 && window.matchMedia("(pointer: coarse)").matches;
 
-export type InstallState = { show: boolean; canPrompt: boolean; ios: boolean };
+export type InstallState = { show: boolean; canPrompt: boolean; ios: boolean; manual: boolean };
 const snapshot = (): string => {
   if (typeof window === "undefined") return "hide";
-  return decideInstall({ installedFlag: installedBefore(), standalone: isStandalone(), snoozed: snoozed(), hasDeferredPrompt: deferred !== null, ios: isIOS() });
+  return decideInstall({ installedFlag: installedBefore(), standalone: isStandalone(), hasDeferredPrompt: deferred !== null, ios: isIOS(), touch: isTouch() });
 };
 
 export function useInstall() {
   useEffect(() => { startInstallListener(); }, []);
   const s = useSyncExternalStore((cb) => { subs.add(cb); return () => { subs.delete(cb); }; }, snapshot, () => "hide");
   return {
-    state: { show: s !== "hide", canPrompt: s === "prompt", ios: s === "ios" } as InstallState,
+    state: { show: s !== "hide", canPrompt: s === "prompt", ios: s === "ios", manual: s === "manual" } as InstallState,
     async install() {
       if (!deferred) return;
       await deferred.prompt();
       const { outcome } = await deferred.userChoice;
       deferred = null;
       if (outcome === "accepted") markInstalled();
-      else dismiss();
-      emit();
+      emit(); // declined: the card stays, now with the browser-menu steps, until the app is installed
     },
-    dismiss,
     markInstalled,
   };
 }
 
-function dismiss() { try { localStorage.setItem(SNOOZE_KEY, String(Date.now())); } catch {} emit(); }
