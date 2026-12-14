@@ -1,4 +1,5 @@
 "use client";
+import { useState } from "react";
 import { useAccount, useWalletClient } from "wagmi";
 import { useQuery } from "@tanstack/react-query";
 import { parseUnits, formatUnits } from "viem";
@@ -46,11 +47,20 @@ function CashoutInner() {
   const effectiveMinG = Math.max(Number(MIN_CASHOUT_G), quote?.minimumG ?? 0);
   const minWei = parseUnits(String(effectiveMinG), 18);
   const tooLow = balance !== null && balance < minWei;
-  const onEvent = (e: CashOutEvent) => { if (e.type === "cashout.paid" || e.type === "cashout.sent") void refetch(); };
+  // GoodCash's own dialog can close (or its final screen can be missed) before showing how things ended -
+  // this banner lives on the page itself, not inside their dialog, so it is there either way.
+  const [result, setResult] = useState<{ tone: "success" | "danger" | "info"; text: string } | null>(null);
+  const onEvent = (e: CashOutEvent) => {
+    if (e.type === "cashout.sent") { setResult({ tone: "info", text: "Sent. Confirming on the way to your bank, usually within minutes." }); void refetch(); }
+    if (e.type === "cashout.paid") { setResult({ tone: "success", text: `Paid! ₦${e.cashOut.receive.naira.toLocaleString()} is on its way to your bank.` }); void refetch(); }
+    if (e.type === "cashout.failed") { setResult({ tone: "danger", text: "This cash out failed. Check Recent cash outs below, or try again." }); void refetch(); }
+  };
 
   return (
     <AppShell>
       <PageHeader eyebrow="Rewards and staking" title="Cash out" description="Turn the G$ you've earned into naira in your bank account." action={<RewardsTabs />} />
+
+      {result && <Notice tone={result.tone} className="mt-6">{result.text}</Notice>}
 
       <Card className="mt-8 p-5">
         <p className="text-sm font-medium text-muted">Your G$ balance</p>
