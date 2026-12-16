@@ -35,7 +35,7 @@ export async function findAtRisk(now = new Date()): Promise<AtRiskUser[]> {
       const { due, today } = isDue({ reminderHour: RISK_REMINDER_HOUR, lastSentDate: user.riskEmailSentDate }, user.timezone, now);
       if (!due) continue;
       if (!requiredDates(c.start, c.end, user.timezone).includes(today)) continue; // the cohort's own day boundary hasn't reached this user yet
-      const done = await db.streakDay.findUnique({ where: { userId_date: { userId: user.id, date: today } } });
+      const done = await db.streakDay.findFirst({ where: { userId: user.id, date: today, source: { not: "chat" } } }); // chatting does not clear the stake warning
       if (done) continue;
       out.push({ id: user.id, email: user.email!, course: user.course, today, daysLeft: Math.max(0, Math.round((c.end - nowSec) / 86400)) });
     }

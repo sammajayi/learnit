@@ -148,7 +148,7 @@ export function requiredDates(startSec: number, endSec: number, timeZone: string
 export async function applyMercyDays(user: User, startSec: number, endSec: number, { dryRun = false } = {}) {
   const required = requiredDates(startSec, endSec, user.timezone);
   const after = localDate(new Date(endSec * 1000), user.timezone); // one day past the last required date
-  const rows = await db.streakDay.findMany({ where: { userId: user.id }, select: { date: true } });
+  const rows = await db.streakDay.findMany({ where: { userId: user.id, source: { not: "chat" } }, select: { date: true } }); // a chat day is not a challenge day, so a mercy day can still cover it
   const have = new Set(rows.map((r) => r.date));
   let freezesLeft = user.streakFreezes;
   let applied = 0;
@@ -172,7 +172,7 @@ export async function applyMercyDays(user: User, startSec: number, endSec: numbe
  *  says which. Either way it counts as finished; `frozen` is only for telling the two apart in the UI. */
 export async function progressFor(user: User, startSec: number, endSec: number) {
   const required = requiredDates(startSec, endSec, user.timezone);
-  const days = await db.streakDay.findMany({ where: { userId: user.id, date: { in: required } }, select: { date: true, frozen: true } });
+  const days = await db.streakDay.findMany({ where: { userId: user.id, date: { in: required }, source: { not: "chat" } }, select: { date: true, frozen: true } });
   const have = new Map(days.map((d) => [d.date, d.frozen]));
   const done = required.map((d) => have.has(d));
   const frozen = required.map((d) => have.get(d) === true);

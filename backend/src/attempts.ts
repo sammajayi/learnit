@@ -58,12 +58,14 @@ export async function submitAttempt(opts: {
   let newDay = false;
   if (passed) {
     // Independent writes and reads go out together: one round trip instead of four.
-    const [created, recent] = await Promise.all([
+    const [created, recent, upgraded] = await Promise.all([
       db.streakDay.createMany({ data: [{ userId: opts.user.id, date }], skipDuplicates: true }),
       db.lessonAttempt.findMany({ where: { userId: opts.user.id, passed: true }, orderBy: { createdAt: "desc" }, take: 3, select: { durationS: true, score: true, createdAt: true } }),
+      // A chat message earlier today already made the day. The lesson turns it into a lesson day, which is what stake challenges count.
+      db.streakDay.updateMany({ where: { userId: opts.user.id, date, source: "chat" }, data: { source: "lesson" } }),
       ensureMembership(opts.user.id).catch((e) => console.error("league membership", e)),
     ]);
-    newDay = created.count > 0;
+    newDay = created.count > 0 || upgraded.count > 0;
     const flag = detectAnomaly(recent);
     if (flag) {
       await Promise.all([
