@@ -41,8 +41,8 @@ export async function POST(req: Request) {
       await spent;
       // If this write fails the reply still goes out, and refundStale later returns the credit: the learner never loses out.
       await settle(id).catch((e) => console.error("chat: settle failed", e));
-      // A chat message keeps the streak going. It is marked "chat", so a stake challenge still needs a real lesson that day.
-      await db.streakDay.createMany({ data: [{ userId: user.id, date: localDate(new Date(), user.timezone), source: "chat" }], skipDuplicates: true })
+      // A chat message keeps the streak going, the same as a lesson does.
+      await db.streakDay.createMany({ data: [{ userId: user.id, date: localDate(new Date(), user.timezone) }], skipDuplicates: true })
         .catch((e) => console.error("chat: streak day failed", e));
       return Response.json({ ...out, balance: await balanceOf(root) });
     } catch (e) {

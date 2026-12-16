@@ -78,7 +78,6 @@ model StreakDay {
   userId  String
   date    String  // YYYY-MM-DD in the user's timezone
   frozen  Boolean @default(false) // backfilled by a streak freeze instead of an actual lesson pass
-  source  String  @default("lesson") // "lesson" or "chat". Chat extends the streak but does not count as a stake challenge day
   user    User    @relation(fields: [userId], references: [id])
 
   @@unique([userId, date])
