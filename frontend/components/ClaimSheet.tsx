@@ -34,7 +34,6 @@ export function ClaimSheet({ open, onClose, onConfirm, amount, address }: { open
         <div className="flex min-h-11 items-center justify-between border-t border-line text-[15px]"><dt className="text-muted">Fee</dt><dd className="font-semibold text-ink">Under $0.01</dd></div>
       </dl>
       <Button size="lg" className="mt-5 w-full" onClick={onConfirm}>Claim {amount} G$</Button>
-      <p className="mt-3 text-center text-[13px] text-muted">Nothing leaves your wallet except the small fee.</p>
     </Sheet>
   );
 }
