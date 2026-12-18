@@ -28,7 +28,7 @@ export function LowGasPopup() {
   }
   return (
     <Sheet open={open} onClose={() => setOpen(false)} title="You are low on CELO" modal>
-      <Coin3D size={56} />
+      <Coin3D size={36} />
       <p className="mt-3 text-[15px] leading-relaxed text-ink-2">Get more in our Telegram group. Share your address there.</p>
       {me?.wallet && (
         <div className="mt-4 flex items-center justify-between gap-3 rounded-2xl bg-sunken px-3.5 py-3">
