@@ -31,7 +31,7 @@ export function ClaimSheet({ open, onClose, onConfirm, amount, address }: { open
           </button>
         </div>
         <div className="flex min-h-11 items-center justify-between border-t border-line text-[15px]"><dt className="text-muted">Network</dt><dd className="font-semibold text-ink">Celo</dd></div>
-        <div className="flex min-h-11 items-center justify-between border-t border-line text-[15px]"><dt className="text-muted">Fee</dt><dd className="font-semibold text-ink">Under $0.01</dd></div>
+        <div className="flex min-h-11 items-center justify-between border-t border-line text-[15px]"><dt className="text-muted">Fee</dt><dd className="font-semibold text-ink"><$0.01</dd></div>
       </dl>
       <Button size="lg" className="mt-5 w-full" onClick={onConfirm}>Claim {amount} G$</Button>
     </Sheet>
