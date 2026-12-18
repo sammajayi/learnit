@@ -27,9 +27,8 @@ export function LowGasPopup() {
     try { await navigator.clipboard.writeText(me.wallet); setCopied(true); setTimeout(() => setCopied(false), 2000); } catch { /* the address is on screen */ }
   }
   return (
-    <Sheet open={open} onClose={() => setOpen(false)} title="You are low on CELO" modal>
-      <Coin3D size={36} />
-      <p className="mt-3 text-[15px] leading-relaxed text-ink-2">Get more in our Telegram group. Share your address there.</p>
+    <Sheet open={open} onClose={() => setOpen(false)} title={<span className="flex items-center gap-2.5"><Coin3D size={32} />You are low on CELO</span>} modal>
+      <p className="text-[15px] leading-relaxed text-ink-2">Get more in our Telegram group. Share your address there.</p>
       {me?.wallet && (
         <div className="mt-4 flex items-center justify-between gap-3 rounded-2xl bg-sunken px-3.5 py-3">
           <div className="min-w-0">
