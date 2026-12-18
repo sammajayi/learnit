@@ -26,7 +26,7 @@ export function LowGasPopup() {
     try { await navigator.clipboard.writeText(me.wallet); setCopied(true); setTimeout(() => setCopied(false), 2000); } catch { /* the address is on screen */ }
   }
   return (
-    <Sheet open={open} onClose={() => setOpen(false)} title="You are low on CELO">
+    <Sheet open={open} onClose={() => setOpen(false)} title="You are low on CELO" modal>
       <Coin3D size={56} />
       <p className="mt-3 text-[15px] leading-relaxed text-ink-2">Every action on Celo needs a tiny CELO fee. Ask for more in our Telegram group, and send them your wallet address.</p>
       {me?.wallet && (
