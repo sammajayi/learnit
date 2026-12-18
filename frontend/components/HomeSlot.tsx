@@ -86,7 +86,7 @@ export function HomeSlot({ today }: { today: Today }) {
   const k = vote.ballot?.kind;
   if (verified && !vote.voted && (k === "none-to-add" || k === "top-up" || k === "needs-claim")) {
     cards.push({ key: "vote", node: (
-      <SlotCard art={<Star3D size={40} />} title="You have new votes" line={vote.result?.message ?? "Put your spare votes behind LearnIt on Flow State."}>
+      <SlotCard art={<Star3D size={40} />} title="You have new votes" line="Put your spare votes behind LearnIt on Flow State.">
         <Button variant="outline" size="sm" onClick={() => void vote.onVote()} loading={vote.isPending || vote.claiming}>Vote</Button>
       </SlotCard>
     ) });
