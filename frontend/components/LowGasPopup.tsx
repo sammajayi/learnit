@@ -4,6 +4,7 @@ import { Check, Copy, Send } from "@/components/icons";
 import { Coin3D } from "@/components/art/Objects";
 import { buttonClass } from "@/components/ui";
 import { Sheet } from "@/components/ui/Sheet";
+import { short } from "@learnit/backend/format";
 import { CELO_HELP_URL } from "@/lib/links";
 import { LOW_GAS_EVENT } from "@/lib/lowGas";
 import { useMe } from "@/lib/useMe";
@@ -33,7 +34,7 @@ export function LowGasPopup() {
         <div className="mt-4 flex items-center justify-between gap-3 rounded-2xl bg-sunken px-3.5 py-3">
           <div className="min-w-0">
             <p className="text-[13px] text-muted">Your wallet address</p>
-            <p className="mt-0.5 break-all font-mono text-[13px] font-semibold leading-snug text-ink">{me.wallet}</p>
+            <p className="mt-0.5 font-mono text-[15px] font-semibold text-ink">{short(me.wallet)}</p>
           </div>
           <button type="button" onClick={() => void copy()} aria-label={copied ? "Wallet address copied" : "Copy wallet address"}
             className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-xl bg-surface px-3.5 text-sm font-bold text-ink shadow-[inset_0_0_0_1.5px_var(--line-strong),0_3px_0_var(--raise)] transition active:translate-y-[2px] active:shadow-[inset_0_0_0_1.5px_var(--line-strong),0_1px_0_var(--raise)] motion-reduce:active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
