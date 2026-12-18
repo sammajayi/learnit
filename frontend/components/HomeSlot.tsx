@@ -9,7 +9,7 @@ import { useMe } from "@/lib/useMe";
 import { langOf } from "@/lib/languages";
 import { fmtGD } from "@learnit/backend/format";
 import type { Today } from "@/lib/useToday";
-import { Bubble3D, Flame3D, Star3D, Trophy3D } from "./art/Objects";
+import { Bubble3D, Coin3D, Star3D, Trophy3D } from "./art/Objects";
 import { useVote } from "./VoteCard";
 import { Button, buttonClass } from "./ui";
 import { cn } from "@/lib/cn";
@@ -58,7 +58,7 @@ export function HomeSlot({ today }: { today: Today }) {
     const p = running.progress;
     const todayAt = today.todayDone ? -1 : p.done.findIndex((d) => !d); // the first day not done yet is today
     cards.push({ key: "stake", node: (
-      <SlotCard art={<Flame3D size={40} />} title={`Your challenge: day ${Math.min(p.completed + (today.todayDone ? 0 : 1), p.required.length)} of ${p.required.length}`}
+      <SlotCard art={<Coin3D size={40} />} title={`Your challenge: day ${Math.min(p.completed + (today.todayDone ? 0 : 1), p.required.length)} of ${p.required.length}`}
         line={<><span className="font-mono tabular">{fmtGD(running.mine!.stake)} G$</span> staked. {today.todayDone ? "Today is done." : "Today's lesson keeps you in."}</>}>
         <ol className="flex gap-1.5" aria-label={`${p.completed} of ${p.required.length} days done`}>
           {p.required.map((d, i) => (
