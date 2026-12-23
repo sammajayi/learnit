@@ -7,7 +7,8 @@ const ok = { createdAt: new Date("2026-11-25T10:00:00Z"), from, verified: true, 
 describe("one-time welcome G$", () => {
   afterEach(() => { for (const k of ["NEXT_PUBLIC_WELCOME_ENABLED", "WELCOME_FROM", "WELCOME_G"]) delete process.env[k]; });
 
-  it("is off unless switched on, and nobody is eligible without a launch date", () => {
+  it("has ended: the old env switch cannot turn it back on, and nobody is eligible without a launch date", () => {
+    process.env.NEXT_PUBLIC_WELCOME_ENABLED = "true";
     expect(welcomeEnabled()).toBe(false);
     expect(welcomeFrom()).toBeNull();
     expect(welcomeEligibility({ ...ok, from: null })).toBe("off");
