@@ -5,8 +5,8 @@ import { readVerificationCached } from "./identity";
 import { issueVoucherFor } from "./vouchers";
 import { isVerifiedNow } from "./verifiedGate";
 
-/** The one-time welcome G$ for new learners. Off until NEXT_PUBLIC_WELCOME_ENABLED=true and WELCOME_FROM is set. */
-export const welcomeEnabled = () => process.env.NEXT_PUBLIC_WELCOME_ENABLED === "true";
+/** The one-time welcome G$ for new learners. Ended 24 Dec 2026: it was most of what the rewards pool paid out. Off in code, so no env var can turn it back on. */
+export const welcomeEnabled = () => false;
 export const welcomeAmount = () => parseUnits(process.env.WELCOME_G || "800", 18);
 /** Only accounts created on or after this moment count as new. Unset means nobody is eligible, so it can never pay existing learners by accident. */
 export const welcomeFrom = () => {
