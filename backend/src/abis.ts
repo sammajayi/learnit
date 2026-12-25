@@ -13,6 +13,7 @@ export const rewardsPoolAbi = parseAbi([
   "function signer() view returns (address)",
   "function pause()", "function unpause()",
   "function claimedOnDay(address root, uint256 day) view returns (uint256)",
+  "function claimedInWeek(address root, uint256 week) view returns (uint256)",
   // custom errors, so a failed simulation decodes into a name we can explain
   "error NotVerified()", "error WrongRoot()", "error Expired()", "error NonceUsed()", "error BadSignature()",
   "error DailyCapExceeded()", "error WeeklyCapExceeded()", "error BudgetExceeded()", "error ZeroAmount()", "error LengthMismatch()", "error EnforcedPause()",
