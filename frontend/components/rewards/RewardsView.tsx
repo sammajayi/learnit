@@ -12,7 +12,9 @@ import { Badge, Button, ButtonLink, GMark, Notice, PageHeader, Progress } from "
 import { cn } from "@/lib/cn";
 
 export type V = { id: string; root: `0x${string}`; amount: string; nonce: string; expiry: number; signature: `0x${string}`; reason: string };
-export type Data = { verified: boolean; vouchers: V[]; earnedToday: string; dailyCap: string; capRemaining: string };
+export type Data = { verified: boolean; vouchers: V[]; earnedToday: string; dailyCap: string; capRemaining: string;
+  /** Set only when the person has collected the week's limit: when it resets. */
+  weekResetsAt?: string | null };
 export type Step = null | "checking" | "wallet" | "confirming";
 export type VoucherState = "ready" | "expired" | "claimed";
 
@@ -105,7 +107,8 @@ export function RewardsView({ data, stateOf, now, live, isPaused, step, done, er
       {!data.verified && <Notice tone="warning" title="Verify to earn" action={<ButtonLink href="/home" variant="outline" size="md">Verify with GoodDollar</ButtonLink>}>Rewards need a quick GoodDollar face check.</Notice>}
       {!live && <Notice tone="info">Rewards are not live yet.</Notice>}
       {isPaused && <Notice tone="paused" title="Claiming is paused">Your rewards stay valid for 7 days.</Notice>}
-      {capReached && <Notice tone="info">Daily limit reached. It resets at {resetAt}.</Notice>}
+      {data.weekResetsAt && <Notice tone="info">Weekly limit reached. It resets {new Date(data.weekResetsAt).toLocaleString(undefined, { weekday: "long", hour: "numeric", minute: "2-digit" })}.</Notice>}
+      {capReached && !data.weekResetsAt && <Notice tone="info">Daily limit reached. It resets at {resetAt}.</Notice>}
     </div>
   );
 

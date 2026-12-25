@@ -1,7 +1,7 @@
 import { db } from "./db";
 import { readVerification } from "./identity";
 import { BONUS_RANKS, pointsForWeek } from "./leagues";
-import { issueLeagueVoucher, rewardConfig } from "./vouchers";
+import { claimedThisWeek, earnedThisWeekUtc, issueLeagueVoucher, overWeeklyLimit, rewardConfig, weeklyCapG } from "./vouchers";
 
 export type FinalizeResult = {
   week: string; groups: number;
@@ -52,6 +52,9 @@ export async function finalizeWeek(key: string, send: boolean, log: (line: strin
 
       const v = await readVerification(user.wallet as `0x${string}`);
       if (!v.verified || !v.root) { out.skipped.push(`${who}: not verified`); log("    not verified, skipped"); continue; }
+      const amount = existing ? BigInt(existing.amount) : amounts[i];
+      const [cap, earned, claimed] = await Promise.all([weeklyCapG(), earnedThisWeekUtc(v.root), claimedThisWeek(v.root)]);
+      if (overWeeklyLimit({ cap, amount, earned, claimed })) { out.skipped.push(`${who}: weekly limit reached`); log("    weekly limit reached, skipped"); continue; }
       const row = existing ?? await db.leagueBonus.create({ data: { userId: user.id, weekKey: key, groupIndex: g.groupIndex, rank: i + 1, amount: amounts[i].toString() } });
       try {
         const voucher = await issueLeagueVoucher(v.root, BigInt(row.amount), row.id);

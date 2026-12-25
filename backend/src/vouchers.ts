@@ -61,6 +61,17 @@ export async function weeklyCapG(): Promise<bigint | null> {
   } catch { return null; }
 }
 
+/** What this identity has collected in the pool's current week, from the pool itself. Null when it cannot be read, so a network blip never hides or stops rewards. */
+export async function claimedThisWeek(root: string): Promise<bigint | null> {
+  if (!ADDR.rewardsPool) return null;
+  const week = BigInt(weekStartUtc().getTime() / 86_400_000 / 7);
+  try { return await publicClient.readContract({ address: ADDR.rewardsPool, abi: rewardsPoolAbi, functionName: "claimedInWeek", args: [root as `0x${string}`, week] }); } catch { return null; }
+}
+
+/** Would `amount` more take someone over the weekly limit, counting either what they earned or what they collected this week? */
+export const overWeeklyLimit = (o: { cap: bigint | null; amount: bigint; earned?: bigint; claimed: bigint | null }) =>
+  o.cap !== null && ((o.earned ?? 0n) + o.amount > o.cap || (o.claimed ?? 0n) + o.amount > o.cap);
+
 /** The database, or a transaction on it. */
 type Client = Pick<typeof db, "voucher" | "lessonAttempt">;
 
@@ -88,6 +99,7 @@ export async function issueVoucher(user: User, attempt: { id: string; lessonId: 
   if (!v.verified || !v.root) return null;
   if (v.verifiedUntil && v.verifiedUntil <= new Date()) return null;
   const root = v.root;
+  const claimed = await claimedThisWeek(root); // read before the lock, so a slow network never holds it
 
   // The limits below are "read what was issued so far, then issue one more". Two requests running at once
   // would each read the same total and both issue, going over the limit. So every issue for one GoodDollar
@@ -106,7 +118,8 @@ export async function issueVoucher(user: User, attempt: { id: string; lessonId: 
     if (earned + amount > cfg.dailyCap) return null; // contract would reject it anyway
     // The pool also caps a week. Past it the reward could not be claimed (and would lapse after 7 days), so do not issue it.
     const weekly = await weeklyCapG();
-    if (weekly !== null && (await earnedThisWeekUtc(root, tx)) + amount > weekly) return null;
+    // Collecting the week's limit counts too, even when it was earned earlier: nothing more is issued until the week resets.
+    if (overWeeklyLimit({ cap: weekly, amount, earned: await earnedThisWeekUtc(root, tx), claimed })) return null;
 
     const nonce = BigInt("0x" + randomBytes(16).toString("hex"));
     const expiry = BigInt(Math.floor(Date.now() / 1000) + cfg.expirySeconds);
