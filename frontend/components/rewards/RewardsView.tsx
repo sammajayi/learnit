@@ -48,6 +48,10 @@ type Props = {
   err: string | null;
   resetAt: string;
   onClaim: (batch: V[]) => void;
+  /** The rewards that can be collected right now. Fewer than all of them when a limit is close. Left out, everything fits. */
+  fits?: V[];
+  /** Nothing fits: because of the person's own limit, or because the pool is short today. */
+  blocked?: "person" | "pool" | null;
   /** The daily GoodDollar claim, shown first: G$ lives here, not on Home. */
   daily?: ReactNode;
 };
@@ -61,7 +65,7 @@ type Props = {
  * It shows only what the person can act on: the amount to claim and one button, what expires first, the rewards, and the daily limit
  * only once it matters. Nothing is explained that the screen already says.
  */
-export function RewardsView({ data, stateOf, now, live, isPaused, step, done, err, resetAt, onClaim, daily }: Props) {
+export function RewardsView({ data, stateOf, now, live, isPaused, step, done, err, resetAt, onClaim, daily, fits, blocked = null }: Props) {
   const [showHistory, setShowHistory] = useState(false);
   const busy = step !== null;
   const list = data.vouchers;
@@ -73,7 +77,10 @@ export function RewardsView({ data, stateOf, now, live, isPaused, step, done, er
   const capReached = data.verified && earned > 0n && BigInt(data.capRemaining) <= 0n;
   const soonest = ready[0];
   const urgent = soonest && soonest.expiry - now < 2 * 86_400 ? expiresIn(soonest.expiry, now) : null;
-  const canClaim = ready.length > 0 && !isPaused;
+  const batch = fits ?? ready;
+  const partial = batch.length > 0 && batch.length < ready.length;
+  const batchTotal = batch.reduce((s, v) => s + BigInt(v.amount), 0n);
+  const canClaim = batch.length > 0 && !isPaused;
 
   const row = (v: V) => {
     const st = stateOf(v);
@@ -108,7 +115,10 @@ export function RewardsView({ data, stateOf, now, live, isPaused, step, done, er
       {!live && <Notice tone="info">Rewards are not live yet.</Notice>}
       {isPaused && <Notice tone="paused" title="Claiming is paused">Your rewards stay valid for 7 days.</Notice>}
       {data.weekResetsAt && <Notice tone="info">Weekly limit reached. It resets {new Date(data.weekResetsAt).toLocaleString(undefined, { weekday: "long", hour: "numeric", minute: "2-digit" })}.</Notice>}
-      {capReached && !data.weekResetsAt && <Notice tone="info">Daily limit reached. It resets at {resetAt}.</Notice>}
+      {partial && !isPaused && <Notice tone="info">You can claim {fmtGD(batchTotal)} G$ now. The rest stays here until it expires.</Notice>}
+      {blocked === "person" && !data.weekResetsAt && <Notice tone="info">You have claimed all you can today. More opens at {resetAt}.</Notice>}
+      {blocked === "pool" && <Notice tone="info">The reward pool cannot pay this right now. Try again later.</Notice>}
+      {capReached && !blocked && !partial && !data.weekResetsAt && <Notice tone="info">Daily limit reached. It resets at {resetAt}.</Notice>}
     </div>
   );
 
@@ -131,8 +141,8 @@ export function RewardsView({ data, stateOf, now, live, isPaused, step, done, er
                 {urgent && <p className="mt-4 text-base font-medium text-coral-300">{soonest && ready.length > 1 ? "First one" : "It"} {urgent.charAt(0).toLowerCase() + urgent.slice(1)}</p>}
               </div>
               {canClaim && (
-                <Button size="lg" className="w-full sm:w-auto" onClick={() => onClaim(ready)} loading={busy} disabled={!live}>
-                  {busy ? STEP_LABEL[step!] : ready.length === 1 ? "Claim" : "Claim all"}
+                <Button size="lg" className="w-full sm:w-auto" onClick={() => onClaim(batch)} loading={busy} disabled={!live}>
+                  {busy ? STEP_LABEL[step!] : partial ? `Claim ${fmtGD(batchTotal)} G$` : ready.length === 1 ? "Claim" : "Claim all"}
                 </Button>
               )}
             </div>
