@@ -21,7 +21,7 @@ import { useMe } from "@/lib/useMe";
 import { GoalReminder } from "./GoalReminder";
 import { GoalPrompt } from "./GoalPrompt";
 import { VerifyCard } from "./VerifyCard";
-import { playBeat, playCorrect, playFinish, playFlame, playTap, playTile, playWrong, soundEnabled, setSoundEnabled } from "@/lib/sounds";
+import { playBeat, playCorrect, playFinish, playFlame, playTap, playTile, playWrong, soundEnabled, setSoundEnabled, setQuietLesson } from "@/lib/sounds";
 import { ClockMark } from "./FinishIcons";
 
 type Loaded = { id: string; title: string; theme?: string; speechLang: string; token: string; lives?: LivesInfo; intro?: { target: string; english: string }[]; tip?: { title: string; body: string } | null; /** How many of the first questions are a review of earlier words. The new-words card comes after them. */ review?: number; exercises: PublicExercise[] };
@@ -30,7 +30,7 @@ type Ans = number | string[] | Pair[];
 type Feedback = { correct: boolean; answer: unknown; lives?: LivesInfo };
 type Result = { passed: boolean; rewardEligible: boolean; accuracy: number; durationS: number; missedWordIds: string[]; streak: number; streakExtended: boolean; attemptId: string; voucherPending: boolean; reviewPending: boolean };
 
-import { preloadSpeech, speak } from "@/lib/speech";
+import { preloadSpeech, speak, stopSpeech } from "@/lib/speech";
 
 const isCheckpoint = (id: string) => id.endsWith("-cp");
 
@@ -64,7 +64,12 @@ export function LessonPlayer({ id, onDone }: { id: string; onDone?: (r: Result) 
   const [gate, setGate] = useState<LivesInfo | null>(null);
   const [loadKey, setLoadKey] = useState(0);
   const [sound, setSound] = useState(true);
-  useEffect(() => setSound(soundEnabled()), []);
+  /** "Can't listen now" was tapped: silent until this lesson ends. The saved Sound setting is left alone. */
+  const [quiet, setQuiet] = useState(false);
+  useEffect(() => {
+    setQuietLesson(false); setQuiet(false); setSound(soundEnabled());
+    return () => { setQuietLesson(false); stopSpeech(); };
+  }, [id]);
   const base = isCheckpoint(id) ? `/api/checkpoints/${id}` : `/api/lessons/${id}`;
 
   useEffect(() => {
@@ -82,7 +87,7 @@ export function LessonPlayer({ id, onDone }: { id: string; onDone?: (r: Result) 
   // The new-words card comes after the review of earlier words, so it waits until the first pass reaches the lesson's own questions.
   const introDue = !!data?.intro?.length && !introSeen && round === 1 && pos >= (data.review ?? 0);
   const inReview = !!data && round === 1 && !introSeen && pos < (data.review ?? 0) && queue[pos] < (data.review ?? 0);
-  useEffect(() => { if (ex?.type === "mc" && ex.speak && data && !introDue) speak(ex.speak, data.speechLang); }, [ex, data, introDue]);
+  useEffect(() => { if (ex?.type === "mc" && ex.speak && data && !introDue && soundEnabled()) speak(ex.speak, data.speechLang); }, [ex, data, introDue]);
 
   const record = useCallback((exId: string, answer: Ans) => {
     if (exId in firstRef.current) return;
@@ -177,6 +182,13 @@ export function LessonPlayer({ id, onDone }: { id: string; onDone?: (r: Result) 
     return () => window.removeEventListener("keydown", onKey);
   }, [fb, cur, busy, ex, next, check]);
 
+  const cantListen = () => { setQuietLesson(true); setQuiet(true); setSound(false); stopSpeech(); };
+  const soundOff = () => { setSoundEnabled(false); setSound(false); stopSpeech(); };
+  const soundOn = () => {
+    setQuietLesson(false); setQuiet(false); setSoundEnabled(true); setSound(true);
+    if (ex?.type === "mc" && ex.speak && data) speak(ex.speak, data.speechLang); else playCorrect();
+  };
+
   if (gate) return <OutOfLives info={gate} onReady={reset} />;
   if (needVerify) return (
     <main className="mx-auto grid min-h-[100dvh] max-w-md content-center gap-4 px-5 py-8">
@@ -200,7 +212,7 @@ export function LessonPlayer({ id, onDone }: { id: string; onDone?: (r: Result) 
   const retry = round > 1;
   return (
     <div className="flex min-h-[100dvh] flex-col bg-canvas">
-      <LessonTopBar title={data.title} done={done} total={total} combo={combo} lives={livesOn ? livesInfo : null} sound={sound} onSound={() => { const on = !sound; setSound(on); setSoundEnabled(on); if (on) playCorrect(); }} />
+      <LessonTopBar title={data.title} done={done} total={total} combo={combo} lives={livesOn ? livesInfo : null} sound={sound} onSound={sound ? soundOff : soundOn} />
 
       <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col px-5 pb-40 pt-8 sm:pt-14">
         <motion.section key={`${ex.id}-${pos}`} initial={reduce ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}>
@@ -208,11 +220,19 @@ export function LessonPlayer({ id, onDone }: { id: string; onDone?: (r: Result) 
             {retry ? <><RotateCcw size={13} aria-hidden /> One more try</> : inReview ? "Quick review" : ex.type === "match" ? "Match the pairs" : ex.type === "translate" ? "Translate" : "Choose the answer"}
           </p>
           <h1 className="mt-3 text-balance text-[1.75rem] font-semibold leading-tight tracking-[-0.025em] text-ink sm:text-[2rem]">{ex.type === "translate" ? "Translate this sentence" : ex.prompt}</h1>
-          {ex.type === "mc" && ex.speak && (
-            <button onClick={() => speak(ex.speak!, data.speechLang)} className="mt-5 inline-flex items-center gap-2.5 rounded-full border border-line-strong bg-surface py-2 pl-2 pr-4 text-[15px] font-medium text-ink shadow-card transition hover:border-ink/30">
-              <span className="grid h-8 w-8 place-items-center rounded-full bg-sage-100 text-sage-700"><Volume2 size={16} aria-hidden /></span> Listen again
-            </button>
-          )}
+          {ex.type === "mc" && ex.speak && (sound ? (
+            <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1">
+              <button onClick={() => speak(ex.speak!, data.speechLang)} className="inline-flex min-h-11 items-center gap-2.5 rounded-full border border-line-strong bg-surface py-2 pl-2 pr-4 text-[15px] font-medium text-ink shadow-card transition hover:border-ink/30">
+                <span className="grid h-8 w-8 place-items-center rounded-full bg-sage-100 text-sage-700"><Volume2 size={16} aria-hidden /></span> Listen again
+              </button>
+              <button type="button" onClick={cantListen} className="inline-flex min-h-11 items-center rounded-input px-2 text-[15px] font-semibold text-ink-2 transition hover:text-ink active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">Can’t listen now</button>
+            </div>
+          ) : (
+            <p role="status" className="mt-5 flex min-h-[50px] flex-wrap items-center gap-x-1 text-[15px] text-muted">
+              {quiet ? "Sound is off for this lesson." : "Sound is off."}
+              <button type="button" onClick={soundOn} className="inline-flex min-h-11 items-center rounded-input px-2 font-semibold text-ink underline underline-offset-[3px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">Turn on</button>
+            </p>
+          ))}
           {ex.type === "translate" && (
             <Card className="mt-5 inline-flex px-5 py-4 text-lg font-medium text-ink-2 shadow-none">{ex.prompt}</Card>
           )}
