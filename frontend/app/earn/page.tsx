@@ -3,12 +3,13 @@ import { useEffect, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useAccount, useWriteContract, usePublicClient } from "wagmi";
 import { useSendTransaction, useWallets } from "@privy-io/react-auth";
-import { encodeFunctionData } from "viem";
+import { encodeFunctionData, erc20Abi } from "viem";
 import { useApi } from "@/lib/useApi";
 import { friendlyError, STALE_ERRORS } from "@/lib/txErrors";
 import { rewardsPoolAbi } from "@learnit/backend/abis";
 import { ADDR, CHAIN } from "@learnit/backend/chain";
 import { fmtGD } from "@learnit/backend/format";
+import { claimRoom, fitClaims } from "@learnit/backend/claimFit";
 import { RewardsView, type Data, type Step, type V, type VoucherState } from "@/components/rewards/RewardsView";
 import { DailyClaim } from "@/components/ClaimCard";
 import { ClaimSheet } from "@/components/ClaimSheet";
@@ -50,13 +51,29 @@ export default function Earn() {
     } });
   useEffect(() => { if (Object.values(used.data ?? {}).some(Boolean)) void qc.invalidateQueries({ queryKey: ["vouchers"] }); }, [used.data, qc]);
 
+  // How much the pool will let this person collect right now, so Claim all never asks for more than it can pay.
+  const root = list[0]?.root;
+  const room = useQuery({ queryKey: ["claimRoom", root], enabled: ok && live && !!pc && !!root, staleTime: 15_000,
+    queryFn: async () => {
+      const day = BigInt(Math.floor(Date.now() / 86_400_000)), pool = { address: ADDR.rewardsPool, abi: rewardsPoolAbi } as const;
+      const [dailyCap, claimedToday, weeklyCap, claimedWeek, dailyBudget, spentToday, balance] = await pc!.multicall({ allowFailure: false, contracts: [
+        { ...pool, functionName: "dailyCap" }, { ...pool, functionName: "claimedOnDay", args: [root!, day] },
+        { ...pool, functionName: "weeklyCap" }, { ...pool, functionName: "claimedInWeek", args: [root!, day / 7n] },
+        { ...pool, functionName: "dailyBudget" }, { ...pool, functionName: "spentOnDay", args: [day] },
+        { address: ADDR.gd, abi: erc20Abi, functionName: "balanceOf", args: [ADDR.rewardsPool] },
+      ] });
+      return claimRoom({ dailyCap, claimedToday, weeklyCap, claimedWeek, dailyBudget, spentToday, balance });
+    } });
+
   if (!data) return <EarnSkeleton />;
 
   const now = Math.floor(Date.now() / 1000);
   const stateOf = (v: V): VoucherState => (v.expiry < now ? "expired" : used.data?.[v.id] ? "claimed" : "ready");
   const ready = list.filter((v) => stateOf(v) === "ready");
   const isPaused = paused.data === true;
-  const total = ready.reduce((s, v) => s + BigInt(v.amount), 0n);
+  // Until the room is known (or if it cannot be read) offer everything, as before: the simulation below still catches a refusal.
+  const fits = room.data ? fitClaims(ready, room.data.all) : ready;
+  const blocked = room.data && ready.length > 0 && fits.length === 0 ? (fitClaims(ready, room.data.person).length === 0 ? "person" as const : "pool" as const) : null;
 
   /** `own` means the person already confirmed on our sheet, so the wallet's own approval window is skipped. */
   async function claim(batch: V[], own = false) {
@@ -81,11 +98,12 @@ export default function Earn() {
       setStep("confirming");
       const receipt = await pc.waitForTransactionReceipt({ hash });
       if (receipt.status !== "success") throw new Error("The transaction failed on the network. Your reward is still here; try again.");
-      await qc.invalidateQueries({ queryKey: ["vouchers"] });
+      await Promise.all([qc.invalidateQueries({ queryKey: ["vouchers"] }), qc.invalidateQueries({ queryKey: ["claimRoom"] })]);
       setDone(`${fmtGD(batch.reduce((n, v) => n + BigInt(v.amount), 0n))} G$ is in your wallet.`);
     } catch (e) {
       const msg = friendlyError(e);
       setErr(msg);
+      void qc.invalidateQueries({ queryKey: ["claimRoom"] });
       if (STALE_ERRORS.test(msg)) await qc.invalidateQueries({ queryKey: ["vouchers"] });
     } finally { setStep(null); }
   }
@@ -96,7 +114,7 @@ export default function Earn() {
   const askTotal = asking ? fmtGD(asking.reduce((n, v) => n + BigInt(v.amount), 0n)) : "";
   return (
     <>
-      <RewardsView data={data} stateOf={stateOf} now={now} live={live} isPaused={isPaused} step={step} done={done} err={err} resetAt={resetAt} onClaim={(b) => (builtIn ? setAsking(b) : void claim(b))} daily={data.verified ? <DailyClaim /> : undefined} />
+      <RewardsView data={data} fits={fits} blocked={blocked} stateOf={stateOf} now={now} live={live} isPaused={isPaused} step={step} done={done} err={err} resetAt={resetAt} onClaim={(b) => (builtIn ? setAsking(b) : void claim(b))} daily={data.verified ? <DailyClaim /> : undefined} />
       {address && <ClaimSheet open={!!asking} onClose={() => setAsking(null)} amount={askTotal} address={address}
         onConfirm={() => { const b = asking; setAsking(null); if (b) void claim(b, true); }} />}
     </>
