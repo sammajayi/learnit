@@ -4,7 +4,12 @@
 let ctx: AudioContext | null = null;
 const KEY = "learnit.sound";
 
+/** "Can't listen now": silent for the lesson being played only. Never saved, so the next lesson has sound again. */
+let quietLesson = false;
+export function setQuietLesson(on: boolean) { quietLesson = on; }
+
 export function soundEnabled(): boolean {
+  if (quietLesson) return false;
   try { return localStorage.getItem(KEY) !== "off"; } catch { return true; }
 }
 export function setSoundEnabled(on: boolean) {
