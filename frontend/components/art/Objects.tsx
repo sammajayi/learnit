@@ -97,3 +97,30 @@ export function Phone3D({ size = 48, className, label }: P) {
     </svg>
   );
 }
+
+/** A block of ice with a snowflake: a streak freeze. */
+export function Ice3D({ size = 40, className, label }: P) {
+  return (
+    <svg {...base(size, className, label)}><Shadow />
+      <path d="M12 18l20-10 20 10v26L32 54 12 44z" fill="#5b9bd5" /><path d="M12 18l20-10 20 10-20 10z" fill="#cfe6fa" /><path d="M12 18l20 10v26L12 44z" fill="#8fc1ec" />
+      <path d="M42 27v20M34 33.5l16 7M50 32l-16 11" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" opacity=".9" /><path d="M17 25v9" stroke="#fff" strokeWidth="3" strokeLinecap="round" opacity=".6" />
+    </svg>
+  );
+}
+export function Bag3D({ size = 40, className, label }: P) {
+  return (
+    <svg {...base(size, className, label)}><Shadow />
+      <path d="M12 22h40l4 32H8z" fill="#8f3f2c" /><path d="M12 19h40l4 31H8z" fill="#d9775c" /><path d="M12 19h12l-4 31H8z" fill="#fff" opacity=".2" />
+      <path d="M23 27v-9a9 9 0 0 1 18 0v9" fill="none" stroke="#7a3323" strokeWidth="3.6" strokeLinecap="round" />
+    </svg>
+  );
+}
+/** A naira note: cashing out. */
+export function Note3D({ size = 40, className, label }: P) {
+  return (
+    <svg {...base(size, className, label)}><Shadow />
+      <rect x="6" y="19" width="52" height="33" rx="6" fill="#1f6e39" /><rect x="6" y="15" width="52" height="33" rx="6" fill="#3f9d5c" /><circle cx="32" cy="31.5" r="9" fill="#dff1e4" />
+      <path d="M28.5 36v-9l7 9v-9M27 30h10M27 33h10" fill="none" stroke="#1f6e39" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}

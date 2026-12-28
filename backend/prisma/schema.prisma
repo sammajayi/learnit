@@ -318,7 +318,7 @@ model CreditEntry {
   id        String   @id @default(cuid())
   root      String
   delta     Int      // + bought, trial or refund; - spent
-  reason    String   // trial | purchase | message | refund
+  reason    String   // trial | purchase | message | refund | shop-lives | shop-freeze (shop sales have delta 0)
   ref       String   @unique
   amount    String?  // purchase only: G$ wei that reached the treasury
   wallet    String?  // purchase only: the wallet that paid

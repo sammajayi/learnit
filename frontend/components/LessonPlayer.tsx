@@ -1,9 +1,12 @@
 "use client";
+import { Heart3D } from "@/components/art/Objects";
+import { ShopNotices, ShortSheet } from "@/components/ShopParts";
+import { SHOP_STEP, useShop } from "@/lib/useShop";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ArrowRight, Check, HeartCrack, RotateCcw, Volume2, VolumeX, X } from "@/components/icons";
+import { ArrowRight, Check, RotateCcw, Volume2, VolumeX, X } from "@/components/icons";
 import { cn } from "@/lib/cn";
 import { Button, ButtonLink, Card, Notice, ProgressRing } from "./ui";
 import { Coin3D, Flame3D } from "./art/Objects";
@@ -724,24 +727,36 @@ function OutOfLives({ info, onReady }: { info: LivesInfo; onReady: () => void })
   const reduce = useReducedMotion();
   const left = useSecondsUntil(info.nextAt);
   const ready = left <= 0;
+  const shop = useShop();
+  const { gd } = shop;
+  const refill = shop.data?.items.find((i) => i.id === "lives");
+  const [short, setShort] = useState(false);
+  const buy = async () => {
+    if (!refill) return;
+    if (shop.cannotPay(refill)) { setShort(true); return; }
+    if (await shop.buy(refill)) onReady();
+  };
   return (
-    <main className="mx-auto flex min-h-[100dvh] max-w-lg flex-col justify-center px-5 py-12">
-      <motion.div initial={reduce ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}>
-        <Card className="overflow-hidden text-center">
-          <div className="bg-canvas px-6 pb-8 pt-10">
-            <span className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-sunken text-ink-2"><HeartCrack size={30} strokeWidth={1.75} aria-hidden /></span>
-            <p className="mt-6 text-eyebrow uppercase text-muted">Lessons paused</p>
-            <h1 className="mt-2 text-display-md text-ink">You are out of lives</h1>
-            <p className="mx-auto mt-2 max-w-[38ch] text-pretty leading-relaxed text-ink-2">
-              {ready ? "A life is back. Pick up where you left off." : `Lives are shared by every lesson, and one comes back every 30 minutes. Your progress and streak are safe.`}
-            </p>
-          </div>
-          <div className="grid gap-3 p-6">
-            <Button onClick={onReady} size="lg" block icon={ready ? RotateCcw : undefined} disabled={!ready} autoFocus={ready}>{ready ? "Start this lesson" : `Next life in ${fmtWait(left)}`}</Button>
-            <ButtonLink href="/learn" size="lg" block variant="outline">Back to your path</ButtonLink>
-          </div>
-        </Card>
+    <main className="mx-auto flex min-h-[100dvh] max-w-lg flex-col px-5 pb-8 pt-12">
+      <motion.div initial={reduce ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }} className="flex flex-1 flex-col">
+        <div className="my-auto pb-10 text-center">
+          <Heart3D size={112} className="mx-auto" />
+          <h1 className="mt-6 text-balance font-display text-[32px] font-semibold leading-tight tracking-[-0.02em] text-ink">{ready ? "A life is back" : "You are out of lives"}</h1>
+          <p className="mx-auto mt-3 max-w-[32ch] text-pretty text-base leading-relaxed text-ink-2">
+            {ready ? "Start the lesson again when you are ready." : <>{refill ? "Refill now to keep going, or wait. " : ""}Your next life is back in <span className="tabular font-semibold text-ink">{fmtWait(left)}</span>.</>}
+          </p>
+        </div>
+        <div className="grid gap-4">
+          <ShopNotices shop={shop} />
+          {ready ? <Button onClick={onReady} size="lg" block icon={RotateCcw} autoFocus disabled={!!shop.step}>Start this lesson</Button>
+            : refill && <>
+              {gd !== undefined && <p className="text-center text-sm text-muted">You have <span className="tabular font-semibold text-ink-2">{fmtGD(gd, 0)} G$</span></p>}
+              <Button onClick={() => void buy()} size="lg" block loading={!!shop.step} disabled={!!shop.pending}>{shop.step ? SHOP_STEP[shop.step] : `Refill 5 lives for ${refill.priceG} G$`}</Button>
+            </>}
+          <ButtonLink href="/learn" size="lg" block variant="outline">Back to your path</ButtonLink>
+        </div>
       </motion.div>
+      {refill && <ShortSheet open={short} onClose={() => setShort(false)} item={refill} gd={gd} />}
     </main>
   );
 }

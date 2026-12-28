@@ -12,8 +12,8 @@ import { streakVaultAbi } from "@learnit/backend/abis";
 import { ADDR } from "@learnit/backend/chain";
 import { fmtGD } from "@learnit/backend/format";
 import { AppShell } from "@/components/AppShell";
-import { RewardsTabs } from "@/components/RewardsTabs";
-import { Badge, Button, ButtonLink, Card, EmptyState, GMark, Label, Notice, PageHeader, fieldClass } from "@/components/ui";
+import { SubHeader } from "@/components/SubHeader";
+import { Badge, Button, ButtonLink, Card, EmptyState, GMark, Label, Notice, fieldClass } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { useAuthGate } from "@/components/useAuthGate";
 import { StakeSkeleton } from "@/components/Skeletons";
@@ -72,7 +72,7 @@ export default function Stake() {
 
   if (!data && isError) return (
     <AppShell>
-      <PageHeader title={TITLE} action={<RewardsTabs />} />
+      <SubHeader title={TITLE} />
       <Notice tone="warning" className="mt-6" title="We could not load your challenges"
         action={<Button variant="outline" size="sm" loading={isFetching} onClick={() => void refetch()}>Try again</Button>}>
         Your stake is safe. This is a loading problem, not a problem with your account.
@@ -221,7 +221,7 @@ export default function Stake() {
 
   return (
     <AppShell>
-      <PageHeader title={TITLE} description={`Finish ${days} days and get your stake back. Miss a day and you lose it.`} action={<RewardsTabs />} />
+      <SubHeader title={TITLE} description={`Finish ${days} days and get your stake back. Miss a day and you lose it.`} />
 
       {isPaused && <Notice tone="paused" className="mt-6" title="Staking is paused">You cannot add a new stake for now. Stakes you have already made are not affected.</Notice>}
 

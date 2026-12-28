@@ -15,6 +15,7 @@ import { InstallPrompt } from "./InstallPrompt";
 import { ReminderPrompt } from "./ReminderPrompt";
 import { VotePrompt } from "./VotePrompt";
 import { FreezeNotice } from "./FreezeNotice";
+import { FreezePrompt } from "./FreezePrompt";
 import { StatusChips } from "./StatusChips";
 import { fmtWait, useProjectedLives, useSecondsUntil } from "./Lives";
 import { Sk } from "./Skeletons";
@@ -75,6 +76,7 @@ export function Home() {
         </div>
       </div>
       {me && <VotePrompt />}
+      {t && <FreezePrompt today={t} />}
     </AppShell>
   );
 }
@@ -109,7 +111,7 @@ function ContinueCard({ t, verified }: { t: Today; verified: boolean }) {
         {!canLearn
           ? <p className="text-[15px] text-white/95">You have used your free lessons. Verify with GoodDollar to keep learning and earn G$.</p>
           : lives.lives === 0
-          ? <p className="text-[15px] text-white/95">Out of lives. Next in <span className="tabular font-semibold">{fmtWait(wait)}</span>.</p>
+          ? <><p className="mb-3 text-[15px] text-white/95">Out of lives. Next in <span className="tabular font-semibold">{fmtWait(wait)}</span>.</p><Link href="/shop" className={go}>Refill lives</Link></>
           : allDone
           ? <Link href="/learn" className={go}>Review your path</Link>
           : <Link href={href} className={go}>{unit.done === 0 && t.currentUnit === 1 ? "Start first lesson" : "Start lesson"}</Link>}

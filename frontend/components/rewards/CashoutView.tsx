@@ -2,8 +2,8 @@
 import { Coin3D } from "@/components/art/Objects";
 import type { ReactNode } from "react";
 import { AppShell } from "@/components/AppShell";
-import { RewardsTabs } from "@/components/RewardsTabs";
-import { Badge, ButtonLink, GMark, PageHeader } from "@/components/ui";
+import { SubHeader } from "@/components/SubHeader";
+import { Badge, ButtonLink, GMark } from "@/components/ui";
 import { Sk } from "@/components/ui/Sk";
 import { fmtGD } from "@learnit/backend/format";
 import { compactG } from "./compactG";
@@ -34,7 +34,7 @@ export function CashoutView({ balance, loading, minWei, naira, action, history }
 
   return (
     <AppShell>
-      <PageHeader title="Cash out" action={<RewardsTabs />} />
+      <SubHeader title="Cash out" />
 
       <div className="mt-8 grid gap-10">
         <section aria-label="Your balance" className="grain relative overflow-hidden rounded-card bg-ink px-6 py-7 text-white shadow-[0_6px_0_#050913] sm:px-9 sm:py-9 [&_:focus-visible]:outline-white">

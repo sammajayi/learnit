@@ -5,11 +5,9 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { ApiError, useApi } from "@/lib/useApi";
 import { useGoodSdk } from "@/lib/useGoodSdk";
 import { friendlyError } from "@/lib/txErrors";
-import { nextClaimText } from "@/lib/countdown";
 import { fmtGD } from "@learnit/backend/format";
 import { Coin3D } from "./art/Objects";
 import { Button } from "./ui";
-import { Sk } from "./Skeletons";
 
 type Status = { claimable: string; canClaim: boolean; nextClaimAt: number | null; dayEndsAt: number };
 
@@ -34,14 +32,14 @@ function useSecondsUntil(to: number | null) {
 }
 
 /**
- * The daily GoodDollar claim: its state and the claim itself, shared by the slim strip on Home and the full section on Rewards.
+ * The daily GoodDollar claim: its state and the claim itself, shared by the slim strip on Home and the claim button on Rewards.
  * A claim that reaches the chain is recorded on the server (and retried on the next visit if that fails), so it is never lost or offered twice.
  */
-function useDailyClaim() {
+export function useDailyClaim(enabled = true) {
   const api = useApi();
   const sdk = useGoodSdk();
   const qc = useQueryClient();
-  const { data, isLoading } = useQuery({ queryKey: ["ubi"], queryFn: () => api<Status>("/api/ubi/status"), refetchInterval: 60_000 });
+  const { data, isLoading } = useQuery({ queryKey: ["ubi"], queryFn: () => api<Status>("/api/ubi/status"), enabled, refetchInterval: 60_000 });
   const left = useSecondsUntil(data?.nextClaimAt ?? null);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
@@ -106,26 +104,5 @@ export function ClaimStrip() {
       </section>
       {errorLine(c.err)}
     </div>
-  );
-}
-
-/** Rewards: the daily claim in full, with the amount, the button, and when the next one comes once it is claimed. */
-export function DailyClaim() {
-  const c = useDailyClaim();
-  if (c.isLoading || !c.data) return <Sk className="h-[140px] w-full rounded-card" />;
-  const d = c.data;
-  return (
-    <section aria-labelledby="daily-gd">
-      <h2 id="daily-gd" className="mb-3 text-[13px] font-semibold text-muted">Daily GoodDollar</h2>
-      <div className="flex items-center gap-3.5">
-        <Coin3D size={52} />
-        <div className="min-w-0 flex-1">
-          <p className="tabular font-mono text-[26px] font-semibold leading-tight tracking-[-0.02em] text-ink">{d.canClaim ? `${fmtGD(d.claimable)} G$` : "Claimed today"}</p>
-          <p className="text-[13px] text-muted">{d.canClaim ? "Free once a day for verified people." : <span aria-live="off">The next one is ready {c.left !== null && c.left > 0 ? nextClaimText(c.left).replace(/^next /, "") : "soon"}.</span>}</p>
-        </div>
-      </div>
-      {d.canClaim && <Button size="lg" block className="mt-4" loading={c.busy} disabled={!c.ready} onClick={() => void c.claim()}>{c.busy ? "Claiming…" : "Claim today's G$"}</Button>}
-      {errorLine(c.err)}
-    </section>
   );
 }

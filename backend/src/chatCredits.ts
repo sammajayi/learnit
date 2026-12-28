@@ -137,12 +137,11 @@ export class PurchaseError extends Error {
 }
 
 /**
- * Credits a pack for a G$ payment, once per transaction. The payment must be a G$ transfer from this wallet to the treasury, in a
- * transaction that succeeded; the pack is chosen from what actually arrived, not from what the app asked for.
+ * The G$ (wei) this wallet sent to the treasury in one transaction, read from the chain. Throws when the transaction cannot be seen yet (404),
+ * failed, or paid nothing to LearnIt. Used for everything sold in the app: credit packs and the shop.
  */
-export async function creditPurchase(root: string, wallet: `0x${string}`, hash: `0x${string}`) {
-  const packs = parsePacks(), to = treasury();
-  if (!packs || !to) throw new PurchaseError("Buying credits is not open yet.", 503);
+export async function paidToTreasury(wallet: `0x${string}`, hash: `0x${string}`): Promise<bigint> {
+  const to = treasury();
   const receipt = await publicClient.getTransactionReceipt({ hash }).catch(() => null);
   if (!receipt) throw new PurchaseError("We cannot see that payment on the network yet. Try again in a few seconds.", 404);
   if (receipt.status !== "success") throw new PurchaseError("That payment did not go through, so nothing was taken.", 400);
@@ -152,9 +151,20 @@ export async function creditPurchase(root: string, wallet: `0x${string}`, hash: 
     .filter((l) => getAddress(l.address) === getAddress(ADDR.gd) && getAddress(l.args.from) === from && getAddress(l.args.to) === to)
     .reduce((sum, l) => sum + l.args.value, 0n);
   if (paid === 0n) throw new PurchaseError("That transaction is not a G$ payment from your wallet to LearnIt.", 400);
+  return paid;
+}
+
+/**
+ * Credits a pack for a G$ payment, once per transaction. The payment must be a G$ transfer from this wallet to the treasury, in a
+ * transaction that succeeded; the pack is chosen from what actually arrived, not from what the app asked for.
+ */
+export async function creditPurchase(root: string, wallet: `0x${string}`, hash: `0x${string}`) {
+  const packs = parsePacks(), to = treasury();
+  if (!packs || !to) throw new PurchaseError("Buying credits is not open yet.", 503);
+  const paid = await paidToTreasury(wallet, hash);
   const pack = packFor(paid, packs);
   if (!pack) throw new PurchaseError("That payment is less than the smallest pack. Contact us and we will sort it out.", 400);
 
-  const fresh = await add(root, pack.credits, "purchase", `tx:${hash.toLowerCase()}`, { amount: paid.toString(), wallet: from });
+  const fresh = await add(root, pack.credits, "purchase", `tx:${hash.toLowerCase()}`, { amount: paid.toString(), wallet: getAddress(wallet) });
   return { credits: fresh ? pack.credits : 0, already: !fresh, balance: await balanceOf(root) };
 }
