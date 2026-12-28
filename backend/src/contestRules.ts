@@ -26,12 +26,14 @@ export function contestExtras(raw = process.env.CONTEST_EXTRA_DAYS ?? DEFAULT_EX
 }
 /** How many days the contest that begins on `start` runs. */
 export const contestLength = (start: string) => CONTEST_DAYS + (contestExtras()[start] ?? 0);
+/** The contests so far: 30 Nov to 20 Dec 2026, and 29 Dec 2026 to 11 Jan 2027. Add the next start date here. */
+const DEFAULT_STARTS = "2026-11-30,2026-12-29";
 /**
  * The days contests start, as YYYY-MM-DD (UTC), earliest first. A contest does not have to start when the last one ends: add a date to CONTEST_STARTS
  * (comma-separated) whenever you want the next one, and nothing runs in between. A date that is not real, or falls inside the 14 days of the contest
  * before it, is left out. CONTEST_START (one date) still works.
  */
-export function contestStarts(raw = process.env.CONTEST_STARTS || process.env.CONTEST_START || "2026-11-30"): string[] {
+export function contestStarts(raw = process.env.CONTEST_STARTS || process.env.CONTEST_START || DEFAULT_STARTS): string[] {
   const out: string[] = [];
   const dates = raw.split(",").map((s) => s.trim()).filter((s) => DATE_RE.test(s) && !Number.isNaN(ms(s))).sort();
   for (const d of dates) if (!out.length || ms(d) - ms(out[out.length - 1]) >= contestLength(out[out.length - 1]) * DAY_MS) out.push(d);
