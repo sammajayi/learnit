@@ -50,7 +50,7 @@ export async function findAtRisk(now = new Date()): Promise<AtRiskUser[]> {
  *  can render it. */
 export function riskEmail(daysLeft: number, language: "fr" | "es") {
   const lang = language === "es" ? "Spanish" : "French";
-  const left = daysLeft > 0 ? `${daysLeft} day${daysLeft === 1 ? "" : "s"} left in the challenge` : "last day of the challenge";
+  const left = daysLeft > 0 ? `${daysLeft} day${daysLeft === 1 ? "" : "s"} left on your stake` : "today the last day";
   const appUrl = (process.env.APP_URL || "https://uselearnit.xyz").replace(/\/$/, "");
   const url = `${appUrl}/learn`;
   const logo = `${appUrl}/icon-512.png`;
@@ -80,7 +80,7 @@ export function riskEmail(daysLeft: number, language: "fr" | "es") {
               <td style="background:#ffffff;border:1px solid #e7e2d8;border-radius:16px;padding:32px;">
                 <p style="margin:0 0 6px;font-size:12px;font-weight:700;color:#a24a35;text-transform:uppercase;letter-spacing:0.08em;">Stake at risk</p>
                 <h1 style="margin:0 0 14px;font-size:21px;line-height:1.3;color:#0f172a;font-weight:600;letter-spacing:-0.02em;">You haven't done today's ${lang} lesson yet</h1>
-                <p style="margin:0 0 22px;font-size:15px;line-height:1.6;color:#334155;">You have an active stake riding on this challenge, with ${left}. Missing today could cost you that stake when the challenge settles.</p>
+                <p style="margin:0 0 22px;font-size:15px;line-height:1.6;color:#334155;">You have G$ staked on your streak, with ${left}. Missing today could cost you that stake.</p>
                 <table role="presentation" cellpadding="0" cellspacing="0">
                   <tr>
                     <td style="border-radius:12px;background:#b9563e;">
@@ -92,7 +92,7 @@ export function riskEmail(daysLeft: number, language: "fr" | "es") {
             </tr>
             <tr>
               <td style="padding:20px 4px 0;">
-                <p style="margin:0;font-size:12px;line-height:1.6;color:#5b6577;">It only takes a minute. Sent only on evenings a staked challenge is still open and today isn't done yet.</p>
+                <p style="margin:0;font-size:12px;line-height:1.6;color:#5b6577;">It only takes a minute. Sent only on evenings when you have G$ staked and today isn't done yet.</p>
               </td>
             </tr>
           </table>

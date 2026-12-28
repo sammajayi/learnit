@@ -171,7 +171,7 @@ export function adviceFor(i: AdviceInput): Advice {
   if (needC) options.push({ id: "claim", slack: left - needC, order: 2 });
   // Joining a challenge closes long before the contest does, so a stake is next once today's lesson is done. With nothing to join it is left out.
   if (needS && i.stakeOpen) options.push({ id: "stake", slack: i.todayLesson ? 0 : left - 1, order: 3 });
-  if (!options.length) return { kind: "next", text: "You still need a stake. Join the next challenge when it opens.", cta: null };
+  if (!options.length) return { kind: "next", text: "You still need a stake. Staking is closed right now, so check back soon.", cta: null };
   options.sort((a, b) => a.slack - b.slack || a.order - b.order);
   const top = options[0].id;
   if (top === "lesson") return { kind: "next", cta: i.todayLesson ? null : "lesson", text: i.todayLesson ? `Come back tomorrow for a lesson. You need ${plural(needD, "more lesson day")}.` : `Do a lesson today. You need ${plural(needD, "more lesson day")} and have ${plural(left, "day")} left.` };

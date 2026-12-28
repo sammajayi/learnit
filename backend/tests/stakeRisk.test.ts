@@ -12,7 +12,7 @@ describe("stake-at-risk email copy", () => {
     expect(riskEmail(1, "fr").html).toContain("1 day left");
   });
   it("says 'last day' instead of a count when none are left", () => {
-    expect(riskEmail(0, "fr").html).toContain("last day of the challenge");
+    expect(riskEmail(0, "fr").html).toContain("today the last day");
   });
   it("links to /learn", () => { expect(riskEmail(2, "fr").html).toContain("/learn"); });
   it("uses no em dashes", () => { expect(riskEmail(2, "fr").html).not.toContain("—"); });

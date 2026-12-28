@@ -139,7 +139,7 @@ export function ProfileEditor({ submitLabel = "Save", onDone, allowSkipSave = fa
             {check.state === "checking" && <span className="text-muted">Checking availability…</span>}
             {check.state === "ok" && <span className="font-medium text-sage-700">Available</span>}
             {check.state === "bad" && <span className="font-medium text-danger">{check.reason}</span>}
-            {check.state === "idle" && <span className="text-muted">Shown on the leaderboard and in challenges. 3 to 20 letters, numbers or underscores.</span>}
+            {check.state === "idle" && <span className="text-muted">Shown on the leaderboard. 3 to 20 letters, numbers or underscores.</span>}
           </p>
         </div>
         {needEmail && (

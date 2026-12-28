@@ -71,7 +71,7 @@ export default function Stake() {
   if (!data && isError) return (
     <AppShell width="narrow">
       <SubHeader title="Stake" />
-      <Notice tone="warning" className="mt-6" title="We could not load your challenges"
+      <Notice tone="warning" className="mt-6" title="We could not load your stake"
         action={<Button variant="outline" size="sm" loading={isFetching} onClick={() => void refetch()}>Try again</Button>}>
         Your stake is safe. This is a loading problem, not a problem with your account.
       </Notice>
@@ -85,7 +85,7 @@ export default function Stake() {
     const until = me.verifiedUntil ? Date.parse(me.verifiedUntil) / 1000 : null;
     if (!live) return { text: "Staking is not live yet." };
     if (!me.verified) return { text: "Staking needs a GoodDollar face check.", href: "/home", label: "Verify with GoodDollar" };
-    if (until !== null && until < c.end) return { text: `Your verification expires ${new Date(until * 1000).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}, before this challenge ends. Renew it to join.` };
+    if (until !== null && until < c.end) return { text: `Your verification expires ${new Date(until * 1000).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}, before this stake would end. Renew it first.` };
     if (address && address.toLowerCase() !== me.wallet.toLowerCase()) return { text: `Connect the wallet you signed in with (${me.wallet.slice(0, 6)}…${me.wallet.slice(-4)}) to stake. A stake from another wallet would not show on your account.` };
     return null;
   };
@@ -149,7 +149,7 @@ export default function Stake() {
     setStep("cancel");
     const h = await writeContractAsync(request);
     const r = await pc.waitForTransactionReceipt({ hash: h });
-    if (r.status !== "success") throw new Error("The cancellation did not go through. Your stake is still in the challenge.");
+    if (r.status !== "success") throw new Error("The cancellation did not go through. Your G$ is still staked.");
     await sendWithdraw(id);
     setDone("Your stake is back in your wallet.");
   });
@@ -171,7 +171,7 @@ export default function Stake() {
           <ul className="mt-2 grid gap-3">
             {owed.map((o) => (
               <li key={o.id} className="flex flex-wrap items-center justify-between gap-3">
-                <p className="text-sm text-ink-2"><span className="tabular block text-lg font-semibold text-ink">{fmtGD(o.mine!.payout)} G$</span>{stakeDays(o)} day challenge</p>
+                <p className="text-sm text-ink-2"><span className="tabular block text-lg font-semibold text-ink">{fmtGD(o.mine!.payout)} G$</span>From your {stakeDays(o)} day stake</p>
                 <Button variant="outline" loading={paying === o.id} disabled={busy} onClick={() => void withdraw(o.id)}>{paying === o.id && stepLabel ? stepLabel : "Withdraw"}</Button>
               </li>
             ))}

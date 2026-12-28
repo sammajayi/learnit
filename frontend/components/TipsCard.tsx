@@ -44,7 +44,7 @@ export function TipsCard() {
   slides.push({
     key: "stake", Icon: PiggyBank, title: "Stake G$ on your streak",
     body: "",
-    action: <ButtonLink href="/stake" size="sm" variant="outline">See challenges</ButtonLink>,
+    action: <ButtonLink href="/stake" size="sm" variant="outline">Stake G$</ButtonLink>,
   });
 
   const go = (i: number) => {

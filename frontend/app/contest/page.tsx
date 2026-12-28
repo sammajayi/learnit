@@ -43,7 +43,7 @@ export default function ContestRulesPage() {
           <li>Do a lesson on at least {MIN_DAYS} days.</li>
           <li>Claim your daily UBI on at least {MIN_CLAIM_DAYS} days.</li>
           {referralsOn && <li>Invite at least {MIN_REFERRALS} friends who each verify, claim and take a lesson.</li>}
-          <li>Stake G$ in at least one <Link href="/stake" className="font-semibold underline underline-offset-4">stake challenge</Link> that runs during the contest. You get it back if you learn every day of that challenge, and lose it if you miss a day with no streak freeze.</li>
+          <li><Link href="/stake" className="font-semibold underline underline-offset-4">Stake G$</Link> on your streak during the contest. A stake that is already running counts. You get it back if you learn every day until it ends, and lose it if you miss a day with no streak freeze.</li>
         </ol>
         <p className="mt-3 text-[15px] leading-relaxed text-ink-2">You also need to be verified on GoodDollar. Everyone who takes a lesson gets points and a place on the leaderboard.</p>
       </section>
