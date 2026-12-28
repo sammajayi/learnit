@@ -16,8 +16,8 @@ export const NAV: NavItem[] = [
   { href: "/learn", label: "Learn", Icon: BookOpen },
   { href: "/chat", label: "Chat", Icon: MessageCircle },
   { href: "/leaderboard", label: "Leaderboard", Icon: Trophy },
-  // One menu for money: Rewards and Stake are two tabs inside it (see RewardsTabs).
-  { href: "/earn", label: "Rewards", Icon: Coins, match: ["/stake"] },
+  // One menu for money: Shop, Stake and Cash out are opened from Rewards.
+  { href: "/earn", label: "Rewards", Icon: Coins, match: ["/shop", "/stake", "/cashout"] },
 ];
 
 const isOn = (path: string, item: NavItem) => [item.href, ...(item.match ?? [])].some((p) => path === p || path.startsWith(p + "/"));

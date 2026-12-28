@@ -1,14 +1,17 @@
 "use client";
 import type { ReactNode } from "react";
-import { Book3D, Coin3D, Star3D, Trophy3D } from "@/components/art/Objects";
+import Link from "next/link";
+import { Bag3D, Book3D, Coin3D, Flame3D, Note3D, Star3D, Trophy3D } from "@/components/art/Objects";
 import { useState } from "react";
-import { BookOpen, CheckCircle2, ChevronDown, Clock, Gift, Trophy, XCircle } from "@/components/icons";
+import { CheckCircle2, ChevronRight, Clock, XCircle } from "@/components/icons";
 import { fmtGD } from "@learnit/backend/format";
 import { compactG } from "./compactG";
 import { heroSize } from "./heroSize";
 import { AppShell } from "@/components/AppShell";
-import { RewardsTabs } from "@/components/RewardsTabs";
-import { Badge, Button, ButtonLink, GMark, Notice, PageHeader, Progress } from "@/components/ui";
+import { nextClaimText } from "@/lib/countdown";
+import { Sheet } from "@/components/ui/Sheet";
+import { Sk } from "@/components/Skeletons";
+import { Button, ButtonLink, Notice, PageHeader } from "@/components/ui";
 import { cn } from "@/lib/cn";
 
 export type V = { id: string; root: `0x${string}`; amount: string; nonce: string; expiry: number; signature: `0x${string}`; reason: string };
@@ -23,12 +26,7 @@ export const STEP_LABEL: Record<Exclude<Step, null>, string> = { checking: "Chec
 /** A small 3D object for each kind of reward, so the list reads at a glance. */
 const ART: Record<string, ReactNode> = { lesson: <Book3D size={44} />, checkpoint: <Trophy3D size={44} />, league: <Star3D size={44} />, welcome: <Coin3D size={44} /> };
 
-const REASON: Record<string, { label: string; Icon: typeof BookOpen }> = {
-  lesson: { label: "Lesson passed", Icon: BookOpen },
-  checkpoint: { label: "Checkpoint passed", Icon: CheckCircle2 },
-  league: { label: "Leaderboard bonus", Icon: Trophy },
-  welcome: { label: "Welcome G$", Icon: Gift },
-};
+const REASON: Record<string, string> = { lesson: "Lesson passed", checkpoint: "Checkpoint passed", league: "Leaderboard bonus", welcome: "Welcome G$" };
 
 function expiresIn(expiry: number, now: number) {
   const s = expiry - now;
@@ -36,6 +34,8 @@ function expiresIn(expiry: number, now: number) {
   const h = Math.floor(s / 3600), d = Math.floor(h / 24);
   return d >= 1 ? `Expires in ${d} day${d === 1 ? "" : "s"}` : h >= 1 ? `Expires in ${h} ${h === 1 ? "hour" : "hours"}` : "Expires soon";
 }
+
+export type Daily = { loading: boolean; canClaim: boolean; /** G$ wei */ claimable: string; /** Seconds until the next one. */ left: number | null; busy: boolean };
 
 type Props = {
   data: Data;
@@ -47,145 +47,136 @@ type Props = {
   done: string | null;
   err: string | null;
   resetAt: string;
-  onClaim: (batch: V[]) => void;
+  /** Claims these rewards, and today's free G$ too when `withDaily` is set. */
+  onClaim: (batch: V[], withDaily: boolean) => void;
   /** The rewards that can be collected right now. Fewer than all of them when a limit is close. Left out, everything fits. */
   fits?: V[];
   /** Nothing fits: because of the person's own limit, or because the pool is short today. */
   blocked?: "person" | "pool" | null;
-  /** The daily GoodDollar claim, shown first: G$ lives here, not on Home. */
-  daily?: ReactNode;
+  /** Today's free GoodDollar, added to the one amount to claim. Left out for people who are not verified. */
+  daily?: Daily;
 };
+
+const MORE = [
+  { href: "/shop", art: <Bag3D size={44} />, title: "Shop", line: "Lives, streak freezes, chat credits" },
+  { href: "/stake", art: <Flame3D size={44} />, title: "Stake", line: "Put G$ on your streak" },
+  { href: "/cashout", art: <Note3D size={44} />, title: "Cash out", line: "Turn G$ into naira" },
+];
 
 /**
  * The Rewards page, drawn from props only, so the claim logic stays in the page and this can be previewed with sample data.
- * Layout: one dominant number and one coral action (claim), the daily limit as a quiet line, then the rewards grouped by space, not rules.
- */
-/**
- * The Rewards page, drawn from props only, so the claim logic stays in the page and this can be previewed with sample data.
- * It shows only what the person can act on: the amount to claim and one button, what expires first, the rewards, and the daily limit
- * only once it matters. Nothing is explained that the screen already says.
+ * One amount and one button (today's free G$ and the lesson rewards together), then three ways to use G$. Everything else waits until
+ * it matters: a limit shows once it is reached, and the single rewards are behind History.
  */
 export function RewardsView({ data, stateOf, now, live, isPaused, step, done, err, resetAt, onClaim, daily, fits, blocked = null }: Props) {
   const [showHistory, setShowHistory] = useState(false);
-  const busy = step !== null;
+  const busy = step !== null || !!daily?.busy;
   const list = data.vouchers;
   const ready = list.filter((v) => stateOf(v) === "ready").sort((a, b) => a.expiry - b.expiry);
-  const history = list.filter((v) => stateOf(v) !== "ready");
-  const total = ready.reduce((s, v) => s + BigInt(v.amount), 0n);
-  const cap = BigInt(data.dailyCap);
-  const earned = BigInt(data.earnedToday);
-  const capReached = data.verified && earned > 0n && BigInt(data.capRemaining) <= 0n;
+  const past = list.filter((v) => stateOf(v) !== "ready");
+  const sum = (vs: V[]) => vs.reduce((s, v) => s + BigInt(v.amount), 0n);
+  const free = daily?.canClaim ? BigInt(daily.claimable) : 0n;
+  const batch = !live || isPaused ? [] : fits ?? ready;
+  const total = sum(ready) + free, claimNow = sum(batch) + free;
+  const partial = batch.length > 0 && batch.length < ready.length;
+  const capReached = data.verified && BigInt(data.earnedToday) > 0n && BigInt(data.capRemaining) <= 0n;
   const soonest = ready[0];
   const urgent = soonest && soonest.expiry - now < 2 * 86_400 ? expiresIn(soonest.expiry, now) : null;
-  const batch = fits ?? ready;
-  const partial = batch.length > 0 && batch.length < ready.length;
-  const batchTotal = batch.reduce((s, v) => s + BigInt(v.amount), 0n);
-  const canClaim = batch.length > 0 && !isPaused;
 
   const row = (v: V) => {
     const st = stateOf(v);
-    const reason = REASON[v.reason] ?? { label: "Reward", Icon: Gift };
-    const soon = st === "ready" && v.expiry - now < 86_400;
+    const label = REASON[v.reason] ?? "Reward";
     const StateIcon = st === "claimed" ? CheckCircle2 : st === "expired" ? XCircle : Clock;
     return (
-      <li key={v.id} className="flex flex-wrap items-center gap-x-4 gap-y-3 rounded-input px-3 py-3 sm:flex-nowrap">
+      <li key={v.id} className="flex items-center gap-3.5 py-2">
         <span className={cn("shrink-0", st !== "ready" && "opacity-50 grayscale")}>{ART[v.reason] ?? <Coin3D size={44} />}</span>
         <div className="min-w-0 flex-1">
-          <p className={cn("text-base font-semibold", st === "ready" ? "text-ink" : "text-ink-2")}>{reason.label}</p>
-          <p className={cn("mt-0.5 flex items-center gap-1.5 text-sm", soon ? "font-medium text-coral-700" : "text-muted")}>
+          <p className={cn("text-base font-semibold", st === "ready" ? "text-ink" : "text-ink-2")}>{label}</p>
+          <p className={cn("mt-0.5 flex items-center gap-1.5 text-sm", st === "ready" && v.expiry - now < 86_400 ? "font-medium text-coral-700" : "text-muted")}>
             <StateIcon size={14} aria-hidden className={st === "claimed" ? "text-sage-700" : undefined} />
             {st === "claimed" ? "Paid" : st === "expired" ? "Expired" : expiresIn(v.expiry, now)}
           </p>
         </div>
-        <p className={cn("flex min-w-[6rem] items-center justify-end gap-2 font-mono text-base font-semibold tabular-nums", st === "ready" ? "text-ink" : "text-muted")}><GMark size={20} /><span className="min-w-[3.5ch] text-right">{fmtGD(v.amount)}</span></p>
-        {/* With one reward waiting the big button already claims it, so the row does not repeat it. */}
-        {st === "ready" && ready.length > 1 && canClaim && (
-          <div className="flex w-full justify-end sm:w-[92px]"><Button size="md" variant="outline" disabled={busy || !live} onClick={() => onClaim([v])} aria-label={`Claim ${reason.label.toLowerCase()}, ${fmtGD(v.amount)} G$`}>Claim</Button></div>
-        )}
-        {st === "ready" && ready.length <= 1 && <span className="hidden w-[92px] sm:block" aria-hidden />}
-        {st === "claimed" && <div className="flex w-full justify-end sm:w-[92px]"><Badge tone="sage" icon={CheckCircle2}>Claimed</Badge></div>}
-        {st === "expired" && <div className="flex w-full justify-end sm:w-[92px]"><Badge tone="neutral">Expired</Badge></div>}
+        <p className={cn("tabular shrink-0 font-mono text-base font-semibold", st === "ready" ? "text-ink" : "text-muted")}>{fmtGD(v.amount)} G$</p>
+        {st === "ready" && batch.length > 0 && !blocked && <Button size="sm" variant="outline" disabled={busy} onClick={() => { setShowHistory(false); onClaim([v], false); }} aria-label={`Claim ${label.toLowerCase()}, ${fmtGD(v.amount)} G$`}>Claim</Button>}
       </li>
     );
   };
 
-  const notices = (
-    <div className="grid gap-3 empty:hidden">
-      {!data.verified && <Notice tone="warning" title="Verify to earn" action={<ButtonLink href="/home" variant="outline" size="md">Verify with GoodDollar</ButtonLink>}>Rewards need a quick GoodDollar face check.</Notice>}
-      {!live && <Notice tone="info">Rewards are not live yet.</Notice>}
-      {isPaused && <Notice tone="paused" title="Claiming is paused">Your rewards stay valid for 7 days.</Notice>}
-      {data.weekResetsAt && <Notice tone="info">Weekly limit reached. It resets {new Date(data.weekResetsAt).toLocaleString(undefined, { weekday: "long", hour: "numeric", minute: "2-digit" })}.</Notice>}
-      {partial && !isPaused && <Notice tone="info">You can claim {fmtGD(batchTotal)} G$ now. The rest stays here until it expires.</Notice>}
-      {blocked === "person" && !data.weekResetsAt && <Notice tone="info">You have claimed all you can today. More opens at {resetAt}.</Notice>}
-      {blocked === "pool" && <Notice tone="info">The reward pool cannot pay this right now. Try again later.</Notice>}
-      {capReached && !blocked && !partial && !data.weekResetsAt && <Notice tone="info">Daily limit reached. It resets at {resetAt}.</Notice>}
-    </div>
-  );
-
+  const panel = "grain relative overflow-hidden rounded-card bg-ink px-6 py-6 text-white shadow-[0_6px_0_#050913] sm:px-8 sm:py-8 [&_:focus-visible]:outline-white";
+  const title = "mt-1.5 text-balance font-display text-[28px] font-semibold leading-tight tracking-[-0.02em]";
   return (
-    <AppShell>
-      <PageHeader title="Rewards" action={<RewardsTabs />} />
+    <AppShell width="narrow">
+      <div className="flex items-center justify-between gap-4">
+        <PageHeader title="Rewards" />
+        {list.length > 0 && <button type="button" onClick={() => setShowHistory(true)} className="-mr-3 inline-flex h-11 items-center rounded-input px-3 text-sm font-semibold text-ink-2 transition-colors hover:bg-sunken hover:text-ink">History</button>}
+      </div>
 
-      <div className="mt-8 grid gap-6">
-        {daily}
-        {daily && <h2 className="-mb-2 mt-2 text-[13px] font-semibold text-muted">From lessons</h2>}
-        {/* Something to claim: one number, one button. Nothing to claim: no big empty panel, just the next step. */}
-        {ready.length > 0 ? (
-          <section aria-label="Ready to claim" className="grain relative overflow-hidden rounded-card bg-ink px-6 py-7 text-white shadow-[0_6px_0_#050913] sm:px-9 sm:py-9 [&_:focus-visible]:outline-white">
-            <div className="flex flex-col gap-7 sm:flex-row sm:items-end sm:justify-between">
-              <div className="min-w-0">
-                <p className="text-sm font-medium text-white/70">Ready to claim</p>
-                <p className="mt-3 flex items-baseline gap-2 whitespace-nowrap font-mono font-semibold leading-none tracking-[-0.04em] tabular-nums text-[length:var(--hero-m)] sm:text-[length:var(--hero-d)]" style={heroSize(compactG(total))} title={`${fmtGD(total)} G$`} aria-label={`${fmtGD(total)} G$`}>
-                  {compactG(total)}<span className="text-xl font-medium tracking-normal text-white/60 sm:text-2xl">G$</span>
-                </p>
-                {urgent && <p className="mt-4 text-base font-medium text-coral-300">{soonest && ready.length > 1 ? "First one" : "It"} {urgent.charAt(0).toLowerCase() + urgent.slice(1)}</p>}
-              </div>
-              {canClaim && (
-                <Button size="lg" className="w-full sm:w-auto" onClick={() => onClaim(batch)} loading={busy} disabled={!live}>
-                  {busy ? STEP_LABEL[step!] : partial ? `Claim ${fmtGD(batchTotal)} G$` : ready.length === 1 ? "Claim" : "Claim all"}
-                </Button>
-              )}
-            </div>
+      <div className="mt-4 grid gap-5">
+        {daily?.loading && !ready.length ? (
+          <section className={panel} role="status" aria-label="Loading your rewards"><Sk dark className="h-4 w-24" /><Sk dark className="mt-3 h-11 w-44 rounded-lg" /><Sk dark className="mt-6 h-[52px] w-full rounded-btn" /></section>
+        ) : total > 0n ? (
+          <section aria-label="Ready to claim" className={panel}>
+            <p className="text-sm font-medium text-white/70">Ready to claim</p>
+            <p className="mt-2 flex items-baseline gap-2 whitespace-nowrap font-mono font-semibold leading-none tracking-[-0.04em] tabular-nums text-[length:var(--hero-m)] sm:text-[length:var(--hero-d)]" style={heroSize(compactG(total))} title={`${fmtGD(total)} G$`} aria-label={`${fmtGD(total)} G$`}>
+              {compactG(total)}<span className="text-xl font-medium tracking-normal text-white/60 sm:text-2xl">G$</span>
+            </p>
+            {urgent && <p className="mt-3 text-[15px] font-medium text-coral-300">{ready.length > 1 ? "The first one" : "Your lesson reward"} {urgent.charAt(0).toLowerCase() + urgent.slice(1)}</p>}
+            {claimNow > 0n && (
+              <Button size="lg" block className="mt-6" onClick={() => onClaim(batch, free > 0n)} loading={busy}>
+                {step ? STEP_LABEL[step] : daily?.busy ? "Claiming your daily G$" : claimNow < total ? `Claim ${fmtGD(claimNow)} G$` : "Claim"}
+              </Button>
+            )}
+          </section>
+        ) : !data.verified ? (
+          <section className={panel}>
+            <p className="text-sm font-medium text-white/70">A quick face check with GoodDollar</p>
+            <p className={title}>Verify to earn G$</p>
+            <ButtonLink href="/home" size="lg" block className="mt-6">Verify</ButtonLink>
           </section>
         ) : (
-          <section aria-label="Ready to claim" className="flex flex-col items-start gap-4 rounded-card bg-sunken px-6 py-7 sm:flex-row sm:items-center sm:justify-between sm:px-9">
-            <p className="font-display text-2xl text-ink">Nothing to claim</p>
-            <ButtonLink href="/learn" variant="primary">Take a lesson</ButtonLink>
+          <section className={panel}>
+            <p className="text-sm font-medium text-white/70">All claimed</p>
+            <p className={title}>{nextDaily(daily?.left ?? null)}</p>
+            <ButtonLink href="/learn" size="lg" block className="mt-6">Take a lesson</ButtonLink>
           </section>
-        )}
-
-        {notices}
-
-        {/* The limit only matters as it fills, so it is one slim line and the bar. */}
-        {!capReached && earned > 0n && (
-          <section aria-label="Today's limit" className="px-1">
-            <p className="flex items-baseline justify-between text-sm text-muted">
-              <span>Today</span>
-              <span><span className="font-mono font-semibold tabular-nums text-ink">{fmtGD(data.earnedToday)}</span> / <span className="font-mono tabular-nums">{fmtGD(data.dailyCap)}</span> G$</span>
-            </p>
-            <Progress className="mt-2 h-1.5" value={cap > 0n ? Number((earned * 1000n) / cap) / 1000 : 0} label="Share of today's limit earned" />
-          </section>
-        )}
-
-        {ready.length > 0 && <ul aria-label="Rewards to claim" className="-mx-3 grid gap-1">{ready.map(row)}</ul>}
-
-        {history.length > 0 && (
-          <div>
-            <button type="button" onClick={() => setShowHistory((v) => !v)} aria-expanded={showHistory}
-              className="-mx-3 inline-flex h-11 cursor-pointer items-center gap-2 rounded-input px-3 text-sm font-medium text-ink-2 transition hover:bg-sunken hover:text-ink">
-              History ({history.length})
-              <ChevronDown size={16} aria-hidden className={cn("transition-transform duration-200", showHistory && "rotate-180")} />
-            </button>
-            {showHistory && <ul className="-mx-3 mt-2 grid gap-1">{history.map(row)}</ul>}
-          </div>
         )}
 
         <div className="grid gap-3 empty:hidden" aria-live="polite">
-          {busy && ready.length <= 1 && <Notice tone="info">{STEP_LABEL[step!]}</Notice>}
           {done && <Notice tone="success">{done}</Notice>}
           {err && <Notice tone="danger">{err}</Notice>}
+          {ready.length > 0 && !data.verified && <Notice tone="warning" title="Verify to claim" action={<ButtonLink href="/home" variant="outline" size="md">Verify with GoodDollar</ButtonLink>}>Rewards need a quick GoodDollar face check.</Notice>}
+          {!live && <Notice tone="info">Lesson rewards are not live yet.</Notice>}
+          {isPaused && <Notice tone="paused" title="Lesson rewards are paused">Yours stay valid for 7 days after you earn them.</Notice>}
+          {data.weekResetsAt && <Notice tone="info">Weekly limit reached. It resets {new Date(data.weekResetsAt).toLocaleString(undefined, { weekday: "long", hour: "numeric", minute: "2-digit" })}.</Notice>}
+          {partial && <Notice tone="info">The rest is over your limit for now. It stays here until it expires.</Notice>}
+          {blocked === "person" && !data.weekResetsAt && <Notice tone="info">You have claimed all you can from lessons today. More opens at {resetAt}.</Notice>}
+          {blocked === "pool" && <Notice tone="info">The reward pool cannot pay your lesson rewards right now. Try again later.</Notice>}
+          {capReached && !blocked && !partial && !data.weekResetsAt && <Notice tone="info">Daily limit reached. It resets at {resetAt}.</Notice>}
         </div>
       </div>
+
+      <nav aria-label="Use your G$" className="mt-6">
+        <ul className="grid gap-1">
+          {MORE.map((m) => (
+            <li key={m.href}>
+              <Link href={m.href} className="-mx-3 flex min-h-[72px] items-center gap-3.5 rounded-input px-3 transition-colors hover:bg-sunken active:bg-sunken">
+                {m.art}
+                <span className="min-w-0 flex-1"><span className="block text-[17px] font-semibold text-ink">{m.title}</span><span className="mt-0.5 block text-sm text-muted">{m.line}</span></span>
+                <ChevronRight size={18} aria-hidden className="shrink-0 text-muted" />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <Sheet open={showHistory} onClose={() => setShowHistory(false)} title="Your lesson rewards">
+        {ready.length > 0 && <><h3 className="text-[13px] font-semibold text-muted">Waiting</h3><ul className="mt-1">{ready.map(row)}</ul></>}
+        {past.length > 0 && <><h3 className={cn("text-[13px] font-semibold text-muted", ready.length > 0 && "mt-6")}>Past</h3><ul className="mt-1">{past.map(row)}</ul></>}
+      </Sheet>
     </AppShell>
   );
 }
+
+/** "Daily G$ in 5h 12m" */
+const nextDaily = (left: number | null) => left !== null && left > 0 ? nextClaimText(left).replace(/^next in/, "Daily G$ in") : "Daily G$ is on its way";

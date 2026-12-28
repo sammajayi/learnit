@@ -61,19 +61,11 @@ export function LearnSkeleton() {
 
 export function EarnSkeleton() {
   return (
-    <AppShell>
-      <TitleSk withAction />
-      <Busy label="Loading your rewards" className="mt-8 grid gap-4 sm:grid-cols-3">
-        <div className="rounded-card bg-ink p-6"><Sk dark className="h-4 w-24" /><Sk dark className="mt-4 h-9 w-36 rounded-lg" /><Sk dark className="mt-3 h-4 w-28" /></div>
-        {[0, 1].map((i) => <div key={i} className={`${card} p-6`}><Sk className="h-4 w-24" /><Sk className="mt-4 h-8 w-28 rounded-lg" /><Sk className="mt-4 h-2 w-full rounded-full" /></div>)}
-      </Busy>
-      <div aria-hidden className={`${card} mt-8 divide-y divide-line`}>
-        <div className="px-6 py-5"><Sk className="h-4 w-32" /><Sk className="mt-2 h-3.5 w-64" /></div>
-        {[0, 1, 2].map((i) => (
-          <div key={i} className="flex items-center gap-4 px-6 py-4">
-            <Sk className="h-10 w-10 rounded-input" /><div className="flex-1"><Sk className="h-4 w-32" /><Sk className="mt-2 h-3 w-24" /></div><Sk className="h-5 w-16" /><Sk className="h-9 w-20 rounded-btn" />
-          </div>
-        ))}
+    <AppShell width="narrow">
+      <TitleSk />
+      <Busy label="Loading your rewards" className="mt-6 rounded-card bg-ink p-6"><Sk dark className="h-4 w-24" /><Sk dark className="mt-3 h-11 w-44 rounded-lg" /><Sk dark className="mt-6 h-[52px] w-full rounded-btn" /></Busy>
+      <div aria-hidden className="mt-8 grid gap-7">
+        {[0, 1, 2].map((i) => <div key={i} className="flex items-center gap-3.5"><Sk className="h-11 w-11 rounded-xl" /><div className="flex-1"><Sk className="h-4 w-24 rounded" /><Sk className="mt-2 h-3.5 w-48 rounded" /></div></div>)}
       </div>
     </AppShell>
   );

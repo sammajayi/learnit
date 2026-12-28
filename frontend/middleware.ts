@@ -6,7 +6,7 @@ import { NextResponse, type NextRequest } from "next/server";
  * other host are redirected to the app host. The admin pages live on their own host (NEXT_PUBLIC_ADMIN_URL, e.g. https://admin.example.com):
  * /admin on any other host is redirected there, and every other path on the admin host goes to /admin. Unset in local dev, where this does nothing.
  */
-const APP_PATHS = ["/home", "/learn", "/chat", "/earn", "/stake", "/profile", "/settings", "/leaderboard", "/league", "/language"];
+const APP_PATHS = ["/home", "/learn", "/chat", "/earn", "/shop", "/stake", "/cashout", "/profile", "/settings", "/leaderboard", "/league", "/language"];
 
 const isAdminPath = (p: string) => p === "/admin" || p.startsWith("/admin/");
 

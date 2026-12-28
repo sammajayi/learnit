@@ -11,12 +11,13 @@ import { ADDR, CHAIN } from "@learnit/backend/chain";
 import { fmtGD } from "@learnit/backend/format";
 import { claimRoom, fitClaims } from "@learnit/backend/claimFit";
 import { RewardsView, type Data, type Step, type V, type VoucherState } from "@/components/rewards/RewardsView";
-import { DailyClaim } from "@/components/ClaimCard";
+import { useDailyClaim } from "@/components/ClaimCard";
 import { ClaimSheet } from "@/components/ClaimSheet";
 import { useAuthGate } from "@/components/useAuthGate";
 import { EarnSkeleton } from "@/components/Skeletons";
 
 
+const sumOf = (vs: V[]) => vs.reduce((n, v) => n + BigInt(v.amount), 0n);
 const toArg = (v: V) => ({ root: v.root, amount: BigInt(v.amount), nonce: BigInt(v.nonce), expiry: BigInt(v.expiry) });
 
 export default function Earn() {
@@ -29,7 +30,7 @@ export default function Earn() {
   const [step, setStep] = useState<Step>(null);
   const [err, setErr] = useState<string | null>(null);
   const [done, setDone] = useState<string | null>(null);
-  const [asking, setAsking] = useState<V[] | null>(null);
+  const [asking, setAsking] = useState<{ batch: V[]; withDaily: boolean } | null>(null);
   const { sendTransaction } = useSendTransaction();
   const { wallets } = useWallets();
   // A LearnIt (built-in) wallet is the one Privy created for the person. Only there can we replace the wallet's own approval window.
@@ -65,6 +66,8 @@ export default function Earn() {
       return claimRoom({ dailyCap, claimedToday, weeklyCap, claimedWeek, dailyBudget, spentToday, balance });
     } });
 
+  const daily = useDailyClaim(ok && !!data?.verified);
+
   if (!data) return <EarnSkeleton />;
 
   const now = Math.floor(Date.now() / 1000);
@@ -76,7 +79,7 @@ export default function Earn() {
   const blocked = room.data && ready.length > 0 && fits.length === 0 ? (fitClaims(ready, room.data.person).length === 0 ? "person" as const : "pool" as const) : null;
 
   /** `own` means the person already confirmed on our sheet, so the wallet's own approval window is skipped. */
-  async function claim(batch: V[], own = false) {
+  async function claim(batch: V[], own = false, already = 0n) {
     if (!pc || !address || !live) return setErr("Rewards are not live yet.");
     setErr(null); setDone(null); setStep("checking");
     try {
@@ -99,24 +102,38 @@ export default function Earn() {
       const receipt = await pc.waitForTransactionReceipt({ hash });
       if (receipt.status !== "success") throw new Error("The transaction failed on the network. Your reward is still here; try again.");
       await Promise.all([qc.invalidateQueries({ queryKey: ["vouchers"] }), qc.invalidateQueries({ queryKey: ["claimRoom"] })]);
-      setDone(`${fmtGD(batch.reduce((n, v) => n + BigInt(v.amount), 0n))} G$ is in your wallet.`);
+      setDone(`${fmtGD(sumOf(batch) + already)} G$ is in your wallet.`);
     } catch (e) {
       const msg = friendlyError(e);
-      setErr(msg);
+      setErr(already > 0n ? `Your daily G$ is in your wallet, but the lesson rewards are not yet. ${msg}` : msg);
       void qc.invalidateQueries({ queryKey: ["claimRoom"] });
       if (STALE_ERRORS.test(msg)) await qc.invalidateQueries({ queryKey: ["vouchers"] });
     } finally { setStep(null); }
   }
 
+  /** Today's free G$ first, then the lesson rewards. They are two contracts, so one failing never holds back the other. */
+  async function claimAll(batch: V[], withDaily: boolean, own = false) {
+    setErr(null); setDone(null);
+    if (withDaily && !daily.ready) { setErr("Connect your wallet first."); return; }
+    const free = withDaily ? BigInt(daily.data?.claimable ?? "0") : 0n;
+    const got = withDaily && (await daily.claim()) ? free : 0n;
+    if (batch.length) await claim(batch, own, got);
+    else if (got > 0n) setDone(`${fmtGD(got)} G$ is in your wallet.`);
+    void qc.invalidateQueries({ queryKey: ["balances"] });
+  }
+
   // The pool counts UTC days. Show the reset in the person's own time.
   const resetAt = new Date((Math.floor(Date.now() / 86_400_000) + 1) * 86_400_000).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
 
-  const askTotal = asking ? fmtGD(asking.reduce((n, v) => n + BigInt(v.amount), 0n)) : "";
+  const askTotal = asking ? fmtGD(sumOf(asking.batch) + (asking.withDaily ? BigInt(daily.data?.claimable ?? "0") : 0n)) : "";
   return (
     <>
-      <RewardsView data={data} fits={fits} blocked={blocked} stateOf={stateOf} now={now} live={live} isPaused={isPaused} step={step} done={done} err={err} resetAt={resetAt} onClaim={(b) => (builtIn ? setAsking(b) : void claim(b))} daily={data.verified ? <DailyClaim /> : undefined} />
-      {address && <ClaimSheet open={!!asking} onClose={() => setAsking(null)} amount={askTotal} address={address}
-        onConfirm={() => { const b = asking; setAsking(null); if (b) void claim(b, true); }} />}
+      <RewardsView data={data} fits={fits} blocked={blocked} stateOf={stateOf} now={now} live={live} isPaused={isPaused} step={step} done={done} err={err ?? daily.err} resetAt={resetAt} 
+        // Our own sheet only stands in for the wallet's window on the lesson rewards; the daily claim alone goes straight to the wallet.
+        onClaim={(batch, withDaily) => (builtIn && batch.length ? setAsking({ batch, withDaily }) : void claimAll(batch, withDaily))}
+        daily={data.verified ? { loading: !daily.data, canClaim: !!daily.data?.canClaim, claimable: daily.data?.claimable ?? "0", left: daily.left, busy: daily.busy } : undefined} />
+      {address && <ClaimSheet open={!!asking} onClose={() => setAsking(null)} amount={askTotal} withDaily={asking?.withDaily} address={address}
+        onConfirm={() => { const a = asking; setAsking(null); if (a) void claimAll(a.batch, a.withDaily, true); }} />}
     </>
   );
 }

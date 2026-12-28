@@ -89,6 +89,8 @@ export default function Chat() {
   const [sending, setSending] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const [buyOpen, setBuyOpen] = useState(false);
+  // The Shop links here with ?buy=1 to open the packs straight away.
+  useEffect(() => { if (new URLSearchParams(window.location.search).get("buy") === "1") setBuyOpen(true); }, []);
   const [transcriptOpen, setTranscriptOpen] = useState(false);
   const [speaking, setSpeaking] = useState(false);
   const end = useRef<HTMLLIElement>(null);

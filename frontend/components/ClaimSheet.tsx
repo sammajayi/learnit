@@ -11,7 +11,7 @@ import { short } from "@learnit/backend/format";
  * The wallet's own approval window shows the rewards pool contract as "To", which reads as if the G$ goes there.
  * A claim only pays INTO the person's wallet, so this sheet shows their address (with Copy) and what it costs.
  */
-export function ClaimSheet({ open, onClose, onConfirm, amount, address }: { open: boolean; onClose: () => void; onConfirm: () => void; amount: string; address: string }) {
+export function ClaimSheet({ open, onClose, onConfirm, amount, address, withDaily = false }: { open: boolean; onClose: () => void; onConfirm: () => void; amount: string; address: string; /** The daily G$ is part of this claim too. */ withDaily?: boolean }) {
   const [copied, setCopied] = useState(false);
   async function copy() {
     try { await navigator.clipboard.writeText(address); setCopied(true); setTimeout(() => setCopied(false), 2000); } catch { /* the address is on screen */ }
@@ -20,7 +20,7 @@ export function ClaimSheet({ open, onClose, onConfirm, amount, address }: { open
     <Sheet open={open} onClose={onClose} title={`Claim ${amount} G$`}>
       <div className="flex items-center gap-3.5">
         <Coin3D size={52} />
-        <p className="text-sm text-muted">Paid from the LearnIt rewards pool</p>
+        <p className="text-sm text-muted">{withDaily ? "Your daily G$ and your lesson rewards" : "Paid from the LearnIt rewards pool"}</p>
       </div>
       <dl className="mt-5 rounded-2xl bg-sunken px-4">
         <div className="flex min-h-14 items-center justify-between gap-3">
