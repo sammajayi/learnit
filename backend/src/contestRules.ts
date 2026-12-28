@@ -1,7 +1,7 @@
 /**
  * The biweekly contest rules, kept free of the database so they are easy to test.
  * A contest is 14 days. It runs only on the start dates in CONTEST_STARTS, so there can be a gap before the next one. Only GoodDollar-verified people can win, and anyone can join on any day. To win you need lessons on
- * 7 days, G$ claims on 3 days and 1 counted invite (see Needs below). The top 10 people who qualify share the prize pool.
+ * 7 days, G$ claims on 3 days and 3 counted invites (see Needs below). The top 10 people who qualify share the prize pool.
  */
 export const CONTEST_DAYS = 14;
 export const PRIZE_RANKS = 10;
@@ -99,10 +99,13 @@ export function lastEndedWindow(today: string, starts = contestStarts()): Contes
  */
 export const MIN_DAYS = 7;
 export const MIN_CLAIM_DAYS = 3;
-export const MIN_REFERRALS = 1;
+export const MIN_REFERRALS = 3;
+/** The first contest (30 Nov 2026) asked for 1. Its results must keep reading the way they were paid. */
+const REFERRALS_BY_START: Record<string, number> = { "2026-11-30": 1 };
 
 export type Needs = { days: number; claimDays: number; referrals: number };
-export const needs = (referralsOn: boolean): Needs => ({ days: MIN_DAYS, claimDays: MIN_CLAIM_DAYS, referrals: referralsOn ? MIN_REFERRALS : 0 });
+/** What a prize takes in the contest that begins on `start`. */
+export const needs = (referralsOn: boolean, start = ""): Needs => ({ days: MIN_DAYS, claimDays: MIN_CLAIM_DAYS, referrals: referralsOn ? REFERRALS_BY_START[start] ?? MIN_REFERRALS : 0 });
 
 export type Progress = { days: number; claimDays: number; referrals: number };
 /** True once a person has done everything a prize needs. */
@@ -162,7 +165,7 @@ export function adviceFor(i: AdviceInput): Advice {
   const top = options[0].id;
   if (top === "lesson") return { kind: "next", cta: i.todayLesson ? null : "lesson", text: i.todayLesson ? `Come back tomorrow for a lesson. You need ${plural(needD, "more lesson day")}.` : `Do a lesson today. You need ${plural(needD, "more lesson day")} and have ${plural(left, "day")} left.` };
   if (top === "claim") return { kind: "next", cta: i.todayClaim ? null : "claim", text: i.todayClaim ? `Claim your daily UBI again tomorrow. You need ${plural(needC, "more claim day")}.` : `Claim your daily UBI today. You need ${plural(needC, "more claim day")}.` };
-  return { kind: "next", cta: "invite", text: `Invite a friend: they need to verify, claim and take a lesson. ${plural(left, "day")} left.` };
+  return { kind: "next", cta: "invite", text: needI === 1 ? `Invite 1 more friend: they need to verify, claim and take a lesson. ${plural(left, "day")} left.` : `Invite ${needI} more friends: each needs to verify, claim and take a lesson. ${plural(left, "day")} left.` };
 }
 
 export type Entry = { userId: string; points: number; days: number; qualified: boolean };

@@ -6,7 +6,7 @@ How the contest works and how it is calculated. The rules live in `backend/src/c
 
 - **Two weeks, on the dates you set.** A contest is 14 days, plus any extension set in `CONTEST_EXTRA_DAYS` (the first one was extended by a week on 14 Dec 2026). It runs only on the start dates in `CONTEST_STARTS`. A contest does not start when the last one ends: add the next date when you want it, and nothing runs in between. In a gap the app shows when the next one starts, and after the last scheduled one it says the contest has ended.
 - **Everyone with points is on the board.** Only people with a valid GoodDollar verification (or a daily claim, which needs one) are listed, and only they can win. Unverified people see a prompt to verify.
-- **A prize takes both learning and inviting.** To be eligible you need all three: a lesson or checkpoint passed on at least **7 of the 14 days** (not in a row), a daily G$ claim on at least **3 days**, and at least **1 counted invite** made during the contest. Nobody wins by lessons alone or invites alone. While referrals are switched off the invite is waived. Everyone still gets points and a place on the board.
+- **A prize takes both learning and inviting.** To be eligible you need all three: a lesson or checkpoint passed on at least **7 of the 14 days** (not in a row), a daily G$ claim on at least **3 days**, and at least **3 counted invites** made during the contest. Nobody wins by lessons alone or invites alone. While referrals are switched off the invite is waived. Everyone still gets points and a place on the board.
 - **Top 10 who qualify share the pool.** The ten highest-ranked people who qualify win a share of the pool. Shares, rank 1 first: 15, 13, 12, 11, 10, 9, 8, 8, 7, 7 percent, so first place gets 60,000 G$ and tenth gets 28,000 G$.
 - **Leaderboard tabs:** "Two weeks" is this contest. "Overall" is the all-time board. The weekly group league is gone: its payout and its midweek nudge no longer run.
 
@@ -54,4 +54,4 @@ Only people who qualify are considered. Winners are checked on-chain at that mom
 ## Open questions
 
 - **Staking.** An idea to require a minimum stake to win is under review. The current minimum stake is 800 G$, which most learners do not hold. Nothing is built for it.
-- Are 7 lesson days, 3 claim days and 1 invite the right bar? They are first guesses. In a trial over 2026-11-18 to 2026-12-01 nobody had a lesson on all 14 days and the best was 9, so 7 should leave real winners; check the numbers after the first contest. Anyone who joins after day 8 cannot reach 7 lesson days, so cannot win that contest.
+- Are 7 lesson days, 3 claim days and 3 invites (1 in the first contest) the right bar? They are first guesses. In a trial over 2026-11-18 to 2026-12-01 nobody had a lesson on all 14 days and the best was 9, so 7 should leave real winners; check the numbers after the first contest. Anyone who joins after day 8 cannot reach 7 lesson days, so cannot win that contest.

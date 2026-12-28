@@ -1,4 +1,5 @@
 "use client";
+import { MIN_CLAIM_DAYS, MIN_DAYS, MIN_REFERRALS } from "@learnit/backend/contestRules";
 import { Medal3D, Trophy3D } from "@/components/art/Objects";
 import { Fragment, useState } from "react";
 import Link from "next/link";
@@ -105,7 +106,7 @@ export default function Leaderboard() {
   const header = (
     <PageHeader title="Leaderboard" action={switcher}
       description={tab === "contest"
-        ? <>To win, do all three: a lesson on at least 7 days, a UBI claim on at least 3 days, and at least 1 friend. Ranked by points. <RulesLink>How points work</RulesLink></>
+        ? <>To win, do all three: a lesson on at least {MIN_DAYS} days, a UBI claim on at least {MIN_CLAIM_DAYS} days, and at least {MIN_REFERRALS} friends who count. Ranked by points. <RulesLink>How points work</RulesLink></>
         : <>Up to 5 points for each lesson, 1 for each daily UBI claim, 8 for each friend who counts. <RulesLink>Full rules</RulesLink></>} />
   );
 

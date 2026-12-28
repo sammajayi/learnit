@@ -72,7 +72,7 @@ async function verifiedSet(userIds: string[], now: Date) {
  */
 export async function rankedContest(w: ContestWindow, now: Date) {
   const { points, parts, progress, days, claimDays } = await standings(w);
-  const need = needs(referralsEnabled());
+  const need = needs(referralsEnabled(), w.start);
   const ids = [...points.keys()];
   const verified = await verifiedSet(ids, now);
   const entered = ids.filter((id) => verified.has(id));
