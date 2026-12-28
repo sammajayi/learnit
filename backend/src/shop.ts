@@ -66,7 +66,7 @@ export async function buyItem(user: User, id: ShopItemId, hash: `0x${string}`) {
   if (await db.creditEntry.findUnique({ where: { ref } })) return { already: true };
   const paid = await paidToTreasury(wallet, hash);
   if (paid < parseUnits(SHOP_ITEMS[id].priceG, 18)) throw new PurchaseError("That payment is less than the price. Contact us and we will sort it out.", 400);
-  if (id === "freeze" && (await inChallenge(wallet))) throw new PurchaseError("You are in a stake challenge. Your payment is kept, and the freeze can be added once the challenge ends.", 409);
+  if (id === "freeze" && (await inChallenge(wallet))) throw new PurchaseError("You have G$ staked. Your payment is kept, and the freeze can be added once your stake ends.", 409);
   try {
     await db.$transaction(async (tx) => {
       await tx.creditEntry.create({ data: { root: (user.whitelistedRoot ?? wallet).toLowerCase(), delta: 0, reason: `shop-${id}`, ref, amount: paid.toString(), wallet } });

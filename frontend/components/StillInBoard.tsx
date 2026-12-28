@@ -37,7 +37,7 @@ export function StillInBoard({ cohortId }: { cohortId: number }) {
             <>
               <p className="mt-2 text-sm text-muted">Today stays open until each learner’s local day ends. Recorded Mercy days count.</p>
               <table className="mt-4 w-full text-sm tabular">
-                <caption className="sr-only">Anonymous challenge progress by day</caption>
+                <caption className="sr-only">Anonymous progress by day</caption>
                 <thead className="border-b border-line text-muted">
                   <tr>
                     <th scope="col" className="py-2 text-left font-medium">Day</th>

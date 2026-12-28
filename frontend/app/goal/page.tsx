@@ -104,13 +104,13 @@ export default function Goal() {
           </div>
 
           {running ? (
-            <Notice tone="info" className="mt-4">You are already in a challenge. You can change your reason here any time.</Notice>
+            <Notice tone="info" className="mt-4">You already have G$ staked. You can change your reason here any time.</Notice>
           ) : chosen && minLabel ? (
             <p className="mt-4 text-pretty text-sm leading-relaxed text-ink-2">
               You put {minLabel} G$ behind it. Finish every day and it comes back{chosen.bonusBps > 0 ? `, plus a ${chosen.bonusBps / 100}% bonus` : ""}. Miss a day and you lose it.
             </p>
           ) : (
-            <Notice tone="info" className="mt-4">No {days} day challenge is open yet. Save your goal now and stake when one opens.</Notice>
+            <Notice tone="info" className="mt-4">You cannot stake for {days} days right now. Save your goal and stake later.</Notice>
           )}
 
           {err && <Notice tone="danger" className="mt-3">{err}</Notice>}

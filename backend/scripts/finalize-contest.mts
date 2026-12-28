@@ -7,6 +7,7 @@
 // The prize is the fixed CONTEST_PRIZE_G in src/contestRules.ts, which is also where the rules live.
 import { db } from "../src/db";
 import { rankedContest } from "../src/contest";
+import { syncStakeEvents } from "../src/stakeIndex";
 import { CONTEST_PRIZE_G, contestStarts, lastEndedWindow, windowStarting, addDays, prizeAmounts, utcDay, PRIZE_RANKS } from "../src/contestRules";
 import { readVerification } from "../src/identity";
 import { isVerifiedNow } from "../src/verifiedGate";
@@ -31,6 +32,7 @@ const cfg = rewardConfig();
 const amounts = prizeAmounts(pool);
 
 // The ranking as it stood once the contest was over (every day closed).
+if (!(await syncStakeEvents(Date.now() + 120_000))) throw new Error("the stake records are not up to date yet, run this again"); // a prize needs a stake
 const { rows } = await rankedContest(w, asOf);
 // Only people who qualified can win: lessons on 7 days, G$ claims on 3 days and the counted invites (3; 1 in the first contest). They are paid by their place among the qualifiers.
 const candidates = rows.filter((r) => r.qualified && r.prizeRank !== null).sort((a, b) => a.prizeRank! - b.prizeRank!);

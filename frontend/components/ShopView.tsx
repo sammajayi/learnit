@@ -46,7 +46,7 @@ export function ShopView({ shop }: { shop: Omit<Shop, "refetch"> & { refetch: ()
           <ul className="grid gap-8">
             {/* Lives come back by themselves, so the button goes as soon as the bar is full, without a reload. */}
             <Row art={<Heart3D size={60} />} title="Refill lives" line={`You have ${lives.lives} of ${lives.max}`} action={price(l, lives.lives >= lives.max ? "full" : l.blocked, "Refill lives")} />
-            <Row art={<Ice3D size={60} />} title="Streak freeze" line={f.blocked === "challenge" ? "Not on sale during a stake challenge" : data.freezes > 0 ? `You have ${data.freezes} of ${data.freezeCap}` : "Covers a missed day"} action={price(f, f.blocked, "Buy a streak freeze")} />
+            <Row art={<Ice3D size={60} />} title="Streak freeze" line={f.blocked === "challenge" ? "Not on sale while you have G$ staked" : data.freezes > 0 ? `You have ${data.freezes} of ${data.freezeCap}` : "Covers a missed day"} action={price(f, f.blocked, "Buy a streak freeze")} />
             <Row art={<Bubble3D size={60} />} title="Chat credits" line="Practise with Joe" action={<ButtonLink href="/chat?buy=1" variant="outline" block className="px-2">Packs</ButtonLink>} />
           </ul>
         )}

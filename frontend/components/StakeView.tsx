@@ -170,7 +170,7 @@ export function StakeBody({ view, today, tz, gd, freezes, lessonHref, a, blocker
   blocker: Parameters<typeof StakeJoin>[0]["blocker"]; initialDays?: number; initialAmount?: string;
 }) {
   const lesson = (variant?: "outline") => <ButtonLink href={lessonHref} size="lg" block variant={variant}>Take a lesson</ButtonLink>;
-  if (view.kind === "none") return <Moment title="No challenge is open" action={lesson()}><p>When one opens, you can put G$ on your streak here and get it back by learning every day.</p></Moment>;
+  if (view.kind === "none") return <Moment title="Staking is closed right now" action={lesson()}><p>When it opens again, you can put G$ on your streak here and get it back by learning every day.</p></Moment>;
   if (view.kind === "join") return <StakeJoin options={view.options} gd={gd} tz={tz} a={a} blocker={blocker} initialDays={initialDays} initialAmount={initialAmount} />;
   const c = view.c, len = stakeDays(c), stake = c.mine!.stake;
   if (view.kind === "run") return <Running c={c} today={today} tz={tz} freezes={freezes} lessonHref={lessonHref} />;
@@ -182,18 +182,18 @@ export function StakeBody({ view, today, tz, gd, freezes, lessonHref, a, blocker
   );
   if (view.kind === "check") return view.overdue ? (
     <Moment title="The results are late" action={<Button size="lg" block loading={a.busy} onClick={() => a.refund(c.id)}>{a.stepLabel ?? `Take back ${fmtGD(stake)} G$`}</Button>}>
-      <p>You can cancel the challenge now. Everyone in it gets their stake back.</p>
+      <p>You can cancel it now. Everyone who staked with you gets their stake back.</p>
       <p className="text-[15px] text-muted">Your wallet asks twice: cancel, then withdraw.</p>
     </Moment>
   ) : (
-    <Moment title={missedDay(c, today) ? "The challenge is over" : `All ${len} days done`} action={lesson("outline")}>
+    <Moment title={missedDay(c, today) ? "Your stake has ended" : `All ${len} days done`} action={lesson("outline")}>
       {c.resultsFinal ? <p>The results are in. You can withdraw your <G wei={stake} /> here soon.</p> : <p>We are confirming the results. Then you can withdraw your <G wei={stake} /> here.</p>}
       {!c.resultsFinal && c.voidableAt !== null && <p className="text-[15px] text-muted">If they are not confirmed by {dateIn(c.voidableAt, tz)}, you can take your stake back.</p>}
     </Moment>
   );
   const extra = BigInt(c.mine!.payout) - BigInt(stake);
   return (
-    <Moment title={c.voided ? "Challenge cancelled" : `You did all ${len} days`} action={<Button size="lg" block loading={a.busy} onClick={() => a.withdraw(c.id)}>{a.stepLabel ?? `Withdraw ${fmtGD(c.mine!.payout)} G$`}</Button>}>
+    <Moment title={c.voided ? "This one was cancelled" : `You did all ${len} days`} action={<Button size="lg" block loading={a.busy} onClick={() => a.withdraw(c.id)}>{a.stepLabel ?? `Withdraw ${fmtGD(c.mine!.payout)} G$`}</Button>}>
       {c.voided ? <p>The results were not confirmed in time, so your <G wei={c.mine!.payout} /> stake is yours to take back.</p>
         : extra > 0n ? <p><G wei={c.mine!.payout} /> is yours: your {fmtGD(stake)} back, plus {fmtGD(extra)} extra.</p>
         : <p>Your <G wei={c.mine!.payout} /> stake is yours to take back.</p>}

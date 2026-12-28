@@ -17,8 +17,8 @@ import { cn } from "@/lib/cn";
 type Tab = "contest" | "all";
 type Row = { you: boolean; wallet: string; name: string; avatarUrl: string | null; course?: string; points: number; rank: number };
 type ContestRow = { you: boolean; name: string; avatarUrl: string | null; course?: string; points: number; qualified: boolean; rank: number; prize: number | null };
-type Progress = { days: number; claimDays: number; referrals: number };
-type Advice = { kind: "next" | "qualified" | "out"; text: string; cta: "verify" | "lesson" | "claim" | "invite" | null };
+type Progress = { days: number; claimDays: number; referrals: number; stakes: number };
+type Advice = { kind: "next" | "qualified" | "out"; text: string; cta: "verify" | "lesson" | "claim" | "invite" | "stake" | null };
 type ContestBoard = {
   contest: { index: number; start: string; end: string; endsAt: string; status: "upcoming" | "live" | "ended"; today: string; dates: string[] };
   prizeG: number; prizeRanks: number; entered: number; qualified: number; need: Progress; rows: ContestRow[];
@@ -106,7 +106,7 @@ export default function Leaderboard() {
   const header = (
     <PageHeader title="Leaderboard" action={switcher}
       description={tab === "contest"
-        ? <>To win, do all three: a lesson on at least {MIN_DAYS} days, a UBI claim on at least {MIN_CLAIM_DAYS} days, and at least {MIN_REFERRALS} friends who count. Ranked by points. <RulesLink>How points work</RulesLink></>
+        ? <>To win, do all four: a lesson on at least {MIN_DAYS} days, a UBI claim on at least {MIN_CLAIM_DAYS} days, at least {MIN_REFERRALS} friends who count, and one stake. Ranked by points. <RulesLink>How points work</RulesLink></>
         : <>Up to 5 points for each lesson, 1 for each daily UBI claim, 8 for each friend who counts. <RulesLink>Full rules</RulesLink></>} />
   );
 
@@ -144,6 +144,7 @@ const CTA: Record<NonNullable<Advice["cta"]>, { label: string; href: string }> =
   claim: { label: "Claim your G$", href: "/earn" },
   invite: { label: "Invite a friend", href: "/profile" },
   verify: { label: "Verify now", href: "/home" },
+  stake: { label: "Stake G$", href: "/stake" },
 };
 const ADVICE_TITLE: Record<Advice["kind"], string> = { next: "Next step", qualified: "You qualify", out: "Out of reach" };
 
@@ -180,7 +181,7 @@ function Contest({ data }: { data: ContestBoard | undefined }) {
       <Card className="mt-8 p-5 sm:p-6">
         <p className="text-[13px] font-medium text-muted">Next contest</p>
         <p className="mt-1.5 text-2xl font-semibold tracking-[-0.02em] text-ink">Starts in {startsIn} day{startsIn === 1 ? "" : "s"}</p>
-        <p className="mt-2 text-sm text-ink-2">The top {data.prizeRanks} who do all three share {gd(data.prizeG)}.</p>
+        <p className="mt-2 text-sm text-ink-2">The top {data.prizeRanks} who do all four share {gd(data.prizeG)}.</p>
         {!me.verified && <Notice tone="info" className="mt-4" title="Verify to enter">Only verified people can win. A quick GoodDollar face check takes a minute.</Notice>}
       </Card>
     );
@@ -221,6 +222,7 @@ function Contest({ data }: { data: ContestBoard | undefined }) {
             <Bar label="Lesson days" n={me.progress.days} total={need.days} />
             <Bar label="Claim days" n={me.progress.claimDays} total={need.claimDays} />
             {need.referrals > 0 && <Bar label="Friends" n={me.progress.referrals} total={need.referrals} />}
+            {need.stakes > 0 && <Bar label="Stake" n={me.progress.stakes} total={need.stakes} />}
           </ul>
         )}
         {me.verified && need.referrals > 0 && me.progress.referrals < need.referrals && <p className="mt-2 text-xs text-muted">A friend counts once they verify, claim and take a lesson.</p>}

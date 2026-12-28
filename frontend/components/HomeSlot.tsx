@@ -56,7 +56,7 @@ export function HomeSlot({ today }: { today: Today }) {
   if (running?.progress) {
     const p = running.progress;
     cards.push({ key: "stake", node: (
-      <SlotCard art={<Flame3D size={40} />} title={`Your challenge: day ${Math.min(p.completed + (today.todayDone ? 0 : 1), p.required.length)} of ${p.required.length}`}
+      <SlotCard art={<Flame3D size={40} />} title={`Your stake: day ${Math.min(p.completed + (today.todayDone ? 0 : 1), p.required.length)} of ${p.required.length}`}
         line={<><span className="font-mono tabular">{fmtGD(running.mine!.stake)} G$</span> staked. {today.todayDone ? "Today is done." : "Today's lesson keeps you in."}</>} />
     ) });
   }
