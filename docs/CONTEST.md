@@ -33,7 +33,7 @@ How the contest works and how it is calculated. The rules live in `backend/src/c
 
 | Setting | What it does | Default |
 |---|---|---|
-| `CONTEST_STARTS` | Start dates of the contests, comma-separated `YYYY-MM-DD`. A date that falls inside the 14 days of the one before it is ignored. `CONTEST_START` (one date) still works. | `2026-11-30` |
+| `CONTEST_STARTS` | Start dates of the contests, comma-separated `YYYY-MM-DD`. A date that falls inside the 14 days of the one before it is ignored. `CONTEST_START` (one date) still works. | `2026-11-30,2026-12-29` |
 | `CONTEST_EXTRA_DAYS` | Extra days for one contest, by its start date, as `date:days` pairs (comma-separated). The 30 Nov 2026 contest is extended by 7 days by default, so it runs 21 days and ends on 20 Dec. An empty value turns every extension off. | `2026-11-30:7` |
 | `CONTEST_SHARES` | Ten comma-separated percentages, rank 1 first | `15,13,12,11,10,9,8,8,7,7` |
 

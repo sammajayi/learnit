@@ -218,3 +218,18 @@ describe("an extended contest", () => {
     try { expect(contestWindow("2026-12-10", A).end).toBe("2026-12-13"); } finally { reset(); }
   });
 });
+
+describe("the schedule in code", () => {
+  it("runs the second contest from 29 Dec 2026 to 11 Jan 2027, after the first one ended on 20 Dec", () => {
+    const saved = { s: process.env.CONTEST_STARTS, o: process.env.CONTEST_START, x: process.env.CONTEST_EXTRA_DAYS };
+    delete process.env.CONTEST_STARTS; delete process.env.CONTEST_START; delete process.env.CONTEST_EXTRA_DAYS;
+    try {
+      expect(contestStarts()).toEqual(["2026-11-30", "2026-12-29"]);
+      expect(contestWindow("2026-12-28").status).toBe("upcoming");
+      expect(contestWindow("2026-12-29")).toMatchObject({ index: 1, start: "2026-12-29", end: "2027-01-11", status: "live", endsAt: "2027-01-12T00:00:00.000Z" });
+      expect(contestWindow("2027-01-12").status).toBe("ended");
+    } finally {
+      for (const [k, v] of [["CONTEST_STARTS", saved.s], ["CONTEST_START", saved.o], ["CONTEST_EXTRA_DAYS", saved.x]] as const) if (v === undefined) delete process.env[k]; else process.env[k] = v;
+    }
+  });
+});
