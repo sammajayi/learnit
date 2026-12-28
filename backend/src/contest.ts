@@ -4,13 +4,25 @@ import { nameFor, avatarUrlFor } from "./profile";
 import { pointsFor } from "./points";
 import { partsOf, totalOf, type Parts } from "./boardPoints";
 import { countedReferrals, referralsEnabled } from "./referrals";
-import { addDays, adviceFor, CONTEST_PRIZE_G, contestWindow, needs, prizeAmounts, qualified, rankContest, utcDay, PRIZE_RANKS, type ContestWindow, type Progress } from "./contestRules";
+import { cohortSpans } from "./cohorts";
+import { addDays, adviceFor, CONTEST_PRIZE_G, contestWindow, needs, prizeAmounts, qualified, rankContest, stakeCounts, utcDay, PRIZE_RANKS, type ContestWindow, type Progress } from "./contestRules";
 
 export const CONTEST_SHOWN = 25; // rows sent to the app: the top of the board, plus the person asking
 
 /** `rank` is the place on the board, for everyone. `prizeRank` is the place among the people who qualify for a prize, and the prize goes by that. */
 /** `prize` is in G$ (see CONTEST_PRIZE_G): the share this person is on course for, for the top 10 who qualify. */
 export type ContestRow = { userId: string; name: string; avatarUrl: string | null; course: string; points: number; days: number; qualified: boolean; rank: number; prizeRank: number | null; prize: number | null };
+
+/** The wallets (lower case) with a stake in a challenge that runs during the contest, from our copy of the chain's stake records. */
+async function contestStakers(w: ContestWindow) {
+  const events = await db.stakeEvent.findMany({ select: { cohortId: true, wallet: true }, distinct: ["cohortId", "wallet"] });
+  const ids = [...new Set(events.map((e) => e.cohortId))];
+  const spans = new Map((await db.cohort.findMany({ where: { id: { in: ids } }, select: { id: true, startAt: true, endAt: true } })).map((c) => [c.id, c]));
+  // A challenge nobody has opened in the app yet is not in our table: read its dates from the chain.
+  const missing = ids.filter((id) => !spans.has(id));
+  if (missing.length) for (const [id, s] of await cohortSpans(missing)) spans.set(id, { id, startAt: new Date(s.start * 1000), endAt: new Date(s.end * 1000) });
+  return new Set(events.filter((e) => { const c = spans.get(e.cohortId); return !!c && stakeCounts(c, w); }).map((e) => e.wallet.toLowerCase()));
+}
 
 /**
  * Who has passed what in a contest, per person: points (the best score of each lesson or checkpoint, as on the other boards) and the days they showed up.
@@ -35,24 +47,27 @@ async function standings(w: ContestWindow) {
   // The other two parts of the points, as on the Overall board: a point for each day with a daily G$ claim, and the invites that count (see boardPoints.ts).
   // They only add to people who passed a lesson in the window, so a claim or an invite alone does not put anyone on the board.
   const from = new Date(`${w.start}T00:00:00Z`), to = new Date(`${addDays(w.end, 1)}T00:00:00Z`);
-  const [claims, referred] = await Promise.all([
+  const [claims, referred, stakers, people] = await Promise.all([
     db.ubiClaim.findMany({ where: { claimedAt: { gte: from, lt: to } }, select: { userId: true, claimedAt: true } }),
     countedReferrals({ from, to }),
+    contestStakers(w),
+    db.user.findMany({ where: { id: { in: [...days.keys()] } }, select: { id: true, wallet: true } }),
   ]);
+  const staked = new Set(people.filter((u) => stakers.has(u.wallet.toLowerCase())).map((u) => u.id));
   const claimDays = new Map<string, Set<string>>();
   for (const c of claims) (claimDays.get(c.userId) ?? claimDays.set(c.userId, new Set()).get(c.userId)!).add(c.claimedAt.toISOString().slice(0, 10));
 
   const parts = new Map<string, Parts>();
   const points = new Map<string, number>();
-  // What each person has done towards a prize (see contestRules.ts): lesson days, claim days and counted invites.
+  // What each person has done towards a prize (see contestRules.ts): lesson days, claim days, counted invites and a stake.
   const progress = new Map<string, Progress>();
   for (const [id, lp] of lessonPoints) {
     const p = partsOf(lp, claimDays.get(id)?.size ?? 0, referred.get(id) ?? 0);
     parts.set(id, p);
     points.set(id, totalOf(p));
-    progress.set(id, { days: days.get(id)?.size ?? 0, claimDays: claimDays.get(id)?.size ?? 0, referrals: referred.get(id) ?? 0 });
+    progress.set(id, { days: days.get(id)?.size ?? 0, claimDays: claimDays.get(id)?.size ?? 0, referrals: referred.get(id) ?? 0, stakes: staked.has(id) ? 1 : 0 });
   }
-  return { points, parts, progress, days, claimDays };
+  return { points, parts, progress, days, claimDays, stakers };
 }
 
 /** Verified for display: verification not run out, or a daily G$ claim already made (a claim needs verification). The prize is paid only after an on-chain check. */
@@ -71,7 +86,7 @@ async function verifiedSet(userIds: string[], now: Date) {
  * Rows keep the user id, for paying winners.
  */
 export async function rankedContest(w: ContestWindow, now: Date) {
-  const { points, parts, progress, days, claimDays } = await standings(w);
+  const { points, parts, progress, days, claimDays, stakers } = await standings(w);
   const need = needs(referralsEnabled(), w.start);
   const ids = [...points.keys()];
   const verified = await verifiedSet(ids, now);
@@ -80,31 +95,35 @@ export async function rankedContest(w: ContestWindow, now: Date) {
   const byId = new Map(users.map((u) => [u.id, u]));
   const prizes = prizeAmounts(CONTEST_PRIZE_G);
   const ranked = rankContest(entered.map((id) => {
-    const p = progress.get(id) ?? { days: 0, claimDays: 0, referrals: 0 };
+    const p = progress.get(id) ?? { days: 0, claimDays: 0, referrals: 0, stakes: 0 };
     return { userId: id, points: points.get(id) ?? 0, days: p.days, qualified: qualified(p, need) };
   }));
   const rows: ContestRow[] = ranked.map((r) => {
     const u = byId.get(r.userId)!;
     return { ...r, name: nameFor(u), avatarUrl: avatarUrlFor(u), course: u.course, prize: r.prizeRank !== null && r.prizeRank <= PRIZE_RANKS && prizes[r.prizeRank - 1] > 0 ? prizes[r.prizeRank - 1] : null };
   });
-  return { rows, points, parts, progress, days, claimDays, verified, need };
+  return { rows, points, parts, progress, days, claimDays, stakers, verified, need };
 }
 
 /** The board for the contest that is on now: verified people only, everyone ranked by points, with what each person still needs to win and the prize on course. */
 export async function contestBoard(user: User, now = new Date()) {
   const todayUtc = utcDay(now);
   const w = contestWindow(todayUtc);
-  const { rows, points, progress, days, claimDays, verified, need } = await rankedContest(w, now);
+  const [{ rows, points, progress, days, claimDays, stakers, verified, need }, toJoin] = await Promise.all([
+    rankedContest(w, now),
+    db.cohort.count({ where: { startAt: { gt: new Date(now.getTime() - 86400_000) } } }), // joining closes a day after a challenge starts
+  ]);
 
   // The person asking: where they stand and what to tell them. They may not be in the board (not verified, or no lesson yet).
   const mine = rows.find((r) => r.userId === user.id) ?? null;
-  const mineProgress = progress.get(user.id) ?? { days: 0, claimDays: 0, referrals: 0 };
+  const mineProgress = progress.get(user.id) ?? { days: 0, claimDays: 0, referrals: 0, stakes: stakers.has(user.wallet.toLowerCase()) ? 1 : 0 };
   const meVerified = verified.has(user.id) || (await verifiedSet([user.id], now)).has(user.id);
   const qualifiers = rows.filter((r) => r.qualified);
   const at = qualifiers.findIndex((r) => r.userId === user.id);
   const advice = adviceFor({
     verified: meVerified, progress: mineProgress, need, qualified: mine?.qualified ?? false, prizeRank: mine?.prizeRank ?? null, points: mine?.points ?? 0,
     daysLeft: w.dates.filter((d) => d >= todayUtc).length,
+    stakeOpen: toJoin > 0,
     todayLesson: days.get(user.id)?.has(todayUtc) ?? false,
     todayClaim: claimDays.get(user.id)?.has(todayUtc) ?? false,
     ahead: at > 0 ? { name: qualifiers[at - 1].name, points: qualifiers[at - 1].points } : null,

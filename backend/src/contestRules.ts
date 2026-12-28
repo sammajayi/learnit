@@ -1,7 +1,7 @@
 /**
  * The biweekly contest rules, kept free of the database so they are easy to test.
  * A contest is 14 days. It runs only on the start dates in CONTEST_STARTS, so there can be a gap before the next one. Only GoodDollar-verified people can win, and anyone can join on any day. To win you need lessons on
- * 7 days, G$ claims on 3 days and 3 counted invites (see Needs below). The top 10 people who qualify share the prize pool.
+ * 7 days, G$ claims on 3 days, 3 counted invites and a stake (see Needs below). The top 10 people who qualify share the prize pool.
  */
 export const CONTEST_DAYS = 14;
 export const PRIZE_RANKS = 10;
@@ -96,20 +96,27 @@ export function lastEndedWindow(today: string, starts = contestStarts()): Contes
  * - lesson days: a lesson or checkpoint passed on at least MIN_DAYS of the 14 days (not necessarily in a row).
  * - claim days: a daily G$ claim on at least MIN_CLAIM_DAYS days.
  * - referrals: at least MIN_REFERRALS counted invites made during the contest. Waived while referrals are switched off, so a prize can still be won.
+ * - stake: G$ staked in at least one challenge that runs during the contest (stakeCounts). Losing that stake does not undo it.
  */
 export const MIN_DAYS = 7;
 export const MIN_CLAIM_DAYS = 3;
 export const MIN_REFERRALS = 3;
 /** The first contest (30 Nov 2026) asked for 1. Its results must keep reading the way they were paid. */
 const REFERRALS_BY_START: Record<string, number> = { "2026-11-30": 1 };
+/** Stakes a prize takes. The first contest asked for none. */
+export const MIN_STAKES = 1;
+const STAKES_BY_START: Record<string, number> = { "2026-11-30": 0 };
 
-export type Needs = { days: number; claimDays: number; referrals: number };
+export type Needs = { days: number; claimDays: number; referrals: number; stakes: number };
 /** What a prize takes in the contest that begins on `start`. */
-export const needs = (referralsOn: boolean, start = ""): Needs => ({ days: MIN_DAYS, claimDays: MIN_CLAIM_DAYS, referrals: referralsOn ? REFERRALS_BY_START[start] ?? MIN_REFERRALS : 0 });
+export const needs = (referralsOn: boolean, start = ""): Needs => ({ days: MIN_DAYS, claimDays: MIN_CLAIM_DAYS, referrals: referralsOn ? REFERRALS_BY_START[start] ?? MIN_REFERRALS : 0, stakes: STAKES_BY_START[start] ?? MIN_STAKES });
 
-export type Progress = { days: number; claimDays: number; referrals: number };
+/** True when a stake challenge runs at any point during the contest, so a stake in it counts. Its end is the moment it is over. */
+export const stakeCounts = (c: { startAt: Date; endAt: Date }, w: Pick<ContestWindow, "start" | "endsAt">) => c.startAt.getTime() < Date.parse(w.endsAt) && c.endAt.getTime() > ms(w.start);
+
+export type Progress = { days: number; claimDays: number; referrals: number; stakes: number };
 /** True once a person has done everything a prize needs. */
-export const qualified = (p: Progress, need: Needs) => p.days >= need.days && p.claimDays >= need.claimDays && p.referrals >= need.referrals;
+export const qualified = (p: Progress, need: Needs) => p.days >= need.days && p.claimDays >= need.claimDays && p.referrals >= need.referrals && p.stakes >= need.stakes;
 
 /**
  * The prize is a fixed 400,000 G$, shared by the top 10 who qualify. That is about $50: the G$ price was about $0.000125 on 30 Nov 2026, or roughly 8,000 G$
@@ -118,7 +125,7 @@ export const qualified = (p: Progress, need: Needs) => p.days >= need.days && p.
  */
 export const CONTEST_PRIZE_G = 400_000;
 
-export type Cta = "verify" | "lesson" | "claim" | "invite";
+export type Cta = "verify" | "lesson" | "claim" | "invite" | "stake";
 export type Advice = { kind: "next" | "qualified" | "out"; text: string; cta: Cta | null };
 
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
@@ -132,6 +139,7 @@ export type AdviceInput = {
   daysLeft: number;                                   // days left in the contest, counting today
   todayLesson: boolean;                               // already passed a lesson today
   todayClaim: boolean;                                // already made today's G$ claim
+  stakeOpen: boolean;                                 // there is a stake challenge to join right now
   qualified: boolean;
   prizeRank: number | null;                           // place among the people who qualify
   points: number;
@@ -154,16 +162,20 @@ export function adviceFor(i: AdviceInput): Advice {
     return { kind: "qualified", text, cta: null };
   }
   const left = i.daysLeft, p = i.progress, n = i.need;
-  const needD = Math.max(0, n.days - p.days), needC = Math.max(0, n.claimDays - p.claimDays), needI = Math.max(0, n.referrals - p.referrals);
+  const needD = Math.max(0, n.days - p.days), needC = Math.max(0, n.claimDays - p.claimDays), needI = Math.max(0, n.referrals - p.referrals), needS = p.stakes < n.stakes;
   const reachable = needD <= left && needC <= left && (needI === 0 || left >= 2);
   if (!reachable) return { kind: "out", text: "Your points still count on Overall, and the next contest starts fresh.", cta: null };
   const options: { id: Cta; slack: number; order: number }[] = [];
   if (needD) options.push({ id: "lesson", slack: left - needD, order: 0 });
   if (needI) options.push({ id: "invite", slack: left - 2, order: 1 });
   if (needC) options.push({ id: "claim", slack: left - needC, order: 2 });
+  // Joining a challenge closes long before the contest does, so a stake is next once today's lesson is done. With nothing to join it is left out.
+  if (needS && i.stakeOpen) options.push({ id: "stake", slack: i.todayLesson ? 0 : left - 1, order: 3 });
+  if (!options.length) return { kind: "next", text: "You still need a stake. Join the next challenge when it opens.", cta: null };
   options.sort((a, b) => a.slack - b.slack || a.order - b.order);
   const top = options[0].id;
   if (top === "lesson") return { kind: "next", cta: i.todayLesson ? null : "lesson", text: i.todayLesson ? `Come back tomorrow for a lesson. You need ${plural(needD, "more lesson day")}.` : `Do a lesson today. You need ${plural(needD, "more lesson day")} and have ${plural(left, "day")} left.` };
+  if (top === "stake") return { kind: "next", cta: "stake", text: "Stake G$ on your streak. A prize needs one stake during the contest." };
   if (top === "claim") return { kind: "next", cta: i.todayClaim ? null : "claim", text: i.todayClaim ? `Claim your daily UBI again tomorrow. You need ${plural(needC, "more claim day")}.` : `Claim your daily UBI today. You need ${plural(needC, "more claim day")}.` };
   return { kind: "next", cta: "invite", text: needI === 1 ? `Invite 1 more friend: they need to verify, claim and take a lesson. ${plural(left, "day")} left.` : `Invite ${needI} more friends: each needs to verify, claim and take a lesson. ${plural(left, "day")} left.` };
 }

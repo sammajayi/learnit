@@ -6,7 +6,7 @@ How the contest works and how it is calculated. The rules live in `backend/src/c
 
 - **Two weeks, on the dates you set.** A contest is 14 days, plus any extension set in `CONTEST_EXTRA_DAYS` (the first one was extended by a week on 14 Dec 2026). It runs only on the start dates in `CONTEST_STARTS`. A contest does not start when the last one ends: add the next date when you want it, and nothing runs in between. In a gap the app shows when the next one starts, and after the last scheduled one it says the contest has ended.
 - **Everyone with points is on the board.** Only people with a valid GoodDollar verification (or a daily claim, which needs one) are listed, and only they can win. Unverified people see a prompt to verify.
-- **A prize takes both learning and inviting.** To be eligible you need all three: a lesson or checkpoint passed on at least **7 of the 14 days** (not in a row), a daily G$ claim on at least **3 days**, and at least **3 counted invites** made during the contest. Nobody wins by lessons alone or invites alone. While referrals are switched off the invite is waived. Everyone still gets points and a place on the board.
+- **A prize takes both learning and inviting.** To be eligible you need all four: a lesson or checkpoint passed on at least **7 of the 14 days** (not in a row), a daily G$ claim on at least **3 days**, at least **3 counted invites** made during the contest, and **a stake** in at least one challenge that runs during the contest (a stake that is later lost still counts; the first contest did not ask for one). Keep a challenge open to join for the whole contest, or people who start late cannot win. Nobody wins by lessons alone or invites alone. While referrals are switched off the invite is waived. Everyone still gets points and a place on the board.
 - **Top 10 who qualify share the pool.** The ten highest-ranked people who qualify win a share of the pool. Shares, rank 1 first: 15, 13, 12, 11, 10, 9, 8, 8, 7, 7 percent, so first place gets 60,000 G$ and tenth gets 28,000 G$.
 - **Leaderboard tabs:** "Two weeks" is this contest. "Overall" is the all-time board. The weekly group league is gone: its payout and its midweek nudge no longer run.
 
@@ -25,9 +25,9 @@ How the contest works and how it is calculated. The rules live in `backend/src/c
 
 - The contest card shows your rank, the days left, and one **next step** line worked out from what you still need (`adviceFor` in `contestRules.ts`). It picks the requirement with the least room to spare and adds one button: lessons go to Learn, and the claim, invite and verify cards are on Home.
 - If a prize is out of reach (not enough days left for what is still missing), it says so and points to Overall.
-- Three small bars show lesson days, claim days and friends against what a prize needs. The prize line is one sentence under them.
+- Small bars show lesson days, claim days, friends and the stake against what a prize needs. The prize line is one sentence under them.
 - The list shows the top 3 and the people just above and below you. "Show the full board" opens the rest.
-- **The rules page** (`/contest`, public, no sign-in) lists the dates, the three things a prize takes, how points work and the prize split. Every number comes from the same constants as the scoring, so it cannot drift. The leaderboard header links to it, and it links back. It is the page to link from emails and posts.
+- **The rules page** (`/contest`, public, no sign-in) lists the dates, the four things a prize takes, how points work and the prize split. Every number comes from the same constants as the scoring, so it cannot drift. The leaderboard header links to it, and it links back. It is the page to link from emails and posts.
 
 ## Settings
 

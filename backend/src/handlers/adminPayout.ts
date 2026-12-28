@@ -4,6 +4,7 @@ import { adminFail, requireAdmin } from "../adminAuth";
 import { ADDR } from "../chain";
 import { ADMIN_SAFE } from "../chatCredits";
 import { rankedContest } from "../contest";
+import { topUpStakeEvents } from "../stakeIndex";
 import { CONTEST_PRIZE_G, PRIZE_RANKS, addDays, contestWindow, prizeAmounts, utcDay } from "../contestRules";
 import { publicClient, readVerification } from "../identity";
 import { isVerifiedNow } from "../verifiedGate";
@@ -46,6 +47,8 @@ export async function GET(req: Request) {
     const state: AdminPayout["state"] = today >= opens && w.status === "ended" ? "open" : "locked";
     const asOf = state === "open" ? new Date(`${opens}T12:00:00Z`) : now; // once open, the ranking as it stood when every day was closed
 
+    // A prize needs a stake, so our copy of the stake records must be up to date before anyone is left out.
+    if (!(await topUpStakeEvents(8_000))) return Response.json({ error: "The stake records are still catching up. Try again in a minute." }, { status: 503 });
     const { rows } = await rankedContest(w, asOf);
     const candidates = rows.filter((r) => r.qualified && r.prizeRank !== null).sort((a, b) => a.prizeRank! - b.prizeRank!);
     const amounts = prizeAmounts(CONTEST_PRIZE_G);
