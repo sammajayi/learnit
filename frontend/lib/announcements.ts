@@ -9,9 +9,9 @@ export type Announcement = Omit<Notice, "id"> & { id: string; from: string; unti
 
 export const ANNOUNCEMENTS: Announcement[] = [
   {
-    id: "lesson-2026-12-18", from: "2026-12-18", until: "2026-12-19",
-    art: "flame", title: "Take today's lesson", body: "Ten minutes keeps your streak alive and your G$ coming.",
-    cta: { label: "Start a lesson", href: "/learn" },
+    id: "contest-2026-12-29", from: "2026-12-28", until: "2027-01-02",
+    art: "trophy", title: "New contest: 29 Dec to 11 Jan", body: "The top 10 who qualify share 400,000 G$. This time you need 3 friends and a stake.",
+    cta: { label: "See how to win", href: "/contest" },
   },
 ];
 

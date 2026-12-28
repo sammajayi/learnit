@@ -175,12 +175,12 @@ function Contest({ data }: { data: ContestBoard | undefined }) {
   const [full, setFull] = useState(false);
   if (!data) return <ListSkeleton />;
   const { contest, me, need } = data;
-  const startsIn = Math.max(1, Math.round((Date.parse(`${contest.start}T00:00:00Z`) - Date.parse(`${contest.today}T00:00:00Z`)) / 86400_000));
+  const startsIn = timeLeft(`${contest.start}T00:00:00Z`);
   if (contest.status === "upcoming") {
     return (
       <Card className="mt-8 p-5 sm:p-6">
         <p className="text-[13px] font-medium text-muted">Next contest</p>
-        <p className="mt-1.5 text-2xl font-semibold tracking-[-0.02em] text-ink">Starts in {startsIn} day{startsIn === 1 ? "" : "s"}</p>
+        <p className="mt-1.5 text-2xl font-semibold tracking-[-0.02em] text-ink">Starts in {startsIn.n} {startsIn.unit}</p>
         <p className="mt-2 text-sm text-ink-2">The top {data.prizeRanks} who do all four share {gd(data.prizeG)}.</p>
         {!me.verified && <Notice tone="info" className="mt-4" title="Verify to enter">Only verified people can win. A quick GoodDollar face check takes a minute.</Notice>}
       </Card>
