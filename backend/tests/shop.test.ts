@@ -18,6 +18,7 @@ vi.mock("../src/db", async () => {
         entries.set(data.ref, data);
       },
     },
+    stakeEvent: { findMany: async () => (chain.known ? [{ cohortId: 1 }] : []) },
     user: {
       update: async ({ data }: { data: object }) => { Object.assign(person, data); },
       updateMany: async ({ where }: { where: { streakFreezes: { lt: number } } }) => {
@@ -31,7 +32,7 @@ vi.mock("../src/db", async () => {
   const run = async (f: (t: typeof tx) => Promise<unknown>) => { const e = new Map(entries), p = { ...person }; try { return await f(tx); } catch (x) { entries = e; Object.assign(person, p); throw x; } };
   return { db: { ...tx, $transaction: (f: (t: typeof tx) => Promise<unknown>) => { const r = last.then(() => run(f)); last = r.catch(() => {}); return r; } } };
 });
-const chain = { receipt: null as unknown, stake: 0n, settled: false, voided: false };
+const chain = { receipt: null as unknown, stake: 0n, settled: false, voided: false, known: false };
 vi.mock("../src/identity", () => ({ publicClient: {
   getTransactionReceipt: async () => { if (!chain.receipt) throw new Error("not found"); return chain.receipt; },
   multicall: async ({ contracts }: { contracts: unknown[] }) => contracts.map(() => chain.stake),
@@ -41,7 +42,8 @@ vi.mock("../src/chain", () => ({ ADDR: { gd: "0x62B8B11039FcfE5aB0C56E502b1C372A
 vi.mock("../src/cohorts", () => ({ listCohortIds: async () => [1] }));
 vi.mock("../src/attempts", () => ({ streakFor: async () => ({ freezesRemaining: person.streakFreezes }) }));
 
-const { buyItem } = await import("../src/shop");
+vi.mock("../src/lives", () => ({ MAX_LIVES: 5, getLives: async () => ({ lives: person.lives, max: 5, nextAt: null }) }));
+const { buyItem, shopFor } = await import("../src/shop");
 const { blockedFor } = await import("../src/shopRules");
 const user = { id: "u1", wallet: ME, whitelistedRoot: null } as never;
 const pay = (g: string, { from = ME, to = SAFE, token = GD, status = "success" } = {}) => ({ status, logs: [{
@@ -50,7 +52,7 @@ const pay = (g: string, { from = ME, to = SAFE, token = GD, status = "success" }
 
 beforeEach(() => {
   entries = new Map(); Object.assign(person, { lives: 0, livesAt: new Date(), streakFreezes: 0 });
-  Object.assign(chain, { receipt: pay("50"), stake: 0n, settled: false, voided: false });
+  Object.assign(chain, { receipt: pay("50"), stake: 0n, settled: false, voided: false, known: false });
 });
 
 describe("what is on sale", () => {
@@ -64,6 +66,20 @@ describe("what is on sale", () => {
     expect(blockedFor("freeze", { ...s, freezes: 2 })).toBe("full");
     expect(blockedFor("freeze", { ...s, inChallenge: true })).toBe("challenge");
     expect(blockedFor("lives", { ...s, inChallenge: true })).toBeNull();
+  });
+});
+
+describe("the shop page", () => {
+  it("lists both items at their prices, paid to the Admin Safe", async () => {
+    const s = await shopFor(user);
+    expect(s.items).toEqual([{ id: "lives", priceG: "50", blocked: null }, { id: "freeze", priceG: "100", blocked: null }]);
+    expect(s.treasury).toBe(SAFE);
+  });
+  it("holds freezes back for someone with a running stake", async () => {
+    Object.assign(chain, { known: true, stake: 1n });
+    expect((await shopFor(user)).items.map((i) => i.blocked)).toEqual([null, "challenge"]);
+    chain.settled = true;
+    expect((await shopFor(user)).items.map((i) => i.blocked)).toEqual([null, null]);
   });
 });
 

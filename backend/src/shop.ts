@@ -11,11 +11,14 @@ import { getLives, MAX_LIVES } from "./lives";
 import { blockedFor, SHOP_IDS, SHOP_ITEMS, type ShopItemId } from "./shopRules";
 import { FREEZE_CAP } from "./streak";
 
-/** True while this wallet has a stake in a challenge that is neither settled nor cancelled. Read from the vault, which is the source of truth. */
-export async function inChallenge(wallet: string): Promise<boolean> {
+/**
+ * True while this wallet has a stake in a challenge that is neither settled nor cancelled. Read from the vault, which is the source of truth.
+ * `only` limits it to some challenges; left out, every challenge is checked, which takes a few seconds.
+ */
+export async function inChallenge(wallet: string, only?: number[]): Promise<boolean> {
   const address = ADDR.streakVault;
   if (!address) return false;
-  const ids = await listCohortIds();
+  const ids = only ?? await listCohortIds();
   if (!ids.length) return false;
   const stakes = await publicClient.multicall({ allowFailure: false, contracts: ids.map((id) => ({ address, abi: streakVaultAbi, functionName: "stakeOf" as const, args: [BigInt(id), wallet as `0x${string}`] as const })) });
   const mine = ids.filter((_, i) => stakes[i] > 0n);
@@ -30,13 +33,20 @@ export async function inChallenge(wallet: string): Promise<boolean> {
   return open.some(Boolean);
 }
 
+/** The same, but only for the challenges our own stake records say this wallet joined, so the shop opens at once for everyone who never staked. */
+async function inKnownChallenge(wallet: string) {
+  const rows = await db.stakeEvent.findMany({ where: { wallet: getAddress(wallet) }, distinct: ["cohortId"], select: { cohortId: true } });
+  return inChallenge(wallet, rows.map((r) => r.cohortId));
+}
+
 /** What the shop shows one person: prices, what they hold, and what they cannot buy right now. */
 export async function shopFor(user: User) {
   const [lives, st, staked] = await Promise.all([
     getLives(user.id),
     streakFor(user),
-    // If the chain cannot be read, freezes are held back rather than sold when they should not be.
-    inChallenge(user.wallet).catch((e) => { console.error("shop: stake check failed", e instanceof Error ? e.message.split("\n")[0] : e); return true; }),
+    // The quick check: the records can be a few minutes behind, which is fine for the page. buyItem asks the chain itself.
+    // If this cannot be read, freezes are held back rather than sold when they should not be.
+    inKnownChallenge(user.wallet).catch((e) => { console.error("shop: stake check failed", e instanceof Error ? e.message.split("\n")[0] : e); return true; }),
   ]);
   const state = { lives: lives.lives, freezes: st.freezesRemaining, inChallenge: staked };
   return {
