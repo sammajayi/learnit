@@ -18,7 +18,6 @@ import { Hearts, fmtWait, useSecondsUntil, type LivesInfo } from "./Lives";
 import type { PublicExercise } from "@learnit/backend/lessons";
 import { fmtGD } from "@learnit/backend/format";
 import { LessonSkeleton } from "./Skeletons";
-import { StakePrompt } from "./StakePrompt";
 import { ReminderPrompt } from "./ReminderPrompt";
 import { useMe } from "@/lib/useMe";
 import { GoalReminder } from "./GoalReminder";
@@ -629,7 +628,6 @@ function Results({ r, id }: { r: Result; id: string }) {
               </section>
             )}
             {r.passed && <GoalPrompt />}
-            {r.passed && !review && <StakePrompt />}
             {!r.passed && <GoalReminder />}
             {r.passed && <ReminderPrompt />}
             {r.passed && !isCheckpoint(id) && !r.rewardEligible && <Notice tone="info">You scored {pct}%. G$ rewards need 80% or more. Your points still count, and they rise with accuracy.</Notice>}

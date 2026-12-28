@@ -16,6 +16,7 @@ import { ReminderPrompt } from "./ReminderPrompt";
 import { VotePrompt } from "./VotePrompt";
 import { FreezeNotice } from "./FreezeNotice";
 import { FreezePrompt } from "./FreezePrompt";
+import { StakePrompt } from "./StakePrompt";
 import { StatusChips } from "./StatusChips";
 import { fmtWait, useProjectedLives, useSecondsUntil } from "./Lives";
 import { Sk } from "./Skeletons";
@@ -77,6 +78,7 @@ export function Home() {
       </div>
       {me && <VotePrompt />}
       {t && <FreezePrompt today={t} />}
+      {t && <StakePrompt today={t} />}
     </AppShell>
   );
 }

@@ -73,16 +73,14 @@ export function EarnSkeleton() {
 
 export function StakeSkeleton() {
   return (
-    <AppShell>
-      <TitleSk withAction />
-      <div className="mt-8 grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_340px] xl:gap-8">
-        <Busy label="Loading the challenge" className={card}>
-          <div className="flex items-center justify-between border-b border-line px-6 py-5"><div><Sk className="h-4 w-40" /><Sk className="mt-2 h-3.5 w-32" /></div><Sk className="h-6 w-24 rounded-full" /></div>
-          <div className="grid grid-cols-2 border-b border-line sm:grid-cols-4">{[0, 1, 2, 3].map((i) => <div key={i} className="px-6 py-5"><Sk className="h-3.5 w-20" /><Sk className="mt-3 h-7 w-24 rounded-lg" /></div>)}</div>
-          <div className="p-6"><Sk className="h-4 w-28" /><Sk className="mt-3 h-14 w-full rounded-input" /><Sk className="mt-6 h-[52px] w-full rounded-btn" /></div>
-        </Busy>
-        <div aria-hidden className="grid content-start gap-6"><Sk className="h-[260px] w-full rounded-card" /><Sk className="h-[180px] w-full rounded-card" /></div>
-      </div>
+    <AppShell width="narrow">
+      <TitleSk />
+      <Busy label="Loading your stake" className="mt-6 grid max-w-xl gap-7">
+        <div><Sk className="h-4 w-24" /><Sk className="mt-3 h-[52px] w-full rounded-btn" /></div>
+        <div><Sk className="h-4 w-32" /><Sk className="mt-3 h-[52px] w-full rounded-btn" /></div>
+        <Sk className="h-24 w-full rounded-input" />
+        <Sk className="h-[52px] w-full rounded-btn" />
+      </Busy>
     </AppShell>
   );
 }
