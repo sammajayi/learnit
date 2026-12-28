@@ -62,11 +62,17 @@ describe("windowStarting and lastEndedWindow", () => {
 
 describe("qualifying for a prize: learning and inviting both", () => {
   const on = needs(true);
-  const done = { days: 7, claimDays: 3, referrals: 1 };
-  it("needs lessons on 7 days, G$ claims on 3 days and 1 counted invite", () => {
+  const done = { days: 7, claimDays: 3, referrals: 3 };
+  it("needs lessons on 7 days, G$ claims on 3 days and 3 counted invites", () => {
     expect(on).toEqual({ days: MIN_DAYS, claimDays: MIN_CLAIM_DAYS, referrals: MIN_REFERRALS });
-    expect([MIN_DAYS, MIN_CLAIM_DAYS, MIN_REFERRALS]).toEqual([7, 3, 1]);
+    expect([MIN_DAYS, MIN_CLAIM_DAYS, MIN_REFERRALS]).toEqual([7, 3, 3]);
     expect(qualified(done, on)).toBe(true);
+    expect(qualified({ ...done, referrals: 2 }, on)).toBe(false);
+  });
+  it("keeps the first contest at 1 invite, and asks for 3 from the second", () => {
+    expect(needs(true, "2026-11-30").referrals).toBe(1);
+    expect(needs(true, "2026-12-29").referrals).toBe(3);
+    expect(needs(false, "2026-11-30").referrals).toBe(0);
   });
   it("lessons alone do not win: no invite means no prize", () => {
     expect(qualified({ days: 14, claimDays: 14, referrals: 0 }, on)).toBe(false);
@@ -79,7 +85,7 @@ describe("qualifying for a prize: learning and inviting both", () => {
     expect(qualified({ days: 14, claimDays: 2, referrals: 5 }, on)).toBe(false);
   });
   it("one more than the minimum is fine, and the days need not be in a row", () => {
-    expect(qualified({ days: 8, claimDays: 4, referrals: 2 }, on)).toBe(true);
+    expect(qualified({ days: 8, claimDays: 4, referrals: 4 }, on)).toBe(true);
   });
   it("waives the invite while referrals are switched off, so a prize can still be won", () => {
     const off = needs(false);
@@ -140,20 +146,21 @@ describe("adviceFor: what to tell a person about their own contest", () => {
     expect(a({ verified: false })).toMatchObject({ kind: "next", cta: "verify" });
   });
   it("asks for a lesson first when the lesson days are the tightest", () => {
-    // 2 lesson days needed with 6 left (room 4), 1 claim day needed (room 5), 1 friend needed (room 4): lessons come first on a tie
+    // 2 lesson days needed with 6 left (room 4), 1 claim day needed (room 5), 3 friends needed (room 4): lessons come first on a tie
     expect(a()).toMatchObject({ kind: "next", cta: "lesson", text: "Do a lesson today. You need 2 more lesson days and have 6 days left." });
   });
   it("does not push a lesson that is already done today", () => {
     expect(a({ todayLesson: true })).toMatchObject({ cta: null, text: "Come back tomorrow for a lesson. You need 2 more lesson days." });
   });
   it("asks for a claim when that has the least room", () => {
-    const r = a({ progress: { days: 7, claimDays: 0, referrals: 1 }, daysLeft: 3 });
+    const r = a({ progress: { days: 7, claimDays: 0, referrals: 3 }, daysLeft: 3 });
     expect(r).toMatchObject({ kind: "next", cta: "claim", text: "Claim your daily UBI today. You need 3 more claim days." });
   });
   it("asks for an invite when that has the least room, judged on about 2 days for a friend to get going", () => {
     const r = a({ progress: { days: 7, claimDays: 3, referrals: 0 }, daysLeft: 2 });
     expect(r).toMatchObject({ kind: "next", cta: "invite" });
-    expect(r.text).toBe("Invite a friend: they need to verify, claim and take a lesson. 2 days left.");
+    expect(r.text).toBe("Invite 3 more friends: each needs to verify, claim and take a lesson. 2 days left.");
+    expect(a({ progress: { days: 7, claimDays: 3, referrals: 2 }, daysLeft: 2 }).text).toBe("Invite 1 more friend: they need to verify, claim and take a lesson. 2 days left.");
   });
   it("says a prize is out of reach once there are not enough days left", () => {
     const r = a({ progress: { days: 2, claimDays: 1, referrals: 0 }, daysLeft: 3 }); // needs 5 more lesson days in 3

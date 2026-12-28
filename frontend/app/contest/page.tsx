@@ -9,7 +9,7 @@ const gd = (n: number) => `${n.toLocaleString("en")} G$`;
 // The app draws its pages in the browser, so the text of this page is not in the HTML a link preview reads. The title and description are, so the preview
 // card for a shared link says what the contest asks for and what it pays.
 const SHARE_TITLE = "How the LearnIt contest works";
-const SHARE_TEXT = `To win, do a lesson on at least ${MIN_DAYS} days, claim your daily UBI on at least ${MIN_CLAIM_DAYS} days and invite at least ${MIN_REFERRALS} friend. The top ${PRIZE_RANKS} who qualify share ${gd(CONTEST_PRIZE_G)}.`;
+const SHARE_TEXT = `To win, do a lesson on at least ${MIN_DAYS} days, claim your daily UBI on at least ${MIN_CLAIM_DAYS} days and invite at least ${MIN_REFERRALS} friends. The top ${PRIZE_RANKS} who qualify share ${gd(CONTEST_PRIZE_G)}.`;
 export const metadata: Metadata = { title: SHARE_TITLE, description: SHARE_TEXT, openGraph: { title: SHARE_TITLE, description: SHARE_TEXT } };
 // The dates come from the schedule and the invite step depends on a setting, so this is worked out on each visit and not at build time.
 export const dynamic = "force-dynamic";
@@ -41,7 +41,7 @@ export default function ContestRulesPage() {
         <ol className="mt-3 list-decimal space-y-1.5 pl-5 text-[15px] leading-relaxed text-ink-2">
           <li>Do a lesson on at least {MIN_DAYS} days.</li>
           <li>Claim your daily UBI on at least {MIN_CLAIM_DAYS} days.</li>
-          {referralsOn && <li>Invite at least {MIN_REFERRALS} friend who verifies, claims and takes a lesson.</li>}
+          {referralsOn && <li>Invite at least {MIN_REFERRALS} friends who each verify, claim and take a lesson.</li>}
         </ol>
         <p className="mt-3 text-[15px] leading-relaxed text-ink-2">You also need to be verified on GoodDollar. Everyone who takes a lesson gets points and a place on the leaderboard.</p>
       </section>
