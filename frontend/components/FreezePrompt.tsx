@@ -9,7 +9,7 @@ import { ShopNotices } from "./ShopParts";
 import { Button } from "./ui";
 import { Sheet } from "./ui/Sheet";
 
-const KEY = "learnit.freeze-prompt-until";
+export const FREEZE_PROMPT_KEY = "learnit.freeze-prompt-until";
 const WEEK_MS = 7 * 86_400_000;
 /** A streak worth protecting. Shorter ones are quick to win back, so they are left alone. */
 const MIN_STREAK = 3;
@@ -21,7 +21,7 @@ const MIN_STREAK = 3;
 export function FreezePrompt({ today }: { today: Today }) {
   const { data: me } = useMe();
   const [snoozed, setSnoozed] = useState(true); // until we have looked
-  useEffect(() => { try { setSnoozed(Number(localStorage.getItem(KEY) ?? 0) > Date.now()); } catch { setSnoozed(false); } }, []);
+  useEffect(() => { try { setSnoozed(Number(localStorage.getItem(FREEZE_PROMPT_KEY) ?? 0) > Date.now()); } catch { setSnoozed(false); } }, []);
   const wanted = !!me?.onboarded && !snoozed && today.streak >= MIN_STREAK && today.freezesRemaining === 0;
   const [open, setOpen] = useState(false);
   const shop = useShop(wanted || open);
@@ -32,7 +32,7 @@ export function FreezePrompt({ today }: { today: Today }) {
     if (!eligible) return;
     const id = setInterval(() => {
       if (document.querySelector('[role="dialog"]')) return;
-      try { localStorage.setItem(KEY, String(Date.now() + WEEK_MS)); } catch { /* it can show again next visit */ }
+      try { localStorage.setItem(FREEZE_PROMPT_KEY, String(Date.now() + WEEK_MS)); } catch { /* it can show again next visit */ }
       setOpen(true);
     }, 4000);
     return () => clearInterval(id);
