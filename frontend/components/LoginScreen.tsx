@@ -233,7 +233,7 @@ function Languages({ onStart }: { onStart: () => void }) {
               <Card key={l.code} interactive className="group p-6">
                 <div className="flex items-center justify-between">
                   <Flag code={l.code} size={40} />
-                  <Badge tone="sage">A0 to A2 · 10 units</Badge>
+                  <Badge tone="sage">A0 to A2 · 12 units</Badge>
                 </div>
                 <p lang={l.code} className="mt-6 text-2xl font-semibold tracking-[-0.02em] text-ink">{l.native}</p>
                 <p className="text-sm text-muted">{l.english}</p>
