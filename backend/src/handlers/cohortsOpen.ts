@@ -20,10 +20,12 @@ export async function GET(req: Request) {
 
     // Where this person has staked, from the stake index (topped up briefly so a stake made a moment ago shows).
     let stakedIds: number[];
+    let everStaked: boolean | null = null; // null when we cannot tell, so nobody is told "you have never staked" by mistake
     try {
       await topUpStakeEvents(1500).catch(() => {});
       const rows = await db.stakeEvent.findMany({ where: { wallet: { equals: user.wallet, mode: "insensitive" } }, select: { cohortId: true }, distinct: ["cohortId"] });
       stakedIds = rows.map((r) => r.cohortId);
+      everStaked = stakedIds.length > 0;
     } catch { stakedIds = ids.slice(-6); } // index unavailable: look at the latest few, as before
 
     const open = joinableByLength(spans, now);
@@ -49,6 +51,6 @@ export async function GET(req: Request) {
     const live = list.filter((x) => isIn(x) && !x.settled && !x.voided).sort((a, b) => b.start - a.start);
     const toJoin = list.filter((x) => x.joinable && !isIn(x)).sort((a, b) => len(a) - len(b));
     const rest = list.filter((x) => !live.includes(x) && !toJoin.includes(x)).sort((a, b) => b.id - a.id);
-    return Response.json({ cohorts: [...live, ...toJoin, ...rest] });
+    return Response.json({ cohorts: [...live, ...toJoin, ...rest], everStaked });
   } catch (e) { return authFail(e); }
 }

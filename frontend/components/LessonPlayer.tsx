@@ -19,6 +19,7 @@ import type { PublicExercise } from "@learnit/backend/lessons";
 import { fmtGD } from "@learnit/backend/format";
 import { LessonSkeleton } from "./Skeletons";
 import { ReminderPrompt } from "./ReminderPrompt";
+import { StakeAfterLesson } from "./StakePrompt";
 import { useMe } from "@/lib/useMe";
 import { GoalReminder } from "./GoalReminder";
 import { GoalPrompt } from "./GoalPrompt";
@@ -571,6 +572,7 @@ function Results({ r, id }: { r: Result; id: string }) {
           style={{ background: `radial-gradient(120% 60% at 50% 26%, ${GLOW[k]} 0%, rgb(248 246 241 / 0) 62%)` }} />
       ))}
       {r.passed && !reduce && <Confetti />}
+      {r.passed && <StakeAfterLesson ready={actions && !pending} />}
       <main className="relative mx-auto flex min-h-[100dvh] max-w-lg flex-col px-5 pb-8 pt-10">
         <h1 className="sr-only">{title}</h1>
         <p role="status" aria-live="polite" className="sr-only">{summary}</p>

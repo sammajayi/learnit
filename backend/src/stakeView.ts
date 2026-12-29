@@ -48,6 +48,18 @@ export function stakeView<C extends StakeCohort>(cohorts: C[], nowSec: number, t
 /** The challenges a person can join now, shortest first. */
 export const joinOptions = <C extends StakeCohort>(cohorts: C[]) => cohorts.filter((c) => c.joinable && !isIn(c)).sort((a, b) => stakeDays(a) - stakeDays(b));
 
+/**
+ * The stake to offer in a popup, or null. `to` picks the audience, so nobody gets both popups: "new" is for people who have never staked (after a lesson),
+ * "returning" for people who have (on Home). It is only offered to someone who could take it: nothing staked now, enough G$ for the smallest stake, and a
+ * verification that outlasts it. When we cannot tell whether they have staked before, or do not know their balance yet, nothing is offered.
+ */
+export function stakeOffer<C extends StakeCohort>(o: { cohorts: C[]; everStaked: boolean | null | undefined; to: "new" | "returning"; gd: bigint | undefined; verifiedUntil: number }): C | null {
+  if (typeof o.everStaked !== "boolean" || o.everStaked !== (o.to === "returning")) return null;
+  if (o.cohorts.some((c) => isIn(c) && !c.settled && !c.voided)) return null;
+  const c = joinOptions(o.cohorts)[0];
+  return c && o.verifiedUntil >= c.end && o.gd !== undefined && o.gd >= BigInt(c.min) ? c : null;
+}
+
 /** The seven days to show: the week of the challenge that `today` falls in, so a 30 day challenge is never a wall of days. */
 export function weekOf(c: StakeCohort, today: string) {
   const p = c.progress;

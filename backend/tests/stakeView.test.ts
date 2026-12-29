@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { stakeView, weekOf, type StakeCohort } from "../src/stakeView";
+import { stakeOffer, stakeView, weekOf, type StakeCohort } from "../src/stakeView";
 
 const DAY = 86400, start = Date.parse("2026-12-30T00:00:00Z") / 1000;
 const dates = (n: number) => Array.from({ length: n }, (_, i) => new Date((start + i * DAY) * 1000).toISOString().slice(0, 10));
@@ -53,4 +53,25 @@ it("shows one week of a 30 day challenge", () => {
   const w = weekOf(c, "2027-01-08");
   expect([w.index, w.days.length, w.days[0].date, w.days.filter((d) => d.done).length]).toEqual([9, 7, "2027-01-06", 2]);
   expect(weekOf(c, "2027-01-28").days.length).toBe(2);
+});
+
+describe("who is offered a stake in a popup", () => {
+  const open = [cohort({ id: 2, joinable: true }, 30), cohort({ id: 3, joinable: true })];
+  const base = { cohorts: open, everStaked: false, to: "new" as const, gd: 800n, verifiedUntil: Infinity };
+  it("offers the shortest stake after a lesson to someone who has never staked", () => expect(stakeOffer(base)?.id).toBe(3));
+  it("gives each person one of the two popups, never both", () => {
+    expect(stakeOffer({ ...base, to: "returning" })).toBeNull();
+    expect(stakeOffer({ ...base, everStaked: true })).toBeNull();
+    expect(stakeOffer({ ...base, everStaked: true, to: "returning" })?.id).toBe(3);
+  });
+  it("offers nothing when we cannot tell whether they have staked, or their balance is not known yet", () => {
+    for (const everStaked of [null, undefined]) for (const to of ["new", "returning"] as const) expect(stakeOffer({ ...base, everStaked, to })).toBeNull();
+    expect(stakeOffer({ ...base, gd: undefined })).toBeNull();
+  });
+  it("offers nothing to someone who could not take it", () => {
+    expect(stakeOffer({ ...base, gd: 799n })).toBeNull();
+    expect(stakeOffer({ ...base, cohorts: [] })).toBeNull();
+    expect(stakeOffer({ ...base, verifiedUntil: start + 3 * DAY })).toBeNull();
+    expect(stakeOffer({ ...base, everStaked: true, to: "returning", cohorts: [cohort({ id: 9, mine: mine() }), ...open] })).toBeNull();
+  });
 });
