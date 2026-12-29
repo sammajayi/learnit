@@ -1231,18 +1231,20 @@
         {
           "id": "fr-a1-u5-l10-s",
           "type": "translate",
-          "prompt": "How much does it cost?",
+          "prompt": "How much does the coffee cost?",
           "answer": [
             "Combien",
-            "ça",
-            "coûte"
+            "coûte",
+            "le",
+            "café"
           ],
           "bank": [
             "pourquoi",
-            "coûte",
+            "le",
+            "café",
             "quel",
             "Combien",
-            "ça"
+            "coûte"
           ],
           "wordIds": []
         }
@@ -1277,12 +1279,12 @@
         "prompt": "What does \"la maison\" mean?",
         "speak": "la maison",
         "options": [
-          "where from",
-          "car",
-          "train station",
-          "house"
+          "city centre",
+          "there",
+          "house",
+          "where"
         ],
-        "answer": 3,
+        "answer": 2,
         "wordId": "fr-a1u5-w1"
       },
       {
@@ -1290,9 +1292,9 @@
         "type": "mc",
         "prompt": "How do you say \"school\"?",
         "options": [
-          "quand",
-          "en face de",
-          "le bus",
+          "le taxi",
+          "comment",
+          "près",
           "l'école"
         ],
         "answer": 3,
@@ -1304,12 +1306,12 @@
         "prompt": "What does \"le magasin\" mean?",
         "speak": "le magasin",
         "options": [
-          "country",
+          "city centre",
+          "straight ahead",
           "shop",
-          "airport",
-          "there"
+          "where from"
         ],
-        "answer": 1,
+        "answer": 2,
         "wordId": "fr-a1u5-w3"
       },
       {
@@ -1317,12 +1319,12 @@
         "type": "mc",
         "prompt": "How do you say \"restaurant\"?",
         "options": [
-          "le pays",
-          "le marché",
-          "loin",
-          "le restaurant"
+          "quand",
+          "qui",
+          "le restaurant",
+          "comment"
         ],
-        "answer": 3,
+        "answer": 2,
         "wordId": "fr-a1u5-w4"
       },
       {
@@ -1331,12 +1333,12 @@
         "prompt": "What does \"l'hôpital\" mean?",
         "speak": "l'hôpital",
         "options": [
-          "on the left",
-          "market",
-          "hospital",
-          "why"
+          "when",
+          "bicycle",
+          "on the right",
+          "hospital"
         ],
-        "answer": 2,
+        "answer": 3,
         "wordId": "fr-a1u5-w5"
       },
       {
@@ -1344,12 +1346,12 @@
         "type": "mc",
         "prompt": "How do you say \"bank\"?",
         "options": [
-          "c'est",
-          "à droite",
-          "la banque",
-          "le bus"
+          "le train",
+          "qui",
+          "le marché",
+          "la banque"
         ],
-        "answer": 2,
+        "answer": 3,
         "wordId": "fr-a1u5-w6"
       },
       {
@@ -1358,12 +1360,12 @@
         "prompt": "What does \"le marché\" mean?",
         "speak": "le marché",
         "options": [
+          "bicycle",
           "market",
-          "bank",
-          "opposite",
-          "car"
+          "there",
+          "park"
         ],
-        "answer": 0,
+        "answer": 1,
         "wordId": "fr-a1u5-w7"
       },
       {
@@ -1371,10 +1373,10 @@
         "type": "mc",
         "prompt": "How do you say \"park\"?",
         "options": [
-          "à gauche",
+          "la ville",
           "le parc",
-          "la voiture",
-          "là"
+          "comment",
+          "où"
         ],
         "answer": 1,
         "wordId": "fr-a1u5-w8"
@@ -1385,12 +1387,12 @@
         "prompt": "What does \"la rue\" mean?",
         "speak": "la rue",
         "options": [
-          "how much",
-          "shop",
           "street",
-          "city centre"
+          "train",
+          "shop",
+          "when"
         ],
-        "answer": 2,
+        "answer": 0,
         "wordId": "fr-a1u5-w9"
       },
       {
@@ -1399,9 +1401,9 @@
         "prompt": "How do you say \"train station\"?",
         "options": [
           "la gare",
-          "à gauche",
-          "combien",
-          "où"
+          "le marché",
+          "la carte",
+          "quel"
         ],
         "answer": 0,
         "wordId": "fr-a1u5-w10"
@@ -1412,9 +1414,9 @@
         "prompt": "What does \"l'aéroport\" mean?",
         "speak": "l'aéroport",
         "options": [
+          "hospital",
           "city",
-          "there is",
-          "on the left",
+          "school",
           "airport"
         ],
         "answer": 3,
@@ -1425,12 +1427,12 @@
         "type": "mc",
         "prompt": "How do you say \"bus\"?",
         "options": [
-          "loin",
+          "quand",
+          "le vélo",
           "le bus",
-          "le magasin",
-          "le train"
+          "le magasin"
         ],
-        "answer": 1,
+        "answer": 2,
         "wordId": "fr-a1u5-w12"
       },
       {
@@ -1439,12 +1441,12 @@
         "prompt": "What does \"le taxi\" mean?",
         "speak": "le taxi",
         "options": [
-          "park",
+          "there is",
+          "city centre",
           "taxi",
-          "city",
-          "bus"
+          "opposite"
         ],
-        "answer": 1,
+        "answer": 2,
         "wordId": "fr-a1u5-w13"
       },
       {
@@ -1452,12 +1454,12 @@
         "type": "mc",
         "prompt": "How do you say \"train\"?",
         "options": [
+          "le train",
+          "le restaurant",
           "la maison",
-          "ici",
-          "c'est",
-          "le train"
+          "l'école"
         ],
-        "answer": 3,
+        "answer": 0,
         "wordId": "fr-a1u5-w14"
       },
       {
@@ -1466,12 +1468,12 @@
         "prompt": "What does \"la voiture\" mean?",
         "speak": "la voiture",
         "options": [
-          "restaurant",
-          "bicycle",
-          "why",
-          "car"
+          "village",
+          "car",
+          "who",
+          "opposite"
         ],
-        "answer": 3,
+        "answer": 1,
         "wordId": "fr-a1u5-w15"
       },
       {
@@ -1479,9 +1481,9 @@
         "type": "mc",
         "prompt": "How do you say \"bicycle\"?",
         "options": [
-          "à droite",
-          "comment",
-          "le pays",
+          "le bus",
+          "la gare",
+          "le centre-ville",
           "le vélo"
         ],
         "answer": 3,
@@ -1493,12 +1495,12 @@
         "prompt": "What does \"à gauche\" mean?",
         "speak": "à gauche",
         "options": [
-          "park",
+          "street",
+          "car",
           "on the left",
-          "how much",
-          "shop"
+          "which"
         ],
-        "answer": 1,
+        "answer": 2,
         "wordId": "fr-a1u5-w17"
       },
       {
@@ -1506,12 +1508,12 @@
         "type": "mc",
         "prompt": "How do you say \"on the right\"?",
         "options": [
-          "c'est",
-          "le centre-ville",
-          "à droite",
-          "la gare"
+          "l'aéroport",
+          "le pays",
+          "la ville",
+          "à droite"
         ],
-        "answer": 2,
+        "answer": 3,
         "wordId": "fr-a1u5-w18"
       },
       {
@@ -1520,9 +1522,9 @@
         "prompt": "What does \"tout droit\" mean?",
         "speak": "tout droit",
         "options": [
-          "how much",
-          "when",
-          "who",
+          "where from",
+          "market",
+          "bank",
           "straight ahead"
         ],
         "answer": 3,
@@ -1534,9 +1536,9 @@
         "prompt": "How do you say \"near\"?",
         "options": [
           "près",
-          "la rue",
-          "combien",
-          "à droite"
+          "tout droit",
+          "d'où",
+          "la rue"
         ],
         "answer": 0,
         "wordId": "fr-a1u5-w20"
@@ -1547,12 +1549,12 @@
         "prompt": "What does \"loin\" mean?",
         "speak": "loin",
         "options": [
-          "where",
+          "it is",
+          "bank",
           "far",
-          "taxi",
-          "there"
+          "on the right"
         ],
-        "answer": 1,
+        "answer": 2,
         "wordId": "fr-a1u5-w21"
       },
       {
@@ -1560,12 +1562,12 @@
         "type": "mc",
         "prompt": "How do you say \"here\"?",
         "options": [
+          "ici",
           "combien",
-          "le pays",
           "le marché",
-          "ici"
+          "la gare"
         ],
-        "answer": 3,
+        "answer": 0,
         "wordId": "fr-a1u5-w22"
       },
       {
@@ -1574,12 +1576,12 @@
         "prompt": "What does \"là\" mean?",
         "speak": "là",
         "options": [
-          "train",
-          "who",
-          "here",
-          "there"
+          "there",
+          "taxi",
+          "when",
+          "straight ahead"
         ],
-        "answer": 3,
+        "answer": 0,
         "wordId": "fr-a1u5-w23"
       },
       {
@@ -1589,8 +1591,8 @@
         "options": [
           "en face de",
           "la maison",
-          "le taxi",
-          "près"
+          "comment",
+          "pourquoi"
         ],
         "answer": 0,
         "wordId": "fr-a1u5-w24"
@@ -1601,9 +1603,9 @@
         "prompt": "What does \"où\" mean?",
         "speak": "où",
         "options": [
-          "there",
+          "bicycle",
           "school",
-          "car",
+          "shop",
           "where"
         ],
         "answer": 3,
@@ -1614,9 +1616,9 @@
         "type": "mc",
         "prompt": "How do you say \"there is\"?",
         "options": [
-          "le village",
-          "l'hôpital",
-          "le taxi",
+          "la voiture",
+          "la rue",
+          "l'aéroport",
           "il y a"
         ],
         "answer": 3,
@@ -1628,12 +1630,12 @@
         "prompt": "What does \"la ville\" mean?",
         "speak": "la ville",
         "options": [
-          "where from",
-          "far",
-          "taxi",
-          "city"
+          "car",
+          "which",
+          "city",
+          "train"
         ],
-        "answer": 3,
+        "answer": 2,
         "wordId": "fr-a1u5-w27"
       },
       {
@@ -1641,12 +1643,12 @@
         "type": "mc",
         "prompt": "How do you say \"village\"?",
         "options": [
+          "loin",
           "le village",
           "le magasin",
-          "près",
-          "il y a"
+          "le bus"
         ],
-        "answer": 0,
+        "answer": 1,
         "wordId": "fr-a1u5-w28"
       },
       {
@@ -1655,10 +1657,10 @@
         "prompt": "What does \"le pays\" mean?",
         "speak": "le pays",
         "options": [
-          "restaurant",
+          "street",
           "country",
-          "map",
-          "why"
+          "shop",
+          "market"
         ],
         "answer": 1,
         "wordId": "fr-a1u5-w29"
@@ -1668,12 +1670,12 @@
         "type": "mc",
         "prompt": "How do you say \"city centre\"?",
         "options": [
-          "le centre-ville",
-          "il y a",
           "le magasin",
-          "à gauche"
+          "le centre-ville",
+          "quand",
+          "le village"
         ],
-        "answer": 0,
+        "answer": 1,
         "wordId": "fr-a1u5-w30"
       },
       {
@@ -1682,12 +1684,12 @@
         "prompt": "What does \"la carte\" mean?",
         "speak": "la carte",
         "options": [
-          "train station",
-          "taxi",
-          "map",
-          "city centre"
+          "what",
+          "on the right",
+          "here",
+          "map"
         ],
-        "answer": 2,
+        "answer": 3,
         "wordId": "fr-a1u5-w31"
       },
       {
@@ -1695,12 +1697,12 @@
         "type": "mc",
         "prompt": "How do you say \"it is\"?",
         "options": [
-          "quand",
+          "la gare",
+          "c'est",
           "la maison",
-          "le centre-ville",
-          "c'est"
+          "là"
         ],
-        "answer": 3,
+        "answer": 1,
         "wordId": "fr-a1u5-w32"
       },
       {
@@ -1709,12 +1711,12 @@
         "prompt": "What does \"qui\" mean?",
         "speak": "qui",
         "options": [
-          "country",
-          "car",
-          "on the right",
-          "who"
+          "why",
+          "who",
+          "street",
+          "city"
         ],
-        "answer": 3,
+        "answer": 1,
         "wordId": "fr-a1u5-w33"
       },
       {
@@ -1722,10 +1724,10 @@
         "type": "mc",
         "prompt": "How do you say \"what\"?",
         "options": [
-          "la carte",
+          "le bus",
           "que",
-          "loin",
-          "à gauche"
+          "la rue",
+          "l'aéroport"
         ],
         "answer": 1,
         "wordId": "fr-a1u5-w34"
@@ -1736,12 +1738,12 @@
         "prompt": "What does \"quand\" mean?",
         "speak": "quand",
         "options": [
-          "which",
-          "car",
-          "when",
-          "street"
+          "who",
+          "street",
+          "bus",
+          "when"
         ],
-        "answer": 2,
+        "answer": 3,
         "wordId": "fr-a1u5-w35"
       },
       {
@@ -1750,9 +1752,9 @@
         "prompt": "How do you say \"why\"?",
         "options": [
           "pourquoi",
-          "c'est",
-          "ici",
-          "l'école"
+          "d'où",
+          "qui",
+          "près"
         ],
         "answer": 0,
         "wordId": "fr-a1u5-w36"
@@ -1764,9 +1766,9 @@
         "speak": "comment",
         "options": [
           "how",
-          "why",
-          "straight ahead",
-          "when"
+          "on the right",
+          "how much",
+          "near"
         ],
         "answer": 0,
         "wordId": "fr-a1u5-w37"
@@ -1777,9 +1779,9 @@
         "prompt": "How do you say \"how much\"?",
         "options": [
           "combien",
-          "le marché",
-          "près",
-          "la voiture"
+          "quel",
+          "loin",
+          "le village"
         ],
         "answer": 0,
         "wordId": "fr-a1u5-w38"
@@ -1790,12 +1792,12 @@
         "prompt": "What does \"quel\" mean?",
         "speak": "quel",
         "options": [
-          "train",
           "which",
-          "why",
-          "market"
+          "bicycle",
+          "when",
+          "school"
         ],
-        "answer": 1,
+        "answer": 0,
         "wordId": "fr-a1u5-w39"
       },
       {
@@ -1803,12 +1805,12 @@
         "type": "mc",
         "prompt": "How do you say \"where from\"?",
         "options": [
-          "le taxi",
-          "le vélo",
-          "la maison",
-          "d'où"
+          "là",
+          "à gauche",
+          "d'où",
+          "la maison"
         ],
-        "answer": 3,
+        "answer": 2,
         "wordId": "fr-a1u5-w40"
       },
       {
@@ -1823,13 +1825,13 @@
           "maison"
         ],
         "bank": [
-          "maison",
-          "suis",
-          "parc",
           "école",
+          "parc",
           "à",
+          "maison",
           "Je",
-          "la"
+          "la",
+          "suis"
         ],
         "wordIds": []
       },
@@ -1844,11 +1846,11 @@
           "ici"
         ],
         "bank": [
-          "banque",
           "restaurant",
-          "Le",
           "marché",
           "est",
+          "Le",
+          "banque",
           "ici"
         ],
         "wordIds": []
@@ -1864,12 +1866,12 @@
           "l'école"
         ],
         "bank": [
-          "magasin",
           "hôpital",
-          "l'école",
-          "Elle",
+          "est",
           "à",
-          "est"
+          "magasin",
+          "Elle",
+          "l'école"
         ],
         "wordIds": []
       },
@@ -1889,9 +1891,9 @@
           "s'il",
           "vous",
           "plaît",
+          "train",
           "Un",
-          "bus",
-          "train"
+          "bus"
         ],
         "wordIds": []
       },
@@ -1907,11 +1909,11 @@
         ],
         "bank": [
           "vélo",
-          "gare",
-          "est",
-          "ici",
+          "Le",
           "train",
-          "Le"
+          "gare",
+          "ici",
+          "est"
         ],
         "wordIds": []
       },
@@ -1926,12 +1928,12 @@
           "bus"
         ],
         "bank": [
-          "prends",
           "taxi",
-          "voiture",
-          "bus",
+          "prends",
+          "Je",
           "le",
-          "Je"
+          "voiture",
+          "bus"
         ],
         "wordIds": []
       },
@@ -1945,11 +1947,11 @@
           "gauche"
         ],
         "bank": [
+          "loin",
           "à",
           "Tournez",
-          "loin",
-          "gauche",
-          "droite"
+          "droite",
+          "gauche"
         ],
         "wordIds": []
       },
@@ -1965,9 +1967,9 @@
         "bank": [
           "là",
           "droit",
+          "près",
           "C'est",
-          "tout",
-          "près"
+          "tout"
         ],
         "wordIds": []
       },
@@ -1983,13 +1985,13 @@
           "d'ici"
         ],
         "bank": [
-          "loin",
-          "face",
-          "près",
           "gare",
+          "face",
+          "La",
+          "près",
           "est",
-          "d'ici",
-          "La"
+          "loin",
+          "d'ici"
         ],
         "wordIds": []
       },
@@ -2004,12 +2006,12 @@
           "gare"
         ],
         "bank": [
-          "est",
           "Où",
-          "gare",
-          "carte",
           "ville",
-          "la"
+          "est",
+          "gare",
+          "la",
+          "carte"
         ],
         "wordIds": []
       },
@@ -2026,12 +2028,12 @@
         ],
         "bank": [
           "pays",
+          "village",
+          "un",
           "a",
           "parc",
-          "un",
           "y",
-          "Il",
-          "village"
+          "Il"
         ],
         "wordIds": []
       },
@@ -2046,12 +2048,12 @@
           "ici"
         ],
         "bank": [
-          "pays",
+          "ici",
           "est",
+          "pays",
           "où",
           "carte",
-          "La",
-          "ici"
+          "La"
         ],
         "wordIds": []
       },
@@ -2065,8 +2067,8 @@
         ],
         "bank": [
           "Qui",
-          "quand",
           "que",
+          "quand",
           "est-ce"
         ],
         "wordIds": []
@@ -2074,18 +2076,20 @@
       {
         "id": "fr-a1-u5-cp-l5-s2",
         "type": "translate",
-        "prompt": "How much does it cost?",
+        "prompt": "How much does the coffee cost?",
         "answer": [
           "Combien",
-          "ça",
-          "coûte"
+          "coûte",
+          "le",
+          "café"
         ],
         "bank": [
-          "pourquoi",
-          "ça",
-          "Combien",
+          "coûte",
+          "le",
           "quel",
-          "coûte"
+          "café",
+          "Combien",
+          "pourquoi"
         ],
         "wordIds": []
       },
@@ -2100,12 +2104,12 @@
           "train"
         ],
         "bank": [
-          "qui",
-          "le",
           "part",
           "train",
-          "comment",
-          "Quand"
+          "Quand",
+          "qui",
+          "le",
+          "comment"
         ],
         "wordIds": []
       },
@@ -2115,19 +2119,19 @@
         "prompt": "Match each pair",
         "pairs": [
           {
-            "wordId": "fr-a1u5-w5",
-            "target": "l'hôpital",
-            "english": "hospital"
-          },
-          {
-            "wordId": "fr-a1u5-w2",
-            "target": "l'école",
-            "english": "school"
-          },
-          {
             "wordId": "fr-a1u5-w6",
             "target": "la banque",
             "english": "bank"
+          },
+          {
+            "wordId": "fr-a1u5-w1",
+            "target": "la maison",
+            "english": "house"
+          },
+          {
+            "wordId": "fr-a1u5-w3",
+            "target": "le magasin",
+            "english": "shop"
           },
           {
             "wordId": "fr-a1u5-w8",
@@ -2135,9 +2139,9 @@
             "english": "park"
           },
           {
-            "wordId": "fr-a1u5-w4",
-            "target": "le restaurant",
-            "english": "restaurant"
+            "wordId": "fr-a1u5-w7",
+            "target": "le marché",
+            "english": "market"
           }
         ]
       },
@@ -2147,19 +2151,9 @@
         "prompt": "Match each pair",
         "pairs": [
           {
-            "wordId": "fr-a1u5-w12",
-            "target": "le bus",
-            "english": "bus"
-          },
-          {
-            "wordId": "fr-a1u5-w13",
-            "target": "le taxi",
-            "english": "taxi"
-          },
-          {
-            "wordId": "fr-a1u5-w10",
-            "target": "la gare",
-            "english": "train station"
+            "wordId": "fr-a1u5-w15",
+            "target": "la voiture",
+            "english": "car"
           },
           {
             "wordId": "fr-a1u5-w9",
@@ -2167,9 +2161,19 @@
             "english": "street"
           },
           {
-            "wordId": "fr-a1u5-w15",
-            "target": "la voiture",
-            "english": "car"
+            "wordId": "fr-a1u5-w14",
+            "target": "le train",
+            "english": "train"
+          },
+          {
+            "wordId": "fr-a1u5-w12",
+            "target": "le bus",
+            "english": "bus"
+          },
+          {
+            "wordId": "fr-a1u5-w11",
+            "target": "l'aéroport",
+            "english": "airport"
           }
         ]
       },
@@ -2179,6 +2183,21 @@
         "prompt": "Match each pair",
         "pairs": [
           {
+            "wordId": "fr-a1u5-w21",
+            "target": "loin",
+            "english": "far"
+          },
+          {
+            "wordId": "fr-a1u5-w24",
+            "target": "en face de",
+            "english": "opposite"
+          },
+          {
+            "wordId": "fr-a1u5-w19",
+            "target": "tout droit",
+            "english": "straight ahead"
+          },
+          {
             "wordId": "fr-a1u5-w18",
             "target": "à droite",
             "english": "on the right"
@@ -2187,21 +2206,6 @@
             "wordId": "fr-a1u5-w22",
             "target": "ici",
             "english": "here"
-          },
-          {
-            "wordId": "fr-a1u5-w24",
-            "target": "en face de",
-            "english": "opposite"
-          },
-          {
-            "wordId": "fr-a1u5-w21",
-            "target": "loin",
-            "english": "far"
-          },
-          {
-            "wordId": "fr-a1u5-w17",
-            "target": "à gauche",
-            "english": "on the left"
           }
         ]
       },
@@ -2221,9 +2225,9 @@
             "english": "city"
           },
           {
-            "wordId": "fr-a1u5-w26",
-            "target": "il y a",
-            "english": "there is"
+            "wordId": "fr-a1u5-w32",
+            "target": "c'est",
+            "english": "it is"
           },
           {
             "wordId": "fr-a1u5-w28",
@@ -2231,9 +2235,9 @@
             "english": "village"
           },
           {
-            "wordId": "fr-a1u5-w32",
-            "target": "c'est",
-            "english": "it is"
+            "wordId": "fr-a1u5-w26",
+            "target": "il y a",
+            "english": "there is"
           }
         ]
       },
@@ -2243,14 +2247,14 @@
         "prompt": "Match each pair",
         "pairs": [
           {
-            "wordId": "fr-a1u5-w40",
-            "target": "d'où",
-            "english": "where from"
+            "wordId": "fr-a1u5-w35",
+            "target": "quand",
+            "english": "when"
           },
           {
-            "wordId": "fr-a1u5-w39",
-            "target": "quel",
-            "english": "which"
+            "wordId": "fr-a1u5-w38",
+            "target": "combien",
+            "english": "how much"
           },
           {
             "wordId": "fr-a1u5-w37",
@@ -2258,14 +2262,14 @@
             "english": "how"
           },
           {
-            "wordId": "fr-a1u5-w33",
-            "target": "qui",
-            "english": "who"
+            "wordId": "fr-a1u5-w34",
+            "target": "que",
+            "english": "what"
           },
           {
-            "wordId": "fr-a1u5-w35",
-            "target": "quand",
-            "english": "when"
+            "wordId": "fr-a1u5-w39",
+            "target": "quel",
+            "english": "which"
           }
         ]
       }

@@ -9,6 +9,8 @@ import fr7 from "./fr/unit7.json";
 import fr8 from "./fr/unit8.json";
 import fr9 from "./fr/unit9.json";
 import fr10 from "./fr/unit10.json";
+import fr11 from "./fr/unit11.json";
+import fr12 from "./fr/unit12.json";
 import es1 from "./es/unit1.json";
 import es2 from "./es/unit2.json";
 import es3 from "./es/unit3.json";
@@ -19,5 +21,7 @@ import es7 from "./es/unit7.json";
 import es8 from "./es/unit8.json";
 import es9 from "./es/unit9.json";
 import es10 from "./es/unit10.json";
+import es11 from "./es/unit11.json";
+import es12 from "./es/unit12.json";
 
-export const RAW_UNITS = { fr: [fr1, fr2, fr3, fr4, fr5, fr6, fr7, fr8, fr9, fr10], es: [es1, es2, es3, es4, es5, es6, es7, es8, es9, es10] };
+export const RAW_UNITS = { fr: [fr1, fr2, fr3, fr4, fr5, fr6, fr7, fr8, fr9, fr10, fr11, fr12], es: [es1, es2, es3, es4, es5, es6, es7, es8, es9, es10, es11, es12] };

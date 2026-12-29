@@ -227,13 +227,13 @@ function Languages({ onStart }: { onStart: () => void }) {
     <section id="languages" className="scroll-mt-20">
       <div className="mx-auto grid max-w-app items-center gap-14 px-5 py-20 sm:px-8 lg:grid-cols-[1fr_1.1fr] lg:py-28">
         <div>
-          <SectionIntro eyebrow="Courses" title="Two languages, spoken by hundreds of millions." body="Each course takes you through 10 units, from your first hello to everyday conversation, with a checkpoint at the end of every unit." />
+          <SectionIntro eyebrow="Courses" title="Two languages, spoken by hundreds of millions." body="Each course takes you through 12 units, from your first hello to everyday conversation, with a checkpoint at the end of every unit." />
           <div className="mt-10 grid gap-4 sm:grid-cols-2">
             {LANGS.map((l) => (
               <Card key={l.code} interactive className="group p-6">
                 <div className="flex items-center justify-between">
                   <Flag code={l.code} size={40} />
-                  <Badge tone="sage">A0 to A2 · 10 units</Badge>
+                  <Badge tone="sage">A0 to A2 · 12 units</Badge>
                 </div>
                 <p lang={l.code} className="mt-6 text-2xl font-semibold tracking-[-0.02em] text-ink">{l.native}</p>
                 <p className="text-sm text-muted">{l.english}</p>

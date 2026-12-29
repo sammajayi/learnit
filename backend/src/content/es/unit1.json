@@ -554,7 +554,7 @@
             },
             {
               "wordId": "es-a1u1-w20",
-              "target": "vale",
+              "target": "de acuerdo",
               "english": "okay"
             }
           ]
@@ -579,7 +579,7 @@
           "prompt": "How do you say \"okay\"?",
           "options": [
             "no sé",
-            "vale",
+            "de acuerdo",
             "no",
             "claro que sí"
           ],
@@ -617,7 +617,7 @@
           "english": "maybe"
         },
         {
-          "target": "vale",
+          "target": "de acuerdo",
           "english": "okay"
         }
       ]
@@ -702,7 +702,7 @@
           "options": [
             "no entiendo",
             "entiendo",
-            "vale",
+            "de acuerdo",
             "sí"
           ],
           "answer": 0,
@@ -1075,7 +1075,7 @@
           "prompt": "How do you say \"very well\"?",
           "options": [
             "muy bien",
-            "así así",
+            "regular",
             "estoy bien",
             "más o menos"
           ],
@@ -1128,8 +1128,8 @@
         {
           "id": "es-a1u1-w37-te",
           "type": "mc",
-          "prompt": "What does \"así así\" mean?",
-          "speak": "así así",
+          "prompt": "What does \"regular\" mean?",
+          "speak": "regular",
           "options": [
             "more or less",
             "how is it going",
@@ -1144,7 +1144,7 @@
           "type": "mc",
           "prompt": "How do you say \"bad\"?",
           "options": [
-            "así así",
+            "regular",
             "qué tal",
             "mal",
             "y usted"
@@ -1159,7 +1159,7 @@
           "pairs": [
             {
               "wordId": "es-a1u1-w37",
-              "target": "así así",
+              "target": "regular",
               "english": "so-so"
             },
             {
@@ -1225,7 +1225,7 @@
       ],
       "intro": [
         {
-          "target": "así así",
+          "target": "regular",
           "english": "so-so"
         },
         {
@@ -1483,7 +1483,7 @@
         "prompt": "How do you say \"no\"?",
         "options": [
           "claro que sí",
-          "vale",
+          "de acuerdo",
           "señor",
           "no"
         ],
@@ -1511,7 +1511,7 @@
         "options": [
           "quizás",
           "buenas noches",
-          "vale",
+          "de acuerdo",
           "y tú"
         ],
         "answer": 2,
@@ -1591,7 +1591,7 @@
         "prompt": "How do you say \"what is your name\" to a friend?",
         "options": [
           "cómo te llamas",
-          "vale",
+          "de acuerdo",
           "buenos días",
           "mucho gusto"
         ],
@@ -1617,7 +1617,7 @@
         "type": "mc",
         "prompt": "How do you say \"I\"?",
         "options": [
-          "así así",
+          "regular",
           "hasta luego",
           "yo",
           "cómo estás"
@@ -1736,8 +1736,8 @@
       {
         "id": "es-a1-u1-cp-es-a1u1-w37",
         "type": "mc",
-        "prompt": "What does \"así así\" mean?",
-        "speak": "así así",
+        "prompt": "What does \"regular\" mean?",
+        "speak": "regular",
         "options": [
           "good evening or good night",
           "welcome",
@@ -2203,7 +2203,7 @@
           },
           {
             "wordId": "es-a1u1-w37",
-            "target": "así así",
+            "target": "regular",
             "english": "so-so"
           },
           {
