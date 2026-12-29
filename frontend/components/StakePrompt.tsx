@@ -106,8 +106,8 @@ function StakeSheet({ to, title, when, storageKey, restMs, delayMs }: { to: "new
             <label htmlFor="stake-amt" className="text-[15px] font-semibold text-ink">Amount in G$</label>
             {gd !== undefined && <span className="text-sm text-muted">You have <span className="tabular">{fmtGD(gd, 0)}</span></span>}
           </div>
-          <input id="stake-amt" inputMode="decimal" autoComplete="off" value={text} onChange={(e) => setText(e.target.value)} disabled={busy} aria-invalid={!!wrong} aria-describedby="stake-amt-help" className={cn(fieldClass, "tabular mt-2 h-[52px] text-lg font-semibold")} />
-          <p id="stake-amt-help" className={cn("mt-2 text-sm", wrong ? "font-medium text-danger" : "text-muted")}>{wrong ?? `You cannot take it out before ${dateIn(c.end, tz)}.`}</p>
+          <input id="stake-amt" inputMode="decimal" autoComplete="off" value={text} onChange={(e) => setText(e.target.value)} disabled={busy} aria-invalid={!!wrong} aria-describedby={wrong ? "stake-amt-help" : undefined} className={cn(fieldClass, "tabular mt-2 h-[52px] text-lg font-semibold")} />
+          {wrong && <p id="stake-amt-help" className="mt-2 text-sm font-medium text-danger">{wrong}</p>}
           {err && <Notice tone="danger" className="mt-4">{err}</Notice>}
           <Button type="submit" size="lg" block className="mt-5" loading={busy} disabled={!ok}>{step ? STAKE_STEP_LABEL[step] : ok ? `Stake ${fmtGD(wei!)} G$` : "Stake"}</Button>
         </form>
