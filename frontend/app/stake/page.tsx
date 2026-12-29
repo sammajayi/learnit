@@ -2,12 +2,12 @@
 import { useEffect, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useAccount, useWriteContract, usePublicClient } from "wagmi";
-import { erc20Abi } from "viem";
 import { useApi } from "@/lib/useApi";
 import { useMe } from "@/lib/useMe";
 import { useBalances } from "@/lib/useBalances";
 import { useToday } from "@/lib/useToday";
 import { friendlyError } from "@/lib/txErrors";
+import { STAKE_STEP_LABEL, useStakeTx, type StakeStep } from "@/lib/useStakeTx";
 import { SEEN_MISSED_KEY, readSeenMissed } from "@/lib/stakeSeen";
 import { streakVaultAbi } from "@learnit/backend/abis";
 import { ADDR } from "@learnit/backend/chain";
@@ -20,11 +20,9 @@ import { useAuthGate } from "@/components/useAuthGate";
 import { StakeSkeleton } from "@/components/Skeletons";
 import { StakeBody } from "@/components/StakeView";
 
-type Step = null | "checking" | "approve" | "stake" | "withdraw" | "cancel";
+type Step = null | StakeStep | "withdraw" | "cancel";
 const STEP_LABEL: Record<Exclude<Step, null>, string> = {
-  checking: "Checking…",
-  approve: "Step 1 of 2: allow in wallet",
-  stake: "Step 2 of 2: confirm in wallet",
+  ...STAKE_STEP_LABEL,
   withdraw: "Confirm in your wallet",
   cancel: "Step 1 of 2: cancel in wallet",
 };
@@ -39,6 +37,7 @@ export default function Stake() {
   const { data: balances } = useBalances();
   const { data: today } = useToday();
   const { writeContractAsync } = useWriteContract();
+  const sendStake = useStakeTx();
   const [step, setStep] = useState<Step>(null);
   const [paying, setPaying] = useState<number | null>(null); // which payout is being withdrawn, so only that row shows progress
   const [err, setErr] = useState<string | null>(null);
@@ -101,25 +100,9 @@ export default function Stake() {
   }
 
   const stake = (c: StakeCohort, wei: bigint) => run(async () => {
-    if (!pc || !address) throw new Error("Connect your wallet first.");
     const why = blocker(c);
     if (why) throw new Error(why.text);
-    if (wei < BigInt(c.min) || wei > BigInt(c.max)) throw new Error(`Stake between ${fmtGD(c.min)} and ${fmtGD(c.max)} G$.`);
-    setStep("checking");
-    // Approve only when the current allowance is too small. Two prompts, two receipts.
-    const allowance = await pc.readContract({ address: ADDR.gd, abi: erc20Abi, functionName: "allowance", args: [address, ADDR.streakVault] });
-    if (allowance < wei) {
-      setStep("approve");
-      const h = await writeContractAsync({ address: ADDR.gd, abi: erc20Abi, functionName: "approve", args: [ADDR.streakVault, wei] });
-      const r = await pc.waitForTransactionReceipt({ hash: h });
-      if (r.status !== "success") throw new Error("The approval did not go through. Nothing was staked.");
-    }
-    setStep("checking");
-    const { request } = await pc.simulateContract({ account: address, address: ADDR.streakVault, abi: streakVaultAbi, functionName: "stake", args: [BigInt(c.id), wei] });
-    setStep("stake");
-    const h2 = await writeContractAsync(request);
-    const r2 = await pc.waitForTransactionReceipt({ hash: h2 });
-    if (r2.status !== "success") throw new Error("The stake did not go through. Your G$ stayed in your wallet.");
+    await sendStake(c, wei, setStep);
     setDone(`You staked ${fmtGD(wei)} G$.`);
   });
 

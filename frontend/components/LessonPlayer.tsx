@@ -19,6 +19,7 @@ import type { PublicExercise } from "@learnit/backend/lessons";
 import { fmtGD } from "@learnit/backend/format";
 import { LessonSkeleton } from "./Skeletons";
 import { ReminderPrompt } from "./ReminderPrompt";
+import { StakeAfterLesson } from "./StakePrompt";
 import { useMe } from "@/lib/useMe";
 import { GoalReminder } from "./GoalReminder";
 import { GoalPrompt } from "./GoalPrompt";
@@ -571,6 +572,7 @@ function Results({ r, id }: { r: Result; id: string }) {
           style={{ background: `radial-gradient(120% 60% at 50% 26%, ${GLOW[k]} 0%, rgb(248 246 241 / 0) 62%)` }} />
       ))}
       {r.passed && !reduce && <Confetti />}
+      {r.passed && <StakeAfterLesson ready={actions && !pending} />}
       <main className="relative mx-auto flex min-h-[100dvh] max-w-lg flex-col px-5 pb-8 pt-10">
         <h1 className="sr-only">{title}</h1>
         <p role="status" aria-live="polite" className="sr-only">{summary}</p>
@@ -630,7 +632,6 @@ function Results({ r, id }: { r: Result; id: string }) {
             {r.passed && <GoalPrompt />}
             {!r.passed && <GoalReminder />}
             {r.passed && <ReminderPrompt />}
-            {r.passed && !isCheckpoint(id) && !r.rewardEligible && <Notice tone="info">You scored {pct}%. G$ rewards need 80% or more. Your points still count, and they rise with accuracy.</Notice>}
             {r.passed && !pending && !voucher && review && <Notice tone="info">Your reward is being reviewed. It will show up in Rewards once that clears.</Notice>}
             <ButtonLink href="/learn" size="lg" block variant={voucher ? "secondary" : "primary"} iconRight={ArrowRight}>{r.passed ? "Continue" : "Back to your path"}</ButtonLink>
           </motion.div>

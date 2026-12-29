@@ -27,10 +27,12 @@ const FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]),select:n
  * On a phone the sheet drags down from its handle and closes past a short distance or a quick flick. With reduced motion
  * it only fades. `onClose` is a request: the parent may keep the sheet open (for example to ask about unsaved changes).
  */
-export function Sheet({ open, onClose, title, children, footer, className, modal = false }: {
+export function Sheet({ open, onClose, title, children, footer, className, modal = false, focusField = true }: {
   open: boolean; onClose: () => void; title: ReactNode; children: ReactNode; footer?: ReactNode; className?: string;
   /** Always a centred popup box, even on a phone: no bottom sheet and no drag handle. */
   modal?: boolean;
+  /** Put the cursor in the first field on open. Turn it off for a sheet that opens by itself, so a phone keyboard does not jump up over it. */
+  focusField?: boolean;
 }) {
   const reduce = useReducedMotion();
   const wide = useIsDesktop();
@@ -49,7 +51,7 @@ export function Sheet({ open, onClose, title, children, footer, className, modal
     const html = document.documentElement;
     const prev = html.style.overflow;
     html.style.overflow = "hidden";
-    const t = setTimeout(() => { (panel.current?.querySelector<HTMLElement>("input,textarea,select") ?? panel.current)?.focus({ preventScroll: true }); }, 30);
+    const t = setTimeout(() => { ((focusField ? panel.current?.querySelector<HTMLElement>("input,textarea,select") : null) ?? panel.current)?.focus({ preventScroll: true }); }, 30);
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") { e.stopPropagation(); onClose(); return; }
       if (e.key !== "Tab" || !panel.current) return;
@@ -61,7 +63,7 @@ export function Sheet({ open, onClose, title, children, footer, className, modal
     };
     document.addEventListener("keydown", onKey);
     return () => { clearTimeout(t); document.removeEventListener("keydown", onKey); html.style.overflow = prev; opener.current?.focus?.({ preventScroll: true }); };
-  }, [open, onClose]);
+  }, [open, onClose, focusField]);
 
   if (!mounted) return null;
 

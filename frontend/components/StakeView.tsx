@@ -5,6 +5,7 @@ import { formatUnits, parseUnits } from "viem";
 import { fmtGD } from "@learnit/backend/format";
 import { missedDay, stakeDays, weekOf, type StakeCohort, type StakeView as View } from "@learnit/backend/stakeView";
 import { cn } from "@/lib/cn";
+import { dateIn, minText, parseAmount } from "@/lib/stakeAmount";
 import { Check, Lock, Snowflake, X } from "@/components/icons";
 import { Flame3D } from "./art/Objects";
 import { StillInBoard } from "./StillInBoard";
@@ -22,8 +23,6 @@ export type StakeActions = {
 
 const G = ({ wei }: { wei: string | bigint }) => <span className="tabular whitespace-nowrap font-semibold text-ink">{fmtGD(wei)} G$</span>;
 const dayName = (d: string, weekday: "long" | "narrow" = "long") => new Date(`${d}T12:00:00Z`).toLocaleDateString("en-GB", { weekday, timeZone: "UTC" });
-/** A moment as a date on the learner's own calendar, which is the one their days are counted on. */
-const dateIn = (sec: number, timeZone: string, month: "long" | "short" = "long") => new Date(sec * 1000).toLocaleDateString("en-GB", { day: "numeric", month, timeZone });
 
 /** One big picture, a line on what happened, and one button. */
 function Moment({ title, children, action, out = false }: { title: string; children: ReactNode; action: ReactNode; out?: boolean }) {
@@ -54,13 +53,6 @@ function Choices<T extends string | number>({ label, value, options, onPick, dis
     </div>
   );
 }
-
-function parseAmount(v: string): bigint | null {
-  if (!/^\d*\.?\d*$/.test(v.trim()) || !/\d/.test(v)) return null;
-  try { return parseUnits(v.trim(), 18); } catch { return null; }
-}
-/** An amount of wei as a plain number of G$. The minimum rounds up, so the shown amount is always allowed. */
-const minText = (min: string) => String(Number((BigInt(min) + 10n ** 16n - 1n) / 10n ** 16n) / 100);
 
 export function StakeJoin({ options, gd, tz, blocker, a, initialDays, initialAmount }: {
   options: StakeCohort[]; gd: bigint | undefined; tz: string; a: StakeActions; initialDays?: number; initialAmount?: string;
