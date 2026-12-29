@@ -1,14 +1,15 @@
 // Quick structural check for hand-written unit data. Usage: npx tsx scripts/check-units.ts a2 fr|es   (run from backend/)
 import { FR_A1 } from "./a1/fr";
 import { ES_A1 } from "./a1/es";
+import { FR_PRESENT, ES_PRESENT } from "./a1/present";
 import { FR_A2 } from "./a2/fr";
 import { ES_A2 } from "./a2/es";
 import type { UnitData } from "./a1/helpers";
 
 const [level, lang] = process.argv.slice(2);
-const table: Record<string, Record<string, UnitData[]>> = { a1: { fr: FR_A1, es: ES_A1 }, a2: { fr: FR_A2, es: ES_A2 } };
+const table: Record<string, Record<string, UnitData[]>> = { a1: { fr: FR_A1, es: ES_A1 }, a2: { fr: FR_A2, es: ES_A2 }, present: { fr: [FR_PRESENT], es: [ES_PRESENT] } };
 const units = table[level]?.[lang];
-if (!units) { console.error("usage: check-units.ts a1|a2 fr|es"); process.exit(1); }
+if (!units) { console.error("usage: check-units.ts a1|a2|present fr|es"); process.exit(1); }
 let bad = 0;
 const fail = (m: string) => { bad++; console.error("  x", m); };
 units.forEach((u, i) => {

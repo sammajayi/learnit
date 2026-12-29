@@ -1,6 +1,6 @@
 {
   "lang": "fr",
-  "unit": 7,
+  "unit": 8,
   "level": "A1",
   "title": "Describing things",
   "blurb": "Describe people, feelings and the weather.",
@@ -1263,7 +1263,7 @@
   ],
   "checkpoint": {
     "id": "fr-a1-u7-cp",
-    "title": "Unit 7 checkpoint",
+    "title": "Unit 8 checkpoint",
     "pool": [
       {
         "id": "fr-a1-u7-cp-fr-a1u7-w1",

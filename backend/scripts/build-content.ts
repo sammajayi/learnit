@@ -3,6 +3,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { FR_A1 } from "./a1/fr";
 import { ES_A1 } from "./a1/es";
+import { FR_PRESENT, ES_PRESENT } from "./a1/present";
 import { FR_A2 } from "./a2/fr";
 import { ES_A2 } from "./a2/es";
 import type { UnitData } from "./a1/helpers";
@@ -28,16 +29,20 @@ const askEnglish = (e: string) => { const l = e.match(WHO_LABEL)?.[1]; return l 
 /** Words the learner has met so far in this language, so a lesson's sentence can lean on what is already known. */
 type Known = Set<string>;
 
-/** `idLevel` is baked into ids that learners' progress is stored under, so it never changes once published:
+/** French -er verbs sound the same for he and they (il parle, ils parlent), and so do il and ils alone. Such a word is shown, never asked by sound. */
+const soundKey = (t: string) => t.toLowerCase().replace(/^(il|elle)s\b/, "$1").replace(/ent$/, "e");
+
+/** `unitNum` is where the unit sits on the path. `idNum` is the number baked into its ids, which never changes when a unit is added before it.
+ *  `idLevel` is baked into ids that learners' progress is stored under, so it never changes once published:
  *  the first 8 units keep "a1" even though the first 3 are now shown as A0. */
-function build(lang: Lang, data: UnitData, unitNum: number, known: Known, level: Level, idLevel: "a1" | "a2") {
-  const r = rng((lang === "fr" ? 11 : 29) + unitNum * 1009);
+function build(lang: Lang, data: UnitData, unitNum: number, idNum: number, known: Known, level: Level, idLevel: "a1" | "a2") {
+  const r = rng((lang === "fr" ? 11 : 29) + idNum * 1009);
   const themes = data.themes;
   if (themes.length !== 5) throw new Error(`${lang} unit ${unitNum}: need 5 themes, got ${themes.length}`);
   const all = themes.flatMap((l, li) => {
     if (l.words.length !== 8) throw new Error(`${lang} unit ${unitNum} "${l.title}": need 8 words, got ${l.words.length}`);
     if (l.sentences.length !== 3) throw new Error(`${lang} unit ${unitNum} "${l.title}": need 3 sentences`);
-    return l.words.map((w, wi) => ({ id: `${lang}-${idLevel}u${unitNum}-w${li * 8 + wi + 1}`, t: w[0], e: w[1], li }));
+    return l.words.map((w, wi) => ({ id: `${lang}-${idLevel}u${idNum}-w${li * 8 + wi + 1}`, t: w[0], e: w[1], li }));
   });
   // A multiple-choice question must have exactly one right answer, so no two words in a unit may share a spelling or a meaning.
   for (const key of ["t", "e"] as const) {
@@ -45,7 +50,7 @@ function build(lang: Lang, data: UnitData, unitNum: number, known: Known, level:
     for (const w of all) { const k = w[key].toLowerCase(); if (seen.has(k)) throw new Error(`${lang} unit ${unitNum}: duplicate ${key} "${w[key]}"`); seen.add(k); }
   }
   const speechLang = lang === "fr" ? "fr-FR" : "es-ES";
-  const P = `${lang}-${idLevel}-u${unitNum}`;
+  const P = `${lang}-${idLevel}-u${idNum}`;
 
   const mc = (w: (typeof all)[number], idx: number, pool: typeof all): Exercise => {
     const toEnglish = idx % 2 === 0;
@@ -57,7 +62,7 @@ function build(lang: Lang, data: UnitData, unitNum: number, known: Known, level:
     return {
       id: `${w.id}-${toEnglish ? "te" : "et"}`, type: "mc", wordId: w.id,
       prompt: toEnglish ? `What does "${w.t}" mean?` : `How do you say "${askEnglish(w.e)}?`,
-      speak: toEnglish ? w.t : undefined,
+      speak: toEnglish && !(lang === "fr" && all.some((o) => o.id !== w.id && soundKey(o.t) === soundKey(w.t))) ? w.t : undefined,
       options: opts.map((o) => (toEnglish ? meaning(o.e) : o.t)),
       answer: opts.findIndex((o) => o.id === w.id),
     };
@@ -104,21 +109,30 @@ function build(lang: Lang, data: UnitData, unitNum: number, known: Known, level:
 
 /** Level shown to learners, by unit number. Ids stay as first published (see build). */
 const A1_LEVELS: Level[] = ["A1", "A1", "A1", "A1", "A1", "A1", "A1", "A1"]; // units 1-3 can be relabelled A0 later; the ids never change
-const courses: Record<Lang, { data: UnitData; level: Level; idLevel: "a1" | "a2" }[]> = {
-  fr: [...FR_A1.map((data, i) => ({ data, level: A1_LEVELS[i], idLevel: "a1" as const })), ...FR_A2.map((data) => ({ data, level: "A2" as Level, idLevel: "a2" as const }))],
-  es: [...ES_A1.map((data, i) => ({ data, level: A1_LEVELS[i], idLevel: "a1" as const })), ...ES_A2.map((data) => ({ data, level: "A2" as Level, idLevel: "a2" as const }))],
-};
+type Entry = { data: UnitData; level: Level; idLevel: "a1" | "a2"; idNum: number };
+/** The path in order. The present tense comes after unit 6, where verbs are first met. It was added later, so its ids use the next free number. */
+const PRESENT_AFTER = 6, PRESENT_ID = 13;
+function course(a1: UnitData[], present: UnitData, a2: UnitData[]): Entry[] {
+  const list: Entry[] = [
+    ...a1.map((data, i) => ({ data, level: A1_LEVELS[i], idLevel: "a1" as const, idNum: i + 1 })),
+    ...a2.map((data, i) => { const n = a1.length + i + 1; return { data, level: "A2" as Level, idLevel: "a2" as const, idNum: n < PRESENT_ID ? n : n + 1 }; }),
+  ];
+  list.splice(PRESENT_AFTER, 0, { data: present, level: "A1", idLevel: "a1", idNum: PRESENT_ID });
+  return list;
+}
+const courses: Record<Lang, Entry[]> = { fr: course(FR_A1, FR_PRESENT, FR_A2), es: course(ES_A1, ES_PRESENT, ES_A2) };
 const imports: string[] = [];
 const lists: Record<string, string[]> = { fr: [], es: [] };
 for (const lang of ["fr", "es"] as const) {
   mkdirSync(`src/content/${lang}`, { recursive: true });
   const known: Known = new Set();
-  courses[lang].forEach(({ data, level, idLevel }, i) => {
+  courses[lang].forEach(({ data, level, idLevel, idNum }, i) => {
     const n = i + 1;
-    const u = build(lang, data, n, known, level, idLevel);
-    writeFileSync(`src/content/${lang}/unit${n}.json`, JSON.stringify(u, null, 2) + "\n");
-    imports.push(`import ${lang}${n} from "./${lang}/unit${n}.json";`);
-    lists[lang].push(`${lang}${n}`);
+    // The late addition works on a copy of the known words, so the sentences already chosen for later units stay as they were.
+    const u = build(lang, data, n, idNum, idNum === PRESENT_ID ? new Set(known) : known, level, idLevel);
+    writeFileSync(`src/content/${lang}/unit${idNum}.json`, JSON.stringify(u, null, 2) + "\n");
+    imports.push(`import ${lang}${idNum} from "./${lang}/unit${idNum}.json";`);
+    lists[lang].push(`${lang}${idNum}`);
     console.log(lang, level, "unit", n, data.title, "lessons", u.lessons.length, "pool", u.checkpoint.pool.length);
   });
 }

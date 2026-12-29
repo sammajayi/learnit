@@ -1,6 +1,6 @@
 {
   "lang": "es",
-  "unit": 9,
+  "unit": 10,
   "level": "A2",
   "title": "Yesterday",
   "blurb": "Talk about what happened, from this morning to last weekend.",
@@ -1309,7 +1309,7 @@
   ],
   "checkpoint": {
     "id": "es-a2-u9-cp",
-    "title": "Unit 9 checkpoint",
+    "title": "Unit 10 checkpoint",
     "pool": [
       {
         "id": "es-a2-u9-cp-es-a2u9-w1",

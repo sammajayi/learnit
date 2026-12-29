@@ -1,0 +1,2283 @@
+{
+  "lang": "es",
+  "unit": 7,
+  "level": "A1",
+  "title": "The present tense",
+  "blurb": "See how a verb changes with the person: I speak, you speak, we speak.",
+  "speechLang": "es-ES",
+  "lessons": [
+    {
+      "id": "es-a1-u13-l1",
+      "title": "Verbs ending in -ar, part 1",
+      "theme": "verbs ending in -ar",
+      "exercises": [
+        {
+          "id": "es-a1u13-w1-te",
+          "type": "mc",
+          "prompt": "What does \"hablo\" mean?",
+          "speak": "hablo",
+          "options": [
+            "you speak",
+            "I speak",
+            "they speak",
+            "they work"
+          ],
+          "answer": 1,
+          "wordId": "es-a1u13-w1"
+        },
+        {
+          "id": "es-a1u13-w2-et",
+          "type": "mc",
+          "prompt": "How do you say \"you speak\" to a friend?",
+          "options": [
+            "hablo",
+            "trabajan",
+            "hablas",
+            "hablan"
+          ],
+          "answer": 2,
+          "wordId": "es-a1u13-w2"
+        },
+        {
+          "id": "es-a1-u13-l1-m",
+          "type": "match",
+          "prompt": "Match each pair",
+          "pairs": [
+            {
+              "wordId": "es-a1u13-w1",
+              "target": "hablo",
+              "english": "I speak"
+            },
+            {
+              "wordId": "es-a1u13-w2",
+              "target": "hablas",
+              "english": "you speak"
+            },
+            {
+              "wordId": "es-a1u13-w3",
+              "target": "habla",
+              "english": "he or she speaks"
+            },
+            {
+              "wordId": "es-a1u13-w4",
+              "target": "hablamos",
+              "english": "we speak"
+            }
+          ]
+        },
+        {
+          "id": "es-a1u13-w3-te",
+          "type": "mc",
+          "prompt": "What does \"habla\" mean?",
+          "speak": "habla",
+          "options": [
+            "they speak",
+            "I speak",
+            "he or she speaks",
+            "they work"
+          ],
+          "answer": 2,
+          "wordId": "es-a1u13-w3"
+        },
+        {
+          "id": "es-a1u13-w4-et",
+          "type": "mc",
+          "prompt": "How do you say \"we speak\"?",
+          "options": [
+            "trabajas",
+            "hablo",
+            "habla",
+            "hablamos"
+          ],
+          "answer": 3,
+          "wordId": "es-a1u13-w4"
+        },
+        {
+          "id": "es-a1-u13-l1-s",
+          "type": "translate",
+          "prompt": "We speak Spanish at home",
+          "answer": [
+            "Hablamos",
+            "español",
+            "en",
+            "casa"
+          ],
+          "bank": [
+            "hablo",
+            "hablan",
+            "en",
+            "casa",
+            "español",
+            "Hablamos"
+          ],
+          "wordIds": []
+        }
+      ],
+      "intro": [
+        {
+          "target": "hablo",
+          "english": "I speak"
+        },
+        {
+          "target": "hablas",
+          "english": "you speak (informal)"
+        },
+        {
+          "target": "habla",
+          "english": "he or she speaks"
+        },
+        {
+          "target": "hablamos",
+          "english": "we speak"
+        }
+      ],
+      "tip": {
+        "title": "The ending shows who",
+        "body": "Drop -ar and add an ending: hablo, hablas, habla, hablamos, hablan. Spanish usually leaves out yo, tú and nosotros, because the ending shows who it is. Add usted or ellos if it is not clear."
+      }
+    },
+    {
+      "id": "es-a1-u13-l2",
+      "title": "Verbs ending in -ar, part 2",
+      "theme": "verbs ending in -ar",
+      "exercises": [
+        {
+          "id": "es-a1u13-w5-te",
+          "type": "mc",
+          "prompt": "What does \"hablan\" mean?",
+          "speak": "hablan",
+          "options": [
+            "they work",
+            "I work",
+            "we speak",
+            "they speak"
+          ],
+          "answer": 3,
+          "wordId": "es-a1u13-w5"
+        },
+        {
+          "id": "es-a1u13-w6-et",
+          "type": "mc",
+          "prompt": "How do you say \"I work\"?",
+          "options": [
+            "hablo",
+            "trabajo",
+            "hablas",
+            "trabajas"
+          ],
+          "answer": 1,
+          "wordId": "es-a1u13-w6"
+        },
+        {
+          "id": "es-a1-u13-l2-m",
+          "type": "match",
+          "prompt": "Match each pair",
+          "pairs": [
+            {
+              "wordId": "es-a1u13-w5",
+              "target": "hablan",
+              "english": "they speak"
+            },
+            {
+              "wordId": "es-a1u13-w6",
+              "target": "trabajo",
+              "english": "I work"
+            },
+            {
+              "wordId": "es-a1u13-w7",
+              "target": "trabajas",
+              "english": "you work"
+            },
+            {
+              "wordId": "es-a1u13-w8",
+              "target": "trabajan",
+              "english": "they work"
+            }
+          ]
+        },
+        {
+          "id": "es-a1u13-w7-te",
+          "type": "mc",
+          "prompt": "What does \"trabajas\" mean?",
+          "speak": "trabajas",
+          "options": [
+            "I work",
+            "you work",
+            "I speak",
+            "they work"
+          ],
+          "answer": 1,
+          "wordId": "es-a1u13-w7"
+        },
+        {
+          "id": "es-a1u13-w8-et",
+          "type": "mc",
+          "prompt": "How do you say \"they work\"?",
+          "options": [
+            "hablan",
+            "trabajan",
+            "hablas",
+            "hablo"
+          ],
+          "answer": 1,
+          "wordId": "es-a1u13-w8"
+        },
+        {
+          "id": "es-a1-u13-l2-s",
+          "type": "translate",
+          "prompt": "You work a lot",
+          "answer": [
+            "Tú",
+            "trabajas",
+            "mucho"
+          ],
+          "bank": [
+            "mucho",
+            "trabajo",
+            "trabajas",
+            "Tú",
+            "muy"
+          ],
+          "wordIds": []
+        }
+      ],
+      "intro": [
+        {
+          "target": "hablan",
+          "english": "they speak"
+        },
+        {
+          "target": "trabajo",
+          "english": "I work"
+        },
+        {
+          "target": "trabajas",
+          "english": "you work (informal)"
+        },
+        {
+          "target": "trabajan",
+          "english": "they work"
+        }
+      ]
+    },
+    {
+      "id": "es-a1-u13-l3",
+      "title": "Verbs ending in -er and -ir, part 1",
+      "theme": "verbs ending in -er and -ir",
+      "exercises": [
+        {
+          "id": "es-a1u13-w9-te",
+          "type": "mc",
+          "prompt": "What does \"como\" mean?",
+          "speak": "como",
+          "options": [
+            "I eat",
+            "you eat",
+            "we live",
+            "we eat"
+          ],
+          "answer": 0,
+          "wordId": "es-a1u13-w9"
+        },
+        {
+          "id": "es-a1u13-w10-et",
+          "type": "mc",
+          "prompt": "How do you say \"you eat\" to a friend?",
+          "options": [
+            "viven",
+            "vives",
+            "come",
+            "comes"
+          ],
+          "answer": 3,
+          "wordId": "es-a1u13-w10"
+        },
+        {
+          "id": "es-a1-u13-l3-m",
+          "type": "match",
+          "prompt": "Match each pair",
+          "pairs": [
+            {
+              "wordId": "es-a1u13-w9",
+              "target": "como",
+              "english": "I eat"
+            },
+            {
+              "wordId": "es-a1u13-w10",
+              "target": "comes",
+              "english": "you eat"
+            },
+            {
+              "wordId": "es-a1u13-w11",
+              "target": "come",
+              "english": "he or she eats"
+            },
+            {
+              "wordId": "es-a1u13-w12",
+              "target": "comemos",
+              "english": "we eat"
+            }
+          ]
+        },
+        {
+          "id": "es-a1u13-w11-te",
+          "type": "mc",
+          "prompt": "What does \"come\" mean?",
+          "speak": "come",
+          "options": [
+            "I eat",
+            "he or she eats",
+            "you eat",
+            "we eat"
+          ],
+          "answer": 1,
+          "wordId": "es-a1u13-w11"
+        },
+        {
+          "id": "es-a1u13-w12-et",
+          "type": "mc",
+          "prompt": "How do you say \"we eat\"?",
+          "options": [
+            "comes",
+            "comemos",
+            "como",
+            "viven"
+          ],
+          "answer": 1,
+          "wordId": "es-a1u13-w12"
+        },
+        {
+          "id": "es-a1-u13-l3-s",
+          "type": "translate",
+          "prompt": "She eats bread and cheese",
+          "answer": [
+            "Ella",
+            "come",
+            "pan",
+            "y",
+            "queso"
+          ],
+          "bank": [
+            "come",
+            "queso",
+            "comen",
+            "pan",
+            "Ella",
+            "y",
+            "como"
+          ],
+          "wordIds": []
+        }
+      ],
+      "intro": [
+        {
+          "target": "como",
+          "english": "I eat"
+        },
+        {
+          "target": "comes",
+          "english": "you eat (informal)"
+        },
+        {
+          "target": "come",
+          "english": "he or she eats"
+        },
+        {
+          "target": "comemos",
+          "english": "we eat"
+        }
+      ],
+      "tip": {
+        "title": "Almost the same endings",
+        "body": "Both types share most endings: como, comes, come and vivo, vives, vive. Only we is different: comemos, but vivimos. They eat is comen and they live is viven."
+      }
+    },
+    {
+      "id": "es-a1-u13-l4",
+      "title": "Verbs ending in -er and -ir, part 2",
+      "theme": "verbs ending in -er and -ir",
+      "exercises": [
+        {
+          "id": "es-a1u13-w13-te",
+          "type": "mc",
+          "prompt": "What does \"vivo\" mean?",
+          "speak": "vivo",
+          "options": [
+            "we live",
+            "I eat",
+            "I live",
+            "we eat"
+          ],
+          "answer": 2,
+          "wordId": "es-a1u13-w13"
+        },
+        {
+          "id": "es-a1u13-w14-et",
+          "type": "mc",
+          "prompt": "How do you say \"you live\" to a friend?",
+          "options": [
+            "vives",
+            "comemos",
+            "viven",
+            "vivimos"
+          ],
+          "answer": 0,
+          "wordId": "es-a1u13-w14"
+        },
+        {
+          "id": "es-a1-u13-l4-m",
+          "type": "match",
+          "prompt": "Match each pair",
+          "pairs": [
+            {
+              "wordId": "es-a1u13-w13",
+              "target": "vivo",
+              "english": "I live"
+            },
+            {
+              "wordId": "es-a1u13-w14",
+              "target": "vives",
+              "english": "you live"
+            },
+            {
+              "wordId": "es-a1u13-w15",
+              "target": "vivimos",
+              "english": "we live"
+            },
+            {
+              "wordId": "es-a1u13-w16",
+              "target": "viven",
+              "english": "they live"
+            }
+          ]
+        },
+        {
+          "id": "es-a1u13-w15-te",
+          "type": "mc",
+          "prompt": "What does \"vivimos\" mean?",
+          "speak": "vivimos",
+          "options": [
+            "I eat",
+            "you eat",
+            "he or she eats",
+            "we live"
+          ],
+          "answer": 3,
+          "wordId": "es-a1u13-w15"
+        },
+        {
+          "id": "es-a1u13-w16-et",
+          "type": "mc",
+          "prompt": "How do you say \"they live\"?",
+          "options": [
+            "viven",
+            "vivo",
+            "comemos",
+            "come"
+          ],
+          "answer": 0,
+          "wordId": "es-a1u13-w16"
+        },
+        {
+          "id": "es-a1-u13-l4-s",
+          "type": "translate",
+          "prompt": "Where do you live now?",
+          "answer": [
+            "Dónde",
+            "vives",
+            "ahora"
+          ],
+          "bank": [
+            "Dónde",
+            "vives",
+            "ahora",
+            "cuándo",
+            "vivo"
+          ],
+          "wordIds": []
+        }
+      ],
+      "intro": [
+        {
+          "target": "vivo",
+          "english": "I live"
+        },
+        {
+          "target": "vives",
+          "english": "you live (informal)"
+        },
+        {
+          "target": "vivimos",
+          "english": "we live"
+        },
+        {
+          "target": "viven",
+          "english": "they live"
+        }
+      ]
+    },
+    {
+      "id": "es-a1-u13-l5",
+      "title": "To be, part 1",
+      "theme": "to be",
+      "exercises": [
+        {
+          "id": "es-a1u13-w17-te",
+          "type": "mc",
+          "prompt": "What does \"soy\" mean?",
+          "speak": "soy",
+          "options": [
+            "you are (who)",
+            "you are (how or where)",
+            "I am (who)",
+            "I am (how or where)"
+          ],
+          "answer": 2,
+          "wordId": "es-a1u13-w17"
+        },
+        {
+          "id": "es-a1u13-w18-et",
+          "type": "mc",
+          "prompt": "How do you say \"you are (who)\"?",
+          "options": [
+            "somos",
+            "estás",
+            "eres",
+            "estoy"
+          ],
+          "answer": 2,
+          "wordId": "es-a1u13-w18"
+        },
+        {
+          "id": "es-a1-u13-l5-m",
+          "type": "match",
+          "prompt": "Match each pair",
+          "pairs": [
+            {
+              "wordId": "es-a1u13-w17",
+              "target": "soy",
+              "english": "I am (who)"
+            },
+            {
+              "wordId": "es-a1u13-w18",
+              "target": "eres",
+              "english": "you are (who)"
+            },
+            {
+              "wordId": "es-a1u13-w19",
+              "target": "es",
+              "english": "he or she is (who)"
+            },
+            {
+              "wordId": "es-a1u13-w20",
+              "target": "somos",
+              "english": "we are (who)"
+            }
+          ]
+        },
+        {
+          "id": "es-a1u13-w19-te",
+          "type": "mc",
+          "prompt": "What does \"es\" mean?",
+          "speak": "es",
+          "options": [
+            "he or she is (who)",
+            "we are (who)",
+            "I am (who)",
+            "you are (how or where)"
+          ],
+          "answer": 0,
+          "wordId": "es-a1u13-w19"
+        },
+        {
+          "id": "es-a1u13-w20-et",
+          "type": "mc",
+          "prompt": "How do you say \"we are (who)\"?",
+          "options": [
+            "estás",
+            "eres",
+            "está",
+            "somos"
+          ],
+          "answer": 3,
+          "wordId": "es-a1u13-w20"
+        },
+        {
+          "id": "es-a1-u13-l5-s",
+          "type": "translate",
+          "prompt": "I am in the park",
+          "answer": [
+            "Estoy",
+            "en",
+            "el",
+            "parque"
+          ],
+          "bank": [
+            "parque",
+            "en",
+            "Estoy",
+            "soy",
+            "es",
+            "el"
+          ],
+          "wordIds": []
+        }
+      ],
+      "intro": [
+        {
+          "target": "soy",
+          "english": "I am (who)"
+        },
+        {
+          "target": "eres",
+          "english": "you are (who)"
+        },
+        {
+          "target": "es",
+          "english": "he or she is (who)"
+        },
+        {
+          "target": "somos",
+          "english": "we are (who)"
+        }
+      ],
+      "tip": {
+        "title": "Ser and estar",
+        "body": "Use ser for who or what someone is: soy estudiante. Use estar for how or where someone is: estoy bien, estoy en casa. They are is son or están."
+      }
+    },
+    {
+      "id": "es-a1-u13-l6",
+      "title": "To be, part 2",
+      "theme": "to be",
+      "exercises": [
+        {
+          "id": "es-a1u13-w21-te",
+          "type": "mc",
+          "prompt": "What does \"estoy\" mean?",
+          "speak": "estoy",
+          "options": [
+            "he or she is (who)",
+            "you are (how or where)",
+            "I am (who)",
+            "I am (how or where)"
+          ],
+          "answer": 3,
+          "wordId": "es-a1u13-w21"
+        },
+        {
+          "id": "es-a1u13-w22-et",
+          "type": "mc",
+          "prompt": "How do you say \"you are (how or where)\"?",
+          "options": [
+            "está",
+            "somos",
+            "estás",
+            "estoy"
+          ],
+          "answer": 2,
+          "wordId": "es-a1u13-w22"
+        },
+        {
+          "id": "es-a1-u13-l6-m",
+          "type": "match",
+          "prompt": "Match each pair",
+          "pairs": [
+            {
+              "wordId": "es-a1u13-w21",
+              "target": "estoy",
+              "english": "I am (how or where)"
+            },
+            {
+              "wordId": "es-a1u13-w22",
+              "target": "estás",
+              "english": "you are (how or where)"
+            },
+            {
+              "wordId": "es-a1u13-w23",
+              "target": "está",
+              "english": "he or she is (how or where)"
+            },
+            {
+              "wordId": "es-a1u13-w24",
+              "target": "estamos",
+              "english": "we are (how or where)"
+            }
+          ]
+        },
+        {
+          "id": "es-a1u13-w23-te",
+          "type": "mc",
+          "prompt": "What does \"está\" mean?",
+          "speak": "está",
+          "options": [
+            "he or she is (who)",
+            "I am (how or where)",
+            "I am (who)",
+            "he or she is (how or where)"
+          ],
+          "answer": 3,
+          "wordId": "es-a1u13-w23"
+        },
+        {
+          "id": "es-a1u13-w24-et",
+          "type": "mc",
+          "prompt": "How do you say \"we are (how or where)\"?",
+          "options": [
+            "estamos",
+            "soy",
+            "somos",
+            "eres"
+          ],
+          "answer": 0,
+          "wordId": "es-a1u13-w24"
+        },
+        {
+          "id": "es-a1-u13-l6-s",
+          "type": "translate",
+          "prompt": "Where is my bag?",
+          "answer": [
+            "Dónde",
+            "está",
+            "mi",
+            "bolsa"
+          ],
+          "bank": [
+            "es",
+            "estoy",
+            "bolsa",
+            "está",
+            "mi",
+            "Dónde"
+          ],
+          "wordIds": []
+        }
+      ],
+      "intro": [
+        {
+          "target": "estoy",
+          "english": "I am (how or where)"
+        },
+        {
+          "target": "estás",
+          "english": "you are (how or where)"
+        },
+        {
+          "target": "está",
+          "english": "he or she is (how or where)"
+        },
+        {
+          "target": "estamos",
+          "english": "we are (how or where)"
+        }
+      ]
+    },
+    {
+      "id": "es-a1-u13-l7",
+      "title": "To have and to go, part 1",
+      "theme": "to have and to go",
+      "exercises": [
+        {
+          "id": "es-a1u13-w25-te",
+          "type": "mc",
+          "prompt": "What does \"tengo\" mean?",
+          "speak": "tengo",
+          "options": [
+            "I go",
+            "he or she has",
+            "you have",
+            "I have"
+          ],
+          "answer": 3,
+          "wordId": "es-a1u13-w25"
+        },
+        {
+          "id": "es-a1u13-w26-et",
+          "type": "mc",
+          "prompt": "How do you say \"you have\" to a friend?",
+          "options": [
+            "vamos",
+            "tiene",
+            "tengo",
+            "tienes"
+          ],
+          "answer": 3,
+          "wordId": "es-a1u13-w26"
+        },
+        {
+          "id": "es-a1-u13-l7-m",
+          "type": "match",
+          "prompt": "Match each pair",
+          "pairs": [
+            {
+              "wordId": "es-a1u13-w25",
+              "target": "tengo",
+              "english": "I have"
+            },
+            {
+              "wordId": "es-a1u13-w26",
+              "target": "tienes",
+              "english": "you have"
+            },
+            {
+              "wordId": "es-a1u13-w27",
+              "target": "tiene",
+              "english": "he or she has"
+            },
+            {
+              "wordId": "es-a1u13-w28",
+              "target": "tenemos",
+              "english": "we have"
+            }
+          ]
+        },
+        {
+          "id": "es-a1u13-w27-te",
+          "type": "mc",
+          "prompt": "What does \"tiene\" mean?",
+          "speak": "tiene",
+          "options": [
+            "you have",
+            "you go",
+            "he or she has",
+            "he or she goes"
+          ],
+          "answer": 2,
+          "wordId": "es-a1u13-w27"
+        },
+        {
+          "id": "es-a1u13-w28-et",
+          "type": "mc",
+          "prompt": "How do you say \"we have\"?",
+          "options": [
+            "tengo",
+            "tenemos",
+            "vamos",
+            "tienes"
+          ],
+          "answer": 1,
+          "wordId": "es-a1u13-w28"
+        },
+        {
+          "id": "es-a1-u13-l7-s",
+          "type": "translate",
+          "prompt": "She is 20 years old",
+          "answer": [
+            "Ella",
+            "tiene",
+            "veinte",
+            "años"
+          ],
+          "bank": [
+            "veinte",
+            "años",
+            "Ella",
+            "tiene",
+            "es",
+            "tengo"
+          ],
+          "wordIds": []
+        }
+      ],
+      "intro": [
+        {
+          "target": "tengo",
+          "english": "I have"
+        },
+        {
+          "target": "tienes",
+          "english": "you have (informal)"
+        },
+        {
+          "target": "tiene",
+          "english": "he or she has"
+        },
+        {
+          "target": "tenemos",
+          "english": "we have"
+        }
+      ],
+      "tip": {
+        "title": "Tener and ir",
+        "body": "Both are irregular: tengo, tienes, tiene and voy, vas, va. Spanish uses tener for age: tengo veinte años means I am 20. A and el join to make al: voy al mercado."
+      }
+    },
+    {
+      "id": "es-a1-u13-l8",
+      "title": "To have and to go, part 2",
+      "theme": "to have and to go",
+      "exercises": [
+        {
+          "id": "es-a1u13-w29-te",
+          "type": "mc",
+          "prompt": "What does \"voy\" mean?",
+          "speak": "voy",
+          "options": [
+            "you have",
+            "we go",
+            "we have",
+            "I go"
+          ],
+          "answer": 3,
+          "wordId": "es-a1u13-w29"
+        },
+        {
+          "id": "es-a1u13-w30-et",
+          "type": "mc",
+          "prompt": "How do you say \"you go\" to a friend?",
+          "options": [
+            "vamos",
+            "vas",
+            "tenemos",
+            "tienes"
+          ],
+          "answer": 1,
+          "wordId": "es-a1u13-w30"
+        },
+        {
+          "id": "es-a1-u13-l8-m",
+          "type": "match",
+          "prompt": "Match each pair",
+          "pairs": [
+            {
+              "wordId": "es-a1u13-w29",
+              "target": "voy",
+              "english": "I go"
+            },
+            {
+              "wordId": "es-a1u13-w30",
+              "target": "vas",
+              "english": "you go"
+            },
+            {
+              "wordId": "es-a1u13-w31",
+              "target": "va",
+              "english": "he or she goes"
+            },
+            {
+              "wordId": "es-a1u13-w32",
+              "target": "vamos",
+              "english": "we go"
+            }
+          ]
+        },
+        {
+          "id": "es-a1u13-w31-te",
+          "type": "mc",
+          "prompt": "What does \"va\" mean?",
+          "speak": "va",
+          "options": [
+            "he or she has",
+            "we have",
+            "he or she goes",
+            "you have"
+          ],
+          "answer": 2,
+          "wordId": "es-a1u13-w31"
+        },
+        {
+          "id": "es-a1u13-w32-et",
+          "type": "mc",
+          "prompt": "How do you say \"we go\"?",
+          "options": [
+            "tenemos",
+            "vamos",
+            "voy",
+            "tiene"
+          ],
+          "answer": 1,
+          "wordId": "es-a1u13-w32"
+        },
+        {
+          "id": "es-a1-u13-l8-s",
+          "type": "translate",
+          "prompt": "We have 2 children",
+          "answer": [
+            "Tenemos",
+            "dos",
+            "hijos"
+          ],
+          "bank": [
+            "Tenemos",
+            "tengo",
+            "dos",
+            "hijo",
+            "hijos"
+          ],
+          "wordIds": []
+        }
+      ],
+      "intro": [
+        {
+          "target": "voy",
+          "english": "I go"
+        },
+        {
+          "target": "vas",
+          "english": "you go (informal)"
+        },
+        {
+          "target": "va",
+          "english": "he or she goes"
+        },
+        {
+          "target": "vamos",
+          "english": "we go"
+        }
+      ]
+    },
+    {
+      "id": "es-a1-u13-l9",
+      "title": "To want and can, part 1",
+      "theme": "to want and can",
+      "exercises": [
+        {
+          "id": "es-a1u13-w33-te",
+          "type": "mc",
+          "prompt": "What does \"quiero\" mean?",
+          "speak": "quiero",
+          "options": [
+            "we can",
+            "he or she can",
+            "I want",
+            "you can"
+          ],
+          "answer": 2,
+          "wordId": "es-a1u13-w33"
+        },
+        {
+          "id": "es-a1u13-w34-et",
+          "type": "mc",
+          "prompt": "How do you say \"you want\" to a friend?",
+          "options": [
+            "queremos",
+            "puedes",
+            "quieres",
+            "quiere"
+          ],
+          "answer": 2,
+          "wordId": "es-a1u13-w34"
+        },
+        {
+          "id": "es-a1-u13-l9-m",
+          "type": "match",
+          "prompt": "Match each pair",
+          "pairs": [
+            {
+              "wordId": "es-a1u13-w33",
+              "target": "quiero",
+              "english": "I want"
+            },
+            {
+              "wordId": "es-a1u13-w34",
+              "target": "quieres",
+              "english": "you want"
+            },
+            {
+              "wordId": "es-a1u13-w35",
+              "target": "quiere",
+              "english": "he or she wants"
+            },
+            {
+              "wordId": "es-a1u13-w36",
+              "target": "queremos",
+              "english": "we want"
+            }
+          ]
+        },
+        {
+          "id": "es-a1u13-w35-te",
+          "type": "mc",
+          "prompt": "What does \"quiere\" mean?",
+          "speak": "quiere",
+          "options": [
+            "we want",
+            "he or she wants",
+            "we can",
+            "you want"
+          ],
+          "answer": 1,
+          "wordId": "es-a1u13-w35"
+        },
+        {
+          "id": "es-a1u13-w36-et",
+          "type": "mc",
+          "prompt": "How do you say \"we want\"?",
+          "options": [
+            "queremos",
+            "podemos",
+            "puedes",
+            "quiere"
+          ],
+          "answer": 0,
+          "wordId": "es-a1u13-w36"
+        },
+        {
+          "id": "es-a1-u13-l9-s",
+          "type": "translate",
+          "prompt": "We want to eat now",
+          "answer": [
+            "Queremos",
+            "comer",
+            "ahora"
+          ],
+          "bank": [
+            "ahora",
+            "quiero",
+            "Queremos",
+            "comer",
+            "comemos"
+          ],
+          "wordIds": []
+        }
+      ],
+      "intro": [
+        {
+          "target": "quiero",
+          "english": "I want"
+        },
+        {
+          "target": "quieres",
+          "english": "you want (informal)"
+        },
+        {
+          "target": "quiere",
+          "english": "he or she wants"
+        },
+        {
+          "target": "queremos",
+          "english": "we want"
+        }
+      ],
+      "tip": {
+        "title": "Querer and poder",
+        "body": "The vowel changes in most forms: querer becomes quiero, poder becomes puedo. It stays the same for we: queremos, podemos. The next verb keeps its basic form: quiero comer."
+      }
+    },
+    {
+      "id": "es-a1-u13-l10",
+      "title": "To want and can, part 2",
+      "theme": "to want and can",
+      "exercises": [
+        {
+          "id": "es-a1u13-w37-te",
+          "type": "mc",
+          "prompt": "What does \"puedo\" mean?",
+          "speak": "puedo",
+          "options": [
+            "he or she can",
+            "you can",
+            "he or she wants",
+            "I can"
+          ],
+          "answer": 3,
+          "wordId": "es-a1u13-w37"
+        },
+        {
+          "id": "es-a1u13-w38-et",
+          "type": "mc",
+          "prompt": "How do you say \"you can\" to a friend?",
+          "options": [
+            "quieres",
+            "queremos",
+            "puedes",
+            "quiere"
+          ],
+          "answer": 2,
+          "wordId": "es-a1u13-w38"
+        },
+        {
+          "id": "es-a1-u13-l10-m",
+          "type": "match",
+          "prompt": "Match each pair",
+          "pairs": [
+            {
+              "wordId": "es-a1u13-w37",
+              "target": "puedo",
+              "english": "I can"
+            },
+            {
+              "wordId": "es-a1u13-w38",
+              "target": "puedes",
+              "english": "you can"
+            },
+            {
+              "wordId": "es-a1u13-w39",
+              "target": "puede",
+              "english": "he or she can"
+            },
+            {
+              "wordId": "es-a1u13-w40",
+              "target": "podemos",
+              "english": "we can"
+            }
+          ]
+        },
+        {
+          "id": "es-a1u13-w39-te",
+          "type": "mc",
+          "prompt": "What does \"puede\" mean?",
+          "speak": "puede",
+          "options": [
+            "he or she can",
+            "you can",
+            "I can",
+            "I want"
+          ],
+          "answer": 0,
+          "wordId": "es-a1u13-w39"
+        },
+        {
+          "id": "es-a1u13-w40-et",
+          "type": "mc",
+          "prompt": "How do you say \"we can\"?",
+          "options": [
+            "puedes",
+            "puedo",
+            "podemos",
+            "queremos"
+          ],
+          "answer": 2,
+          "wordId": "es-a1u13-w40"
+        },
+        {
+          "id": "es-a1-u13-l10-s",
+          "type": "translate",
+          "prompt": "You want to drink water",
+          "answer": [
+            "Quieres",
+            "beber",
+            "agua"
+          ],
+          "bank": [
+            "quiero",
+            "beber",
+            "Quieres",
+            "agua",
+            "bebes"
+          ],
+          "wordIds": []
+        }
+      ],
+      "intro": [
+        {
+          "target": "puedo",
+          "english": "I can"
+        },
+        {
+          "target": "puedes",
+          "english": "you can (informal)"
+        },
+        {
+          "target": "puede",
+          "english": "he or she can"
+        },
+        {
+          "target": "podemos",
+          "english": "we can"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "id": "es-a1-u13-cp",
+    "title": "Unit 7 checkpoint",
+    "pool": [
+      {
+        "id": "es-a1-u13-cp-es-a1u13-w1",
+        "type": "mc",
+        "prompt": "What does \"hablo\" mean?",
+        "speak": "hablo",
+        "options": [
+          "I speak",
+          "I can",
+          "he or she is (who)",
+          "he or she goes"
+        ],
+        "answer": 0,
+        "wordId": "es-a1u13-w1"
+      },
+      {
+        "id": "es-a1-u13-cp-es-a1u13-w2",
+        "type": "mc",
+        "prompt": "How do you say \"you speak\" to a friend?",
+        "options": [
+          "vivo",
+          "es",
+          "puede",
+          "hablas"
+        ],
+        "answer": 3,
+        "wordId": "es-a1u13-w2"
+      },
+      {
+        "id": "es-a1-u13-cp-es-a1u13-w3",
+        "type": "mc",
+        "prompt": "What does \"habla\" mean?",
+        "speak": "habla",
+        "options": [
+          "we live",
+          "you want",
+          "he or she speaks",
+          "you work"
+        ],
+        "answer": 2,
+        "wordId": "es-a1u13-w3"
+      },
+      {
+        "id": "es-a1-u13-cp-es-a1u13-w4",
+        "type": "mc",
+        "prompt": "How do you say \"we speak\"?",
+        "options": [
+          "hablamos",
+          "eres",
+          "estamos",
+          "vivimos"
+        ],
+        "answer": 0,
+        "wordId": "es-a1u13-w4"
+      },
+      {
+        "id": "es-a1-u13-cp-es-a1u13-w5",
+        "type": "mc",
+        "prompt": "What does \"hablan\" mean?",
+        "speak": "hablan",
+        "options": [
+          "you work",
+          "he or she can",
+          "they speak",
+          "I go"
+        ],
+        "answer": 2,
+        "wordId": "es-a1u13-w5"
+      },
+      {
+        "id": "es-a1-u13-cp-es-a1u13-w6",
+        "type": "mc",
+        "prompt": "How do you say \"I work\"?",
+        "options": [
+          "puedo",
+          "trabajo",
+          "quiere",
+          "vamos"
+        ],
+        "answer": 1,
+        "wordId": "es-a1u13-w6"
+      },
+      {
+        "id": "es-a1-u13-cp-es-a1u13-w7",
+        "type": "mc",
+        "prompt": "What does \"trabajas\" mean?",
+        "speak": "trabajas",
+        "options": [
+          "we go",
+          "you work",
+          "he or she goes",
+          "you eat"
+        ],
+        "answer": 1,
+        "wordId": "es-a1u13-w7"
+      },
+      {
+        "id": "es-a1-u13-cp-es-a1u13-w8",
+        "type": "mc",
+        "prompt": "How do you say \"they work\"?",
+        "options": [
+          "podemos",
+          "soy",
+          "hablan",
+          "trabajan"
+        ],
+        "answer": 3,
+        "wordId": "es-a1u13-w8"
+      },
+      {
+        "id": "es-a1-u13-cp-es-a1u13-w9",
+        "type": "mc",
+        "prompt": "What does \"como\" mean?",
+        "speak": "como",
+        "options": [
+          "he or she goes",
+          "I eat",
+          "we want",
+          "you work"
+        ],
+        "answer": 1,
+        "wordId": "es-a1u13-w9"
+      },
+      {
+        "id": "es-a1-u13-cp-es-a1u13-w10",
+        "type": "mc",
+        "prompt": "How do you say \"you eat\" to a friend?",
+        "options": [
+          "comes",
+          "viven",
+          "vivo",
+          "puedes"
+        ],
+        "answer": 0,
+        "wordId": "es-a1u13-w10"
+      },
+      {
+        "id": "es-a1-u13-cp-es-a1u13-w11",
+        "type": "mc",
+        "prompt": "What does \"come\" mean?",
+        "speak": "come",
+        "options": [
+          "I want",
+          "they work",
+          "he or she eats",
+          "he or she speaks"
+        ],
+        "answer": 2,
+        "wordId": "es-a1u13-w11"
+      },
+      {
+        "id": "es-a1-u13-cp-es-a1u13-w12",
+        "type": "mc",
+        "prompt": "How do you say \"we eat\"?",
+        "options": [
+          "comemos",
+          "como",
+          "queremos",
+          "podemos"
+        ],
+        "answer": 0,
+        "wordId": "es-a1u13-w12"
+      },
+      {
+        "id": "es-a1-u13-cp-es-a1u13-w13",
+        "type": "mc",
+        "prompt": "What does \"vivo\" mean?",
+        "speak": "vivo",
+        "options": [
+          "you want",
+          "they work",
+          "I live",
+          "they speak"
+        ],
+        "answer": 2,
+        "wordId": "es-a1u13-w13"
+      },
+      {
+        "id": "es-a1-u13-cp-es-a1u13-w14",
+        "type": "mc",
+        "prompt": "How do you say \"you live\" to a friend?",
+        "options": [
+          "vives",
+          "estamos",
+          "voy",
+          "quiere"
+        ],
+        "answer": 0,
+        "wordId": "es-a1u13-w14"
+      },
+      {
+        "id": "es-a1-u13-cp-es-a1u13-w15",
+        "type": "mc",
+        "prompt": "What does \"vivimos\" mean?",
+        "speak": "vivimos",
+        "options": [
+          "I am (how or where)",
+          "you work",
+          "we live",
+          "they speak"
+        ],
+        "answer": 2,
+        "wordId": "es-a1u13-w15"
+      },
+      {
+        "id": "es-a1-u13-cp-es-a1u13-w16",
+        "type": "mc",
+        "prompt": "How do you say \"they live\"?",
+        "options": [
+          "estoy",
+          "tienes",
+          "viven",
+          "tenemos"
+        ],
+        "answer": 2,
+        "wordId": "es-a1u13-w16"
+      },
+      {
+        "id": "es-a1-u13-cp-es-a1u13-w17",
+        "type": "mc",
+        "prompt": "What does \"soy\" mean?",
+        "speak": "soy",
+        "options": [
+          "we live",
+          "we want",
+          "he or she goes",
+          "I am (who)"
+        ],
+        "answer": 3,
+        "wordId": "es-a1u13-w17"
+      },
+      {
+        "id": "es-a1-u13-cp-es-a1u13-w18",
+        "type": "mc",
+        "prompt": "How do you say \"you are (who)\"?",
+        "options": [
+          "eres",
+          "es",
+          "trabajan",
+          "hablan"
+        ],
+        "answer": 0,
+        "wordId": "es-a1u13-w18"
+      },
+      {
+        "id": "es-a1-u13-cp-es-a1u13-w19",
+        "type": "mc",
+        "prompt": "What does \"es\" mean?",
+        "speak": "es",
+        "options": [
+          "he or she can",
+          "he or she is (who)",
+          "you are (who)",
+          "he or she has"
+        ],
+        "answer": 1,
+        "wordId": "es-a1u13-w19"
+      },
+      {
+        "id": "es-a1-u13-cp-es-a1u13-w20",
+        "type": "mc",
+        "prompt": "How do you say \"we are (who)\"?",
+        "options": [
+          "voy",
+          "trabajas",
+          "somos",
+          "trabajo"
+        ],
+        "answer": 2,
+        "wordId": "es-a1u13-w20"
+      },
+      {
+        "id": "es-a1-u13-cp-es-a1u13-w21",
+        "type": "mc",
+        "prompt": "What does \"estoy\" mean?",
+        "speak": "estoy",
+        "options": [
+          "we are (who)",
+          "we want",
+          "I am (how or where)",
+          "I am (who)"
+        ],
+        "answer": 2,
+        "wordId": "es-a1u13-w21"
+      },
+      {
+        "id": "es-a1-u13-cp-es-a1u13-w22",
+        "type": "mc",
+        "prompt": "How do you say \"you are (how or where)\"?",
+        "options": [
+          "trabajan",
+          "estás",
+          "viven",
+          "vivo"
+        ],
+        "answer": 1,
+        "wordId": "es-a1u13-w22"
+      },
+      {
+        "id": "es-a1-u13-cp-es-a1u13-w23",
+        "type": "mc",
+        "prompt": "What does \"está\" mean?",
+        "speak": "está",
+        "options": [
+          "you eat",
+          "you are (who)",
+          "I want",
+          "he or she is (how or where)"
+        ],
+        "answer": 3,
+        "wordId": "es-a1u13-w23"
+      },
+      {
+        "id": "es-a1-u13-cp-es-a1u13-w24",
+        "type": "mc",
+        "prompt": "How do you say \"we are (how or where)\"?",
+        "options": [
+          "soy",
+          "puedes",
+          "estamos",
+          "vives"
+        ],
+        "answer": 2,
+        "wordId": "es-a1u13-w24"
+      },
+      {
+        "id": "es-a1-u13-cp-es-a1u13-w25",
+        "type": "mc",
+        "prompt": "What does \"tengo\" mean?",
+        "speak": "tengo",
+        "options": [
+          "you want",
+          "we eat",
+          "I have",
+          "I am (how or where)"
+        ],
+        "answer": 2,
+        "wordId": "es-a1u13-w25"
+      },
+      {
+        "id": "es-a1-u13-cp-es-a1u13-w26",
+        "type": "mc",
+        "prompt": "How do you say \"you have\" to a friend?",
+        "options": [
+          "tienes",
+          "vivo",
+          "hablamos",
+          "vas"
+        ],
+        "answer": 0,
+        "wordId": "es-a1u13-w26"
+      },
+      {
+        "id": "es-a1-u13-cp-es-a1u13-w27",
+        "type": "mc",
+        "prompt": "What does \"tiene\" mean?",
+        "speak": "tiene",
+        "options": [
+          "he or she has",
+          "he or she is (how or where)",
+          "I live",
+          "we want"
+        ],
+        "answer": 0,
+        "wordId": "es-a1u13-w27"
+      },
+      {
+        "id": "es-a1-u13-cp-es-a1u13-w28",
+        "type": "mc",
+        "prompt": "How do you say \"we have\"?",
+        "options": [
+          "eres",
+          "vas",
+          "vivo",
+          "tenemos"
+        ],
+        "answer": 3,
+        "wordId": "es-a1u13-w28"
+      },
+      {
+        "id": "es-a1-u13-cp-es-a1u13-w29",
+        "type": "mc",
+        "prompt": "What does \"voy\" mean?",
+        "speak": "voy",
+        "options": [
+          "you eat",
+          "I go",
+          "we are (who)",
+          "I have"
+        ],
+        "answer": 1,
+        "wordId": "es-a1u13-w29"
+      },
+      {
+        "id": "es-a1-u13-cp-es-a1u13-w30",
+        "type": "mc",
+        "prompt": "How do you say \"you go\" to a friend?",
+        "options": [
+          "vas",
+          "está",
+          "puedo",
+          "tienes"
+        ],
+        "answer": 0,
+        "wordId": "es-a1u13-w30"
+      },
+      {
+        "id": "es-a1-u13-cp-es-a1u13-w31",
+        "type": "mc",
+        "prompt": "What does \"va\" mean?",
+        "speak": "va",
+        "options": [
+          "you want",
+          "he or she goes",
+          "we live",
+          "we are (how or where)"
+        ],
+        "answer": 1,
+        "wordId": "es-a1u13-w31"
+      },
+      {
+        "id": "es-a1-u13-cp-es-a1u13-w32",
+        "type": "mc",
+        "prompt": "How do you say \"we go\"?",
+        "options": [
+          "queremos",
+          "quiere",
+          "vivo",
+          "vamos"
+        ],
+        "answer": 3,
+        "wordId": "es-a1u13-w32"
+      },
+      {
+        "id": "es-a1-u13-cp-es-a1u13-w33",
+        "type": "mc",
+        "prompt": "What does \"quiero\" mean?",
+        "speak": "quiero",
+        "options": [
+          "they speak",
+          "he or she wants",
+          "I live",
+          "I want"
+        ],
+        "answer": 3,
+        "wordId": "es-a1u13-w33"
+      },
+      {
+        "id": "es-a1-u13-cp-es-a1u13-w34",
+        "type": "mc",
+        "prompt": "How do you say \"you want\" to a friend?",
+        "options": [
+          "puedo",
+          "es",
+          "quieres",
+          "eres"
+        ],
+        "answer": 2,
+        "wordId": "es-a1u13-w34"
+      },
+      {
+        "id": "es-a1-u13-cp-es-a1u13-w35",
+        "type": "mc",
+        "prompt": "What does \"quiere\" mean?",
+        "speak": "quiere",
+        "options": [
+          "you want",
+          "he or she wants",
+          "I go",
+          "he or she eats"
+        ],
+        "answer": 1,
+        "wordId": "es-a1u13-w35"
+      },
+      {
+        "id": "es-a1-u13-cp-es-a1u13-w36",
+        "type": "mc",
+        "prompt": "How do you say \"we want\"?",
+        "options": [
+          "comes",
+          "queremos",
+          "comemos",
+          "eres"
+        ],
+        "answer": 1,
+        "wordId": "es-a1u13-w36"
+      },
+      {
+        "id": "es-a1-u13-cp-es-a1u13-w37",
+        "type": "mc",
+        "prompt": "What does \"puedo\" mean?",
+        "speak": "puedo",
+        "options": [
+          "we can",
+          "I go",
+          "I can",
+          "you speak"
+        ],
+        "answer": 2,
+        "wordId": "es-a1u13-w37"
+      },
+      {
+        "id": "es-a1-u13-cp-es-a1u13-w38",
+        "type": "mc",
+        "prompt": "How do you say \"you can\" to a friend?",
+        "options": [
+          "quiero",
+          "habla",
+          "puedes",
+          "estamos"
+        ],
+        "answer": 2,
+        "wordId": "es-a1u13-w38"
+      },
+      {
+        "id": "es-a1-u13-cp-es-a1u13-w39",
+        "type": "mc",
+        "prompt": "What does \"puede\" mean?",
+        "speak": "puede",
+        "options": [
+          "we have",
+          "we are (how or where)",
+          "we eat",
+          "he or she can"
+        ],
+        "answer": 3,
+        "wordId": "es-a1u13-w39"
+      },
+      {
+        "id": "es-a1-u13-cp-es-a1u13-w40",
+        "type": "mc",
+        "prompt": "How do you say \"we can\"?",
+        "options": [
+          "quieres",
+          "soy",
+          "estás",
+          "podemos"
+        ],
+        "answer": 3,
+        "wordId": "es-a1u13-w40"
+      },
+      {
+        "id": "es-a1-u13-cp-l1-s1",
+        "type": "translate",
+        "prompt": "We speak Spanish at home",
+        "answer": [
+          "Hablamos",
+          "español",
+          "en",
+          "casa"
+        ],
+        "bank": [
+          "casa",
+          "en",
+          "hablan",
+          "Hablamos",
+          "hablo",
+          "español"
+        ],
+        "wordIds": []
+      },
+      {
+        "id": "es-a1-u13-cp-l1-s2",
+        "type": "translate",
+        "prompt": "They work in a hospital",
+        "answer": [
+          "Ellos",
+          "trabajan",
+          "en",
+          "un",
+          "hospital"
+        ],
+        "bank": [
+          "hospital",
+          "en",
+          "un",
+          "una",
+          "trabaja",
+          "trabajan",
+          "Ellos"
+        ],
+        "wordIds": []
+      },
+      {
+        "id": "es-a1-u13-cp-l1-s3",
+        "type": "translate",
+        "prompt": "You work a lot",
+        "answer": [
+          "Tú",
+          "trabajas",
+          "mucho"
+        ],
+        "bank": [
+          "trabajo",
+          "mucho",
+          "muy",
+          "trabajas",
+          "Tú"
+        ],
+        "wordIds": []
+      },
+      {
+        "id": "es-a1-u13-cp-l2-s1",
+        "type": "translate",
+        "prompt": "We live in the city",
+        "answer": [
+          "Vivimos",
+          "en",
+          "la",
+          "ciudad"
+        ],
+        "bank": [
+          "la",
+          "Vivimos",
+          "viven",
+          "ciudad",
+          "en",
+          "el"
+        ],
+        "wordIds": []
+      },
+      {
+        "id": "es-a1-u13-cp-l2-s2",
+        "type": "translate",
+        "prompt": "She eats bread and cheese",
+        "answer": [
+          "Ella",
+          "come",
+          "pan",
+          "y",
+          "queso"
+        ],
+        "bank": [
+          "Ella",
+          "queso",
+          "como",
+          "comen",
+          "pan",
+          "come",
+          "y"
+        ],
+        "wordIds": []
+      },
+      {
+        "id": "es-a1-u13-cp-l2-s3",
+        "type": "translate",
+        "prompt": "Where do you live now?",
+        "answer": [
+          "Dónde",
+          "vives",
+          "ahora"
+        ],
+        "bank": [
+          "vives",
+          "cuándo",
+          "ahora",
+          "Dónde",
+          "vivo"
+        ],
+        "wordIds": []
+      },
+      {
+        "id": "es-a1-u13-cp-l3-s1",
+        "type": "translate",
+        "prompt": "We are students",
+        "answer": [
+          "Nosotros",
+          "somos",
+          "estudiantes"
+        ],
+        "bank": [
+          "somos",
+          "estamos",
+          "soy",
+          "Nosotros",
+          "estudiantes"
+        ],
+        "wordIds": []
+      },
+      {
+        "id": "es-a1-u13-cp-l3-s2",
+        "type": "translate",
+        "prompt": "I am in the park",
+        "answer": [
+          "Estoy",
+          "en",
+          "el",
+          "parque"
+        ],
+        "bank": [
+          "es",
+          "el",
+          "en",
+          "parque",
+          "soy",
+          "Estoy"
+        ],
+        "wordIds": []
+      },
+      {
+        "id": "es-a1-u13-cp-l3-s3",
+        "type": "translate",
+        "prompt": "Where is my bag?",
+        "answer": [
+          "Dónde",
+          "está",
+          "mi",
+          "bolsa"
+        ],
+        "bank": [
+          "bolsa",
+          "está",
+          "mi",
+          "es",
+          "Dónde",
+          "estoy"
+        ],
+        "wordIds": []
+      },
+      {
+        "id": "es-a1-u13-cp-l4-s1",
+        "type": "translate",
+        "prompt": "We have 2 children",
+        "answer": [
+          "Tenemos",
+          "dos",
+          "hijos"
+        ],
+        "bank": [
+          "tengo",
+          "Tenemos",
+          "hijos",
+          "hijo",
+          "dos"
+        ],
+        "wordIds": []
+      },
+      {
+        "id": "es-a1-u13-cp-l4-s2",
+        "type": "translate",
+        "prompt": "I go to the market on Saturdays",
+        "answer": [
+          "Voy",
+          "al",
+          "mercado",
+          "los",
+          "sábados"
+        ],
+        "bank": [
+          "vas",
+          "al",
+          "mercado",
+          "la",
+          "Voy",
+          "sábados",
+          "los"
+        ],
+        "wordIds": []
+      },
+      {
+        "id": "es-a1-u13-cp-l4-s3",
+        "type": "translate",
+        "prompt": "She is 20 years old",
+        "answer": [
+          "Ella",
+          "tiene",
+          "veinte",
+          "años"
+        ],
+        "bank": [
+          "Ella",
+          "veinte",
+          "es",
+          "tiene",
+          "tengo",
+          "años"
+        ],
+        "wordIds": []
+      },
+      {
+        "id": "es-a1-u13-cp-l5-s1",
+        "type": "translate",
+        "prompt": "We want to eat now",
+        "answer": [
+          "Queremos",
+          "comer",
+          "ahora"
+        ],
+        "bank": [
+          "ahora",
+          "comer",
+          "comemos",
+          "Queremos",
+          "quiero"
+        ],
+        "wordIds": []
+      },
+      {
+        "id": "es-a1-u13-cp-l5-s2",
+        "type": "translate",
+        "prompt": "I can go to the bank",
+        "answer": [
+          "Puedo",
+          "ir",
+          "al",
+          "banco"
+        ],
+        "bank": [
+          "al",
+          "banco",
+          "puedes",
+          "voy",
+          "Puedo",
+          "ir"
+        ],
+        "wordIds": []
+      },
+      {
+        "id": "es-a1-u13-cp-l5-s3",
+        "type": "translate",
+        "prompt": "You want to drink water",
+        "answer": [
+          "Quieres",
+          "beber",
+          "agua"
+        ],
+        "bank": [
+          "beber",
+          "quiero",
+          "Quieres",
+          "agua",
+          "bebes"
+        ],
+        "wordIds": []
+      },
+      {
+        "id": "es-a1-u13-cp-m1",
+        "type": "match",
+        "prompt": "Match each pair",
+        "pairs": [
+          {
+            "wordId": "es-a1u13-w8",
+            "target": "trabajan",
+            "english": "they work"
+          },
+          {
+            "wordId": "es-a1u13-w1",
+            "target": "hablo",
+            "english": "I speak"
+          },
+          {
+            "wordId": "es-a1u13-w2",
+            "target": "hablas",
+            "english": "you speak"
+          },
+          {
+            "wordId": "es-a1u13-w3",
+            "target": "habla",
+            "english": "he or she speaks"
+          },
+          {
+            "wordId": "es-a1u13-w7",
+            "target": "trabajas",
+            "english": "you work"
+          }
+        ]
+      },
+      {
+        "id": "es-a1-u13-cp-m2",
+        "type": "match",
+        "prompt": "Match each pair",
+        "pairs": [
+          {
+            "wordId": "es-a1u13-w9",
+            "target": "como",
+            "english": "I eat"
+          },
+          {
+            "wordId": "es-a1u13-w12",
+            "target": "comemos",
+            "english": "we eat"
+          },
+          {
+            "wordId": "es-a1u13-w16",
+            "target": "viven",
+            "english": "they live"
+          },
+          {
+            "wordId": "es-a1u13-w10",
+            "target": "comes",
+            "english": "you eat"
+          },
+          {
+            "wordId": "es-a1u13-w15",
+            "target": "vivimos",
+            "english": "we live"
+          }
+        ]
+      },
+      {
+        "id": "es-a1-u13-cp-m3",
+        "type": "match",
+        "prompt": "Match each pair",
+        "pairs": [
+          {
+            "wordId": "es-a1u13-w19",
+            "target": "es",
+            "english": "he or she is (who)"
+          },
+          {
+            "wordId": "es-a1u13-w24",
+            "target": "estamos",
+            "english": "we are (how or where)"
+          },
+          {
+            "wordId": "es-a1u13-w23",
+            "target": "está",
+            "english": "he or she is (how or where)"
+          },
+          {
+            "wordId": "es-a1u13-w17",
+            "target": "soy",
+            "english": "I am (who)"
+          },
+          {
+            "wordId": "es-a1u13-w20",
+            "target": "somos",
+            "english": "we are (who)"
+          }
+        ]
+      },
+      {
+        "id": "es-a1-u13-cp-m4",
+        "type": "match",
+        "prompt": "Match each pair",
+        "pairs": [
+          {
+            "wordId": "es-a1u13-w32",
+            "target": "vamos",
+            "english": "we go"
+          },
+          {
+            "wordId": "es-a1u13-w26",
+            "target": "tienes",
+            "english": "you have"
+          },
+          {
+            "wordId": "es-a1u13-w28",
+            "target": "tenemos",
+            "english": "we have"
+          },
+          {
+            "wordId": "es-a1u13-w27",
+            "target": "tiene",
+            "english": "he or she has"
+          },
+          {
+            "wordId": "es-a1u13-w25",
+            "target": "tengo",
+            "english": "I have"
+          }
+        ]
+      },
+      {
+        "id": "es-a1-u13-cp-m5",
+        "type": "match",
+        "prompt": "Match each pair",
+        "pairs": [
+          {
+            "wordId": "es-a1u13-w38",
+            "target": "puedes",
+            "english": "you can"
+          },
+          {
+            "wordId": "es-a1u13-w33",
+            "target": "quiero",
+            "english": "I want"
+          },
+          {
+            "wordId": "es-a1u13-w37",
+            "target": "puedo",
+            "english": "I can"
+          },
+          {
+            "wordId": "es-a1u13-w36",
+            "target": "queremos",
+            "english": "we want"
+          },
+          {
+            "wordId": "es-a1u13-w39",
+            "target": "puede",
+            "english": "he or she can"
+          }
+        ]
+      }
+    ],
+    "draw": 20
+  }
+}

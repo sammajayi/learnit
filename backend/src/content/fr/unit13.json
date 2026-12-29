@@ -1,0 +1,2319 @@
+{
+  "lang": "fr",
+  "unit": 7,
+  "level": "A1",
+  "title": "The present tense",
+  "blurb": "See how a verb changes with the person: I speak, you speak, we speak.",
+  "speechLang": "fr-FR",
+  "lessons": [
+    {
+      "id": "fr-a1-u13-l1",
+      "title": "Regular verbs, part 1",
+      "theme": "regular verbs",
+      "exercises": [
+        {
+          "id": "fr-a1u13-w1-te",
+          "type": "mc",
+          "prompt": "What does \"je parle\" mean?",
+          "speak": "je parle",
+          "options": [
+            "I speak",
+            "they speak",
+            "he speaks",
+            "you speak"
+          ],
+          "answer": 0,
+          "wordId": "fr-a1u13-w1"
+        },
+        {
+          "id": "fr-a1u13-w2-et",
+          "type": "mc",
+          "prompt": "How do you say \"you speak\" to a friend?",
+          "options": [
+            "je parle",
+            "elles parlent",
+            "tu parles",
+            "elle parle"
+          ],
+          "answer": 2,
+          "wordId": "fr-a1u13-w2"
+        },
+        {
+          "id": "fr-a1-u13-l1-m",
+          "type": "match",
+          "prompt": "Match each pair",
+          "pairs": [
+            {
+              "wordId": "fr-a1u13-w1",
+              "target": "je parle",
+              "english": "I speak"
+            },
+            {
+              "wordId": "fr-a1u13-w2",
+              "target": "tu parles",
+              "english": "you speak"
+            },
+            {
+              "wordId": "fr-a1u13-w3",
+              "target": "il parle",
+              "english": "he speaks"
+            },
+            {
+              "wordId": "fr-a1u13-w4",
+              "target": "elle parle",
+              "english": "she speaks"
+            }
+          ]
+        },
+        {
+          "id": "fr-a1u13-w3-te",
+          "type": "mc",
+          "prompt": "What does \"il parle\" mean?",
+          "options": [
+            "you speak",
+            "we speak",
+            "she speaks",
+            "he speaks"
+          ],
+          "answer": 3,
+          "wordId": "fr-a1u13-w3"
+        },
+        {
+          "id": "fr-a1u13-w4-et",
+          "type": "mc",
+          "prompt": "How do you say \"she speaks\"?",
+          "options": [
+            "je parle",
+            "nous parlons",
+            "il parle",
+            "elle parle"
+          ],
+          "answer": 3,
+          "wordId": "fr-a1u13-w4"
+        },
+        {
+          "id": "fr-a1-u13-l1-s",
+          "type": "translate",
+          "prompt": "We speak French",
+          "answer": [
+            "Nous",
+            "parlons",
+            "français"
+          ],
+          "bank": [
+            "parlent",
+            "Nous",
+            "français",
+            "parlons",
+            "parlez"
+          ],
+          "wordIds": []
+        }
+      ],
+      "intro": [
+        {
+          "target": "je parle",
+          "english": "I speak"
+        },
+        {
+          "target": "tu parles",
+          "english": "you speak (informal)"
+        },
+        {
+          "target": "il parle",
+          "english": "he speaks"
+        },
+        {
+          "target": "elle parle",
+          "english": "she speaks"
+        }
+      ],
+      "tip": {
+        "title": "Verbs ending in -er",
+        "body": "Drop -er and add an ending for each person: je parle, tu parles, nous parlons, vous parlez, ils parlent. Most French verbs work this way. Parle, parles and parlent all sound the same."
+      }
+    },
+    {
+      "id": "fr-a1-u13-l2",
+      "title": "Regular verbs, part 2",
+      "theme": "regular verbs",
+      "exercises": [
+        {
+          "id": "fr-a1u13-w5-te",
+          "type": "mc",
+          "prompt": "What does \"nous parlons\" mean?",
+          "speak": "nous parlons",
+          "options": [
+            "we speak",
+            "he speaks",
+            "they speak",
+            "you speak"
+          ],
+          "answer": 0,
+          "wordId": "fr-a1u13-w5"
+        },
+        {
+          "id": "fr-a1u13-w6-et",
+          "type": "mc",
+          "prompt": "How do you say \"you speak\" to more than one person, or to someone you do not know?",
+          "options": [
+            "elle parle",
+            "tu parles",
+            "il parle",
+            "vous parlez"
+          ],
+          "answer": 3,
+          "wordId": "fr-a1u13-w6"
+        },
+        {
+          "id": "fr-a1-u13-l2-m",
+          "type": "match",
+          "prompt": "Match each pair",
+          "pairs": [
+            {
+              "wordId": "fr-a1u13-w5",
+              "target": "nous parlons",
+              "english": "we speak"
+            },
+            {
+              "wordId": "fr-a1u13-w6",
+              "target": "vous parlez",
+              "english": "you speak"
+            },
+            {
+              "wordId": "fr-a1u13-w7",
+              "target": "ils parlent",
+              "english": "they speak (men or mixed)"
+            },
+            {
+              "wordId": "fr-a1u13-w8",
+              "target": "elles parlent",
+              "english": "they speak (women)"
+            }
+          ]
+        },
+        {
+          "id": "fr-a1u13-w7-te",
+          "type": "mc",
+          "prompt": "What does \"ils parlent\" mean?",
+          "options": [
+            "he speaks",
+            "they speak",
+            "she speaks",
+            "you speak"
+          ],
+          "answer": 1,
+          "wordId": "fr-a1u13-w7"
+        },
+        {
+          "id": "fr-a1u13-w8-et",
+          "type": "mc",
+          "prompt": "How do you say \"they speak\" for a group of women?",
+          "options": [
+            "je parle",
+            "nous parlons",
+            "elles parlent",
+            "elle parle"
+          ],
+          "answer": 2,
+          "wordId": "fr-a1u13-w8"
+        },
+        {
+          "id": "fr-a1-u13-l2-s",
+          "type": "translate",
+          "prompt": "They speak English at school",
+          "answer": [
+            "Ils",
+            "parlent",
+            "anglais",
+            "à",
+            "l'école"
+          ],
+          "bank": [
+            "parlons",
+            "parle",
+            "parlent",
+            "anglais",
+            "Ils",
+            "à",
+            "l'école"
+          ],
+          "wordIds": []
+        }
+      ],
+      "intro": [
+        {
+          "target": "nous parlons",
+          "english": "we speak"
+        },
+        {
+          "target": "vous parlez",
+          "english": "you speak (polite or plural)"
+        },
+        {
+          "target": "ils parlent",
+          "english": "they speak (men or mixed)"
+        },
+        {
+          "target": "elles parlent",
+          "english": "they speak (women)"
+        }
+      ]
+    },
+    {
+      "id": "fr-a1-u13-l3",
+      "title": "To be, part 1",
+      "theme": "to be",
+      "exercises": [
+        {
+          "id": "fr-a1u13-w9-te",
+          "type": "mc",
+          "prompt": "What does \"je suis\" mean?",
+          "speak": "je suis",
+          "options": [
+            "I am",
+            "he is",
+            "they are",
+            "we are"
+          ],
+          "answer": 0,
+          "wordId": "fr-a1u13-w9"
+        },
+        {
+          "id": "fr-a1u13-w10-et",
+          "type": "mc",
+          "prompt": "How do you say \"you are\" to a friend?",
+          "options": [
+            "vous êtes",
+            "elles sont",
+            "il est",
+            "tu es"
+          ],
+          "answer": 3,
+          "wordId": "fr-a1u13-w10"
+        },
+        {
+          "id": "fr-a1-u13-l3-m",
+          "type": "match",
+          "prompt": "Match each pair",
+          "pairs": [
+            {
+              "wordId": "fr-a1u13-w9",
+              "target": "je suis",
+              "english": "I am"
+            },
+            {
+              "wordId": "fr-a1u13-w10",
+              "target": "tu es",
+              "english": "you are"
+            },
+            {
+              "wordId": "fr-a1u13-w11",
+              "target": "il est",
+              "english": "he is"
+            },
+            {
+              "wordId": "fr-a1u13-w12",
+              "target": "elle est",
+              "english": "she is"
+            }
+          ]
+        },
+        {
+          "id": "fr-a1u13-w11-te",
+          "type": "mc",
+          "prompt": "What does \"il est\" mean?",
+          "speak": "il est",
+          "options": [
+            "he is",
+            "you are",
+            "we are",
+            "they are"
+          ],
+          "answer": 0,
+          "wordId": "fr-a1u13-w11"
+        },
+        {
+          "id": "fr-a1u13-w12-et",
+          "type": "mc",
+          "prompt": "How do you say \"she is\"?",
+          "options": [
+            "il est",
+            "nous sommes",
+            "elle est",
+            "ils sont"
+          ],
+          "answer": 2,
+          "wordId": "fr-a1u13-w12"
+        },
+        {
+          "id": "fr-a1-u13-l3-s",
+          "type": "translate",
+          "prompt": "We are at home",
+          "answer": [
+            "Nous",
+            "sommes",
+            "à",
+            "la",
+            "maison"
+          ],
+          "bank": [
+            "Nous",
+            "à",
+            "sommes",
+            "avons",
+            "la",
+            "êtes",
+            "maison"
+          ],
+          "wordIds": []
+        }
+      ],
+      "intro": [
+        {
+          "target": "je suis",
+          "english": "I am"
+        },
+        {
+          "target": "tu es",
+          "english": "you are (informal)"
+        },
+        {
+          "target": "il est",
+          "english": "he is"
+        },
+        {
+          "target": "elle est",
+          "english": "she is"
+        }
+      ],
+      "tip": {
+        "title": "Être",
+        "body": "Être is irregular, so learn each form: je suis, tu es, il est, nous sommes, vous êtes, ils sont. Use it to say who you are, how you are and where you are."
+      }
+    },
+    {
+      "id": "fr-a1-u13-l4",
+      "title": "To be, part 2",
+      "theme": "to be",
+      "exercises": [
+        {
+          "id": "fr-a1u13-w13-te",
+          "type": "mc",
+          "prompt": "What does \"nous sommes\" mean?",
+          "speak": "nous sommes",
+          "options": [
+            "they are",
+            "I am",
+            "we are",
+            "you are"
+          ],
+          "answer": 2,
+          "wordId": "fr-a1u13-w13"
+        },
+        {
+          "id": "fr-a1u13-w14-et",
+          "type": "mc",
+          "prompt": "How do you say \"you are\" to more than one person, or to someone you do not know?",
+          "options": [
+            "il est",
+            "ils sont",
+            "vous êtes",
+            "tu es"
+          ],
+          "answer": 2,
+          "wordId": "fr-a1u13-w14"
+        },
+        {
+          "id": "fr-a1-u13-l4-m",
+          "type": "match",
+          "prompt": "Match each pair",
+          "pairs": [
+            {
+              "wordId": "fr-a1u13-w13",
+              "target": "nous sommes",
+              "english": "we are"
+            },
+            {
+              "wordId": "fr-a1u13-w14",
+              "target": "vous êtes",
+              "english": "you are"
+            },
+            {
+              "wordId": "fr-a1u13-w15",
+              "target": "ils sont",
+              "english": "they are (men or mixed)"
+            },
+            {
+              "wordId": "fr-a1u13-w16",
+              "target": "elles sont",
+              "english": "they are (women)"
+            }
+          ]
+        },
+        {
+          "id": "fr-a1u13-w15-te",
+          "type": "mc",
+          "prompt": "What does \"ils sont\" mean?",
+          "speak": "ils sont",
+          "options": [
+            "we are",
+            "you are",
+            "they are",
+            "he is"
+          ],
+          "answer": 2,
+          "wordId": "fr-a1u13-w15"
+        },
+        {
+          "id": "fr-a1u13-w16-et",
+          "type": "mc",
+          "prompt": "How do you say \"they are\" for a group of women?",
+          "options": [
+            "elles sont",
+            "je suis",
+            "ils sont",
+            "tu es"
+          ],
+          "answer": 0,
+          "wordId": "fr-a1u13-w16"
+        },
+        {
+          "id": "fr-a1-u13-l4-s",
+          "type": "translate",
+          "prompt": "They are at school",
+          "answer": [
+            "Elles",
+            "sont",
+            "à",
+            "l'école"
+          ],
+          "bank": [
+            "sommes",
+            "est",
+            "l'école",
+            "à",
+            "sont",
+            "Elles"
+          ],
+          "wordIds": []
+        }
+      ],
+      "intro": [
+        {
+          "target": "nous sommes",
+          "english": "we are"
+        },
+        {
+          "target": "vous êtes",
+          "english": "you are (polite or plural)"
+        },
+        {
+          "target": "ils sont",
+          "english": "they are (men or mixed)"
+        },
+        {
+          "target": "elles sont",
+          "english": "they are (women)"
+        }
+      ]
+    },
+    {
+      "id": "fr-a1-u13-l5",
+      "title": "To have, part 1",
+      "theme": "to have",
+      "exercises": [
+        {
+          "id": "fr-a1u13-w17-te",
+          "type": "mc",
+          "prompt": "What does \"j'ai\" mean?",
+          "speak": "j'ai",
+          "options": [
+            "we have",
+            "she has",
+            "they have",
+            "I have"
+          ],
+          "answer": 3,
+          "wordId": "fr-a1u13-w17"
+        },
+        {
+          "id": "fr-a1u13-w18-et",
+          "type": "mc",
+          "prompt": "How do you say \"you have\" to a friend?",
+          "options": [
+            "tu as",
+            "il a",
+            "j'ai",
+            "vous avez"
+          ],
+          "answer": 0,
+          "wordId": "fr-a1u13-w18"
+        },
+        {
+          "id": "fr-a1-u13-l5-m",
+          "type": "match",
+          "prompt": "Match each pair",
+          "pairs": [
+            {
+              "wordId": "fr-a1u13-w17",
+              "target": "j'ai",
+              "english": "I have"
+            },
+            {
+              "wordId": "fr-a1u13-w18",
+              "target": "tu as",
+              "english": "you have"
+            },
+            {
+              "wordId": "fr-a1u13-w19",
+              "target": "il a",
+              "english": "he has"
+            },
+            {
+              "wordId": "fr-a1u13-w20",
+              "target": "elle a",
+              "english": "she has"
+            }
+          ]
+        },
+        {
+          "id": "fr-a1u13-w19-te",
+          "type": "mc",
+          "prompt": "What does \"il a\" mean?",
+          "speak": "il a",
+          "options": [
+            "she has",
+            "you have",
+            "they have",
+            "he has"
+          ],
+          "answer": 3,
+          "wordId": "fr-a1u13-w19"
+        },
+        {
+          "id": "fr-a1u13-w20-et",
+          "type": "mc",
+          "prompt": "How do you say \"she has\"?",
+          "options": [
+            "vous avez",
+            "elle a",
+            "il a",
+            "elles ont"
+          ],
+          "answer": 1,
+          "wordId": "fr-a1u13-w20"
+        },
+        {
+          "id": "fr-a1-u13-l5-s",
+          "type": "translate",
+          "prompt": "She is 20 years old",
+          "answer": [
+            "Elle",
+            "a",
+            "vingt",
+            "ans"
+          ],
+          "bank": [
+            "Elle",
+            "ans",
+            "est",
+            "vingt",
+            "a",
+            "as"
+          ],
+          "wordIds": []
+        }
+      ],
+      "intro": [
+        {
+          "target": "j'ai",
+          "english": "I have"
+        },
+        {
+          "target": "tu as",
+          "english": "you have (informal)"
+        },
+        {
+          "target": "il a",
+          "english": "he has"
+        },
+        {
+          "target": "elle a",
+          "english": "she has"
+        }
+      ],
+      "tip": {
+        "title": "Avoir",
+        "body": "Avoir is irregular: j'ai, tu as, il a, nous avons, vous avez, ils ont. French also uses it for age and hunger. J'ai vingt ans means I am 20, and j'ai faim means I am hungry."
+      }
+    },
+    {
+      "id": "fr-a1-u13-l6",
+      "title": "To have, part 2",
+      "theme": "to have",
+      "exercises": [
+        {
+          "id": "fr-a1u13-w21-te",
+          "type": "mc",
+          "prompt": "What does \"nous avons\" mean?",
+          "speak": "nous avons",
+          "options": [
+            "we have",
+            "she has",
+            "they have",
+            "you have"
+          ],
+          "answer": 0,
+          "wordId": "fr-a1u13-w21"
+        },
+        {
+          "id": "fr-a1u13-w22-et",
+          "type": "mc",
+          "prompt": "How do you say \"you have\" to more than one person, or to someone you do not know?",
+          "options": [
+            "elle a",
+            "il a",
+            "elles ont",
+            "vous avez"
+          ],
+          "answer": 3,
+          "wordId": "fr-a1u13-w22"
+        },
+        {
+          "id": "fr-a1-u13-l6-m",
+          "type": "match",
+          "prompt": "Match each pair",
+          "pairs": [
+            {
+              "wordId": "fr-a1u13-w21",
+              "target": "nous avons",
+              "english": "we have"
+            },
+            {
+              "wordId": "fr-a1u13-w22",
+              "target": "vous avez",
+              "english": "you have"
+            },
+            {
+              "wordId": "fr-a1u13-w23",
+              "target": "ils ont",
+              "english": "they have (men or mixed)"
+            },
+            {
+              "wordId": "fr-a1u13-w24",
+              "target": "elles ont",
+              "english": "they have (women)"
+            }
+          ]
+        },
+        {
+          "id": "fr-a1u13-w23-te",
+          "type": "mc",
+          "prompt": "What does \"ils ont\" mean?",
+          "speak": "ils ont",
+          "options": [
+            "they have",
+            "I have",
+            "you have",
+            "she has"
+          ],
+          "answer": 0,
+          "wordId": "fr-a1u13-w23"
+        },
+        {
+          "id": "fr-a1u13-w24-et",
+          "type": "mc",
+          "prompt": "How do you say \"they have\" for a group of women?",
+          "options": [
+            "ils ont",
+            "nous avons",
+            "il a",
+            "elles ont"
+          ],
+          "answer": 3,
+          "wordId": "fr-a1u13-w24"
+        },
+        {
+          "id": "fr-a1-u13-l6-s",
+          "type": "translate",
+          "prompt": "We have a car",
+          "answer": [
+            "Nous",
+            "avons",
+            "une",
+            "voiture"
+          ],
+          "bank": [
+            "avons",
+            "Nous",
+            "ont",
+            "un",
+            "voiture",
+            "une"
+          ],
+          "wordIds": []
+        }
+      ],
+      "intro": [
+        {
+          "target": "nous avons",
+          "english": "we have"
+        },
+        {
+          "target": "vous avez",
+          "english": "you have (polite or plural)"
+        },
+        {
+          "target": "ils ont",
+          "english": "they have (men or mixed)"
+        },
+        {
+          "target": "elles ont",
+          "english": "they have (women)"
+        }
+      ]
+    },
+    {
+      "id": "fr-a1-u13-l7",
+      "title": "To go, part 1",
+      "theme": "to go",
+      "exercises": [
+        {
+          "id": "fr-a1u13-w25-te",
+          "type": "mc",
+          "prompt": "What does \"je vais\" mean?",
+          "speak": "je vais",
+          "options": [
+            "we go",
+            "she goes",
+            "he goes",
+            "I go"
+          ],
+          "answer": 3,
+          "wordId": "fr-a1u13-w25"
+        },
+        {
+          "id": "fr-a1u13-w26-et",
+          "type": "mc",
+          "prompt": "How do you say \"you go\" to a friend?",
+          "options": [
+            "nous allons",
+            "elle va",
+            "tu vas",
+            "il va"
+          ],
+          "answer": 2,
+          "wordId": "fr-a1u13-w26"
+        },
+        {
+          "id": "fr-a1-u13-l7-m",
+          "type": "match",
+          "prompt": "Match each pair",
+          "pairs": [
+            {
+              "wordId": "fr-a1u13-w25",
+              "target": "je vais",
+              "english": "I go"
+            },
+            {
+              "wordId": "fr-a1u13-w26",
+              "target": "tu vas",
+              "english": "you go"
+            },
+            {
+              "wordId": "fr-a1u13-w27",
+              "target": "il va",
+              "english": "he goes"
+            },
+            {
+              "wordId": "fr-a1u13-w28",
+              "target": "elle va",
+              "english": "she goes"
+            }
+          ]
+        },
+        {
+          "id": "fr-a1u13-w27-te",
+          "type": "mc",
+          "prompt": "What does \"il va\" mean?",
+          "speak": "il va",
+          "options": [
+            "she goes",
+            "you go",
+            "he goes",
+            "they go"
+          ],
+          "answer": 2,
+          "wordId": "fr-a1u13-w27"
+        },
+        {
+          "id": "fr-a1u13-w28-et",
+          "type": "mc",
+          "prompt": "How do you say \"she goes\"?",
+          "options": [
+            "nous allons",
+            "vous allez",
+            "elles vont",
+            "elle va"
+          ],
+          "answer": 3,
+          "wordId": "fr-a1u13-w28"
+        },
+        {
+          "id": "fr-a1-u13-l7-s",
+          "type": "translate",
+          "prompt": "I go to the market on Saturdays",
+          "answer": [
+            "Je",
+            "vais",
+            "au",
+            "marché",
+            "le",
+            "samedi"
+          ],
+          "bank": [
+            "le",
+            "à",
+            "samedi",
+            "vais",
+            "va",
+            "au",
+            "Je",
+            "marché"
+          ],
+          "wordIds": []
+        }
+      ],
+      "intro": [
+        {
+          "target": "je vais",
+          "english": "I go"
+        },
+        {
+          "target": "tu vas",
+          "english": "you go (informal)"
+        },
+        {
+          "target": "il va",
+          "english": "he goes"
+        },
+        {
+          "target": "elle va",
+          "english": "she goes"
+        }
+      ],
+      "tip": {
+        "title": "Aller",
+        "body": "Aller ends in -er but is irregular: je vais, tu vas, il va, nous allons, vous allez, ils vont. À and le join to make au: je vais au marché. With la, say à la: je vais à la banque."
+      }
+    },
+    {
+      "id": "fr-a1-u13-l8",
+      "title": "To go, part 2",
+      "theme": "to go",
+      "exercises": [
+        {
+          "id": "fr-a1u13-w29-te",
+          "type": "mc",
+          "prompt": "What does \"nous allons\" mean?",
+          "speak": "nous allons",
+          "options": [
+            "you go",
+            "I go",
+            "we go",
+            "he goes"
+          ],
+          "answer": 2,
+          "wordId": "fr-a1u13-w29"
+        },
+        {
+          "id": "fr-a1u13-w30-et",
+          "type": "mc",
+          "prompt": "How do you say \"you go\" to more than one person, or to someone you do not know?",
+          "options": [
+            "il va",
+            "ils vont",
+            "tu vas",
+            "vous allez"
+          ],
+          "answer": 3,
+          "wordId": "fr-a1u13-w30"
+        },
+        {
+          "id": "fr-a1-u13-l8-m",
+          "type": "match",
+          "prompt": "Match each pair",
+          "pairs": [
+            {
+              "wordId": "fr-a1u13-w29",
+              "target": "nous allons",
+              "english": "we go"
+            },
+            {
+              "wordId": "fr-a1u13-w30",
+              "target": "vous allez",
+              "english": "you go"
+            },
+            {
+              "wordId": "fr-a1u13-w31",
+              "target": "ils vont",
+              "english": "they go (men or mixed)"
+            },
+            {
+              "wordId": "fr-a1u13-w32",
+              "target": "elles vont",
+              "english": "they go (women)"
+            }
+          ]
+        },
+        {
+          "id": "fr-a1u13-w31-te",
+          "type": "mc",
+          "prompt": "What does \"ils vont\" mean?",
+          "speak": "ils vont",
+          "options": [
+            "you go",
+            "they go",
+            "she goes",
+            "he goes"
+          ],
+          "answer": 1,
+          "wordId": "fr-a1u13-w31"
+        },
+        {
+          "id": "fr-a1u13-w32-et",
+          "type": "mc",
+          "prompt": "How do you say \"they go\" for a group of women?",
+          "options": [
+            "elles vont",
+            "elle va",
+            "tu vas",
+            "il va"
+          ],
+          "answer": 0,
+          "wordId": "fr-a1u13-w32"
+        },
+        {
+          "id": "fr-a1-u13-l8-s",
+          "type": "translate",
+          "prompt": "We go to school by bus",
+          "answer": [
+            "Nous",
+            "allons",
+            "à",
+            "l'école",
+            "en",
+            "bus"
+          ],
+          "bank": [
+            "au",
+            "l'école",
+            "bus",
+            "en",
+            "Nous",
+            "allez",
+            "allons",
+            "à"
+          ],
+          "wordIds": []
+        }
+      ],
+      "intro": [
+        {
+          "target": "nous allons",
+          "english": "we go"
+        },
+        {
+          "target": "vous allez",
+          "english": "you go (polite or plural)"
+        },
+        {
+          "target": "ils vont",
+          "english": "they go (men or mixed)"
+        },
+        {
+          "target": "elles vont",
+          "english": "they go (women)"
+        }
+      ]
+    },
+    {
+      "id": "fr-a1-u13-l9",
+      "title": "To want and can, part 1",
+      "theme": "to want and can",
+      "exercises": [
+        {
+          "id": "fr-a1u13-w33-te",
+          "type": "mc",
+          "prompt": "What does \"je veux\" mean?",
+          "speak": "je veux",
+          "options": [
+            "I want",
+            "we can",
+            "we want",
+            "you want"
+          ],
+          "answer": 0,
+          "wordId": "fr-a1u13-w33"
+        },
+        {
+          "id": "fr-a1u13-w34-et",
+          "type": "mc",
+          "prompt": "How do you say \"you want\" to a friend?",
+          "options": [
+            "tu veux",
+            "je peux",
+            "vous voulez",
+            "nous pouvons"
+          ],
+          "answer": 0,
+          "wordId": "fr-a1u13-w34"
+        },
+        {
+          "id": "fr-a1-u13-l9-m",
+          "type": "match",
+          "prompt": "Match each pair",
+          "pairs": [
+            {
+              "wordId": "fr-a1u13-w33",
+              "target": "je veux",
+              "english": "I want"
+            },
+            {
+              "wordId": "fr-a1u13-w34",
+              "target": "tu veux",
+              "english": "you want (informal)"
+            },
+            {
+              "wordId": "fr-a1u13-w35",
+              "target": "nous voulons",
+              "english": "we want"
+            },
+            {
+              "wordId": "fr-a1u13-w36",
+              "target": "vous voulez",
+              "english": "you want (polite or plural)"
+            }
+          ]
+        },
+        {
+          "id": "fr-a1u13-w35-te",
+          "type": "mc",
+          "prompt": "What does \"nous voulons\" mean?",
+          "speak": "nous voulons",
+          "options": [
+            "I can",
+            "you want",
+            "you can",
+            "we want"
+          ],
+          "answer": 3,
+          "wordId": "fr-a1u13-w35"
+        },
+        {
+          "id": "fr-a1u13-w36-et",
+          "type": "mc",
+          "prompt": "How do you say \"you want\" to more than one person, or to someone you do not know?",
+          "options": [
+            "vous voulez",
+            "je veux",
+            "je peux",
+            "vous pouvez"
+          ],
+          "answer": 0,
+          "wordId": "fr-a1u13-w36"
+        },
+        {
+          "id": "fr-a1-u13-l9-s",
+          "type": "translate",
+          "prompt": "We want to eat at the restaurant",
+          "answer": [
+            "Nous",
+            "voulons",
+            "manger",
+            "au",
+            "restaurant"
+          ],
+          "bank": [
+            "mangeons",
+            "restaurant",
+            "manger",
+            "veux",
+            "voulons",
+            "au",
+            "Nous"
+          ],
+          "wordIds": []
+        }
+      ],
+      "intro": [
+        {
+          "target": "je veux",
+          "english": "I want"
+        },
+        {
+          "target": "tu veux",
+          "english": "you want (informal)"
+        },
+        {
+          "target": "nous voulons",
+          "english": "we want"
+        },
+        {
+          "target": "vous voulez",
+          "english": "you want (polite or plural)"
+        }
+      ],
+      "tip": {
+        "title": "Vouloir and pouvoir",
+        "body": "The next verb stays in its basic form: je veux manger, nous pouvons dormir. For he, say il veut and il peut. For they, say ils veulent and ils peuvent."
+      }
+    },
+    {
+      "id": "fr-a1-u13-l10",
+      "title": "To want and can, part 2",
+      "theme": "to want and can",
+      "exercises": [
+        {
+          "id": "fr-a1u13-w37-te",
+          "type": "mc",
+          "prompt": "What does \"je peux\" mean?",
+          "speak": "je peux",
+          "options": [
+            "I can",
+            "I want",
+            "you can",
+            "you want"
+          ],
+          "answer": 0,
+          "wordId": "fr-a1u13-w37"
+        },
+        {
+          "id": "fr-a1u13-w38-et",
+          "type": "mc",
+          "prompt": "How do you say \"you can\" to a friend?",
+          "options": [
+            "nous voulons",
+            "vous voulez",
+            "vous pouvez",
+            "tu peux"
+          ],
+          "answer": 3,
+          "wordId": "fr-a1u13-w38"
+        },
+        {
+          "id": "fr-a1-u13-l10-m",
+          "type": "match",
+          "prompt": "Match each pair",
+          "pairs": [
+            {
+              "wordId": "fr-a1u13-w37",
+              "target": "je peux",
+              "english": "I can"
+            },
+            {
+              "wordId": "fr-a1u13-w38",
+              "target": "tu peux",
+              "english": "you can (informal)"
+            },
+            {
+              "wordId": "fr-a1u13-w39",
+              "target": "nous pouvons",
+              "english": "we can"
+            },
+            {
+              "wordId": "fr-a1u13-w40",
+              "target": "vous pouvez",
+              "english": "you can (polite or plural)"
+            }
+          ]
+        },
+        {
+          "id": "fr-a1u13-w39-te",
+          "type": "mc",
+          "prompt": "What does \"nous pouvons\" mean?",
+          "speak": "nous pouvons",
+          "options": [
+            "I want",
+            "I can",
+            "you want",
+            "we can"
+          ],
+          "answer": 3,
+          "wordId": "fr-a1u13-w39"
+        },
+        {
+          "id": "fr-a1u13-w40-et",
+          "type": "mc",
+          "prompt": "How do you say \"you can\" to more than one person, or to someone you do not know?",
+          "options": [
+            "vous pouvez",
+            "nous pouvons",
+            "vous voulez",
+            "tu veux"
+          ],
+          "answer": 0,
+          "wordId": "fr-a1u13-w40"
+        },
+        {
+          "id": "fr-a1-u13-l10-s",
+          "type": "translate",
+          "prompt": "You can come tomorrow",
+          "answer": [
+            "Vous",
+            "pouvez",
+            "venir",
+            "demain"
+          ],
+          "bank": [
+            "venez",
+            "demain",
+            "Vous",
+            "peux",
+            "venir",
+            "pouvez"
+          ],
+          "wordIds": []
+        }
+      ],
+      "intro": [
+        {
+          "target": "je peux",
+          "english": "I can"
+        },
+        {
+          "target": "tu peux",
+          "english": "you can (informal)"
+        },
+        {
+          "target": "nous pouvons",
+          "english": "we can"
+        },
+        {
+          "target": "vous pouvez",
+          "english": "you can (polite or plural)"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "id": "fr-a1-u13-cp",
+    "title": "Unit 7 checkpoint",
+    "pool": [
+      {
+        "id": "fr-a1-u13-cp-fr-a1u13-w1",
+        "type": "mc",
+        "prompt": "What does \"je parle\" mean?",
+        "speak": "je parle",
+        "options": [
+          "I speak",
+          "you can",
+          "you go",
+          "you want"
+        ],
+        "answer": 0,
+        "wordId": "fr-a1u13-w1"
+      },
+      {
+        "id": "fr-a1-u13-cp-fr-a1u13-w2",
+        "type": "mc",
+        "prompt": "How do you say \"you speak\" to a friend?",
+        "options": [
+          "ils sont",
+          "tu parles",
+          "elle est",
+          "elle va"
+        ],
+        "answer": 1,
+        "wordId": "fr-a1u13-w2"
+      },
+      {
+        "id": "fr-a1-u13-cp-fr-a1u13-w3",
+        "type": "mc",
+        "prompt": "What does \"il parle\" mean?",
+        "options": [
+          "he speaks",
+          "I can",
+          "you are",
+          "you speak"
+        ],
+        "answer": 0,
+        "wordId": "fr-a1u13-w3"
+      },
+      {
+        "id": "fr-a1-u13-cp-fr-a1u13-w4",
+        "type": "mc",
+        "prompt": "How do you say \"she speaks\"?",
+        "options": [
+          "je suis",
+          "elle parle",
+          "elles ont",
+          "ils sont"
+        ],
+        "answer": 1,
+        "wordId": "fr-a1u13-w4"
+      },
+      {
+        "id": "fr-a1-u13-cp-fr-a1u13-w5",
+        "type": "mc",
+        "prompt": "What does \"nous parlons\" mean?",
+        "speak": "nous parlons",
+        "options": [
+          "you go",
+          "we speak",
+          "we want",
+          "they speak"
+        ],
+        "answer": 1,
+        "wordId": "fr-a1u13-w5"
+      },
+      {
+        "id": "fr-a1-u13-cp-fr-a1u13-w6",
+        "type": "mc",
+        "prompt": "How do you say \"you speak\" to more than one person, or to someone you do not know?",
+        "options": [
+          "elle a",
+          "vous parlez",
+          "nous avons",
+          "vous voulez"
+        ],
+        "answer": 1,
+        "wordId": "fr-a1u13-w6"
+      },
+      {
+        "id": "fr-a1-u13-cp-fr-a1u13-w7",
+        "type": "mc",
+        "prompt": "What does \"ils parlent\" mean?",
+        "options": [
+          "they speak",
+          "you can",
+          "they go",
+          "we can"
+        ],
+        "answer": 0,
+        "wordId": "fr-a1u13-w7"
+      },
+      {
+        "id": "fr-a1-u13-cp-fr-a1u13-w8",
+        "type": "mc",
+        "prompt": "How do you say \"they speak\" for a group of women?",
+        "options": [
+          "elles parlent",
+          "vous avez",
+          "elle a",
+          "ils vont"
+        ],
+        "answer": 0,
+        "wordId": "fr-a1u13-w8"
+      },
+      {
+        "id": "fr-a1-u13-cp-fr-a1u13-w9",
+        "type": "mc",
+        "prompt": "What does \"je suis\" mean?",
+        "speak": "je suis",
+        "options": [
+          "you have",
+          "he has",
+          "I am",
+          "you want"
+        ],
+        "answer": 2,
+        "wordId": "fr-a1u13-w9"
+      },
+      {
+        "id": "fr-a1-u13-cp-fr-a1u13-w10",
+        "type": "mc",
+        "prompt": "How do you say \"you are\" to a friend?",
+        "options": [
+          "elle est",
+          "vous voulez",
+          "elles parlent",
+          "tu es"
+        ],
+        "answer": 3,
+        "wordId": "fr-a1u13-w10"
+      },
+      {
+        "id": "fr-a1-u13-cp-fr-a1u13-w11",
+        "type": "mc",
+        "prompt": "What does \"il est\" mean?",
+        "speak": "il est",
+        "options": [
+          "we can",
+          "you go",
+          "they go",
+          "he is"
+        ],
+        "answer": 3,
+        "wordId": "fr-a1u13-w11"
+      },
+      {
+        "id": "fr-a1-u13-cp-fr-a1u13-w12",
+        "type": "mc",
+        "prompt": "How do you say \"she is\"?",
+        "options": [
+          "tu as",
+          "elle parle",
+          "nous voulons",
+          "elle est"
+        ],
+        "answer": 3,
+        "wordId": "fr-a1u13-w12"
+      },
+      {
+        "id": "fr-a1-u13-cp-fr-a1u13-w13",
+        "type": "mc",
+        "prompt": "What does \"nous sommes\" mean?",
+        "speak": "nous sommes",
+        "options": [
+          "he is",
+          "we are",
+          "they speak",
+          "they are"
+        ],
+        "answer": 1,
+        "wordId": "fr-a1u13-w13"
+      },
+      {
+        "id": "fr-a1-u13-cp-fr-a1u13-w14",
+        "type": "mc",
+        "prompt": "How do you say \"you are\" to more than one person, or to someone you do not know?",
+        "options": [
+          "elle parle",
+          "il est",
+          "vous êtes",
+          "tu as"
+        ],
+        "answer": 2,
+        "wordId": "fr-a1u13-w14"
+      },
+      {
+        "id": "fr-a1-u13-cp-fr-a1u13-w15",
+        "type": "mc",
+        "prompt": "What does \"ils sont\" mean?",
+        "speak": "ils sont",
+        "options": [
+          "you can",
+          "we have",
+          "they have",
+          "they are"
+        ],
+        "answer": 3,
+        "wordId": "fr-a1u13-w15"
+      },
+      {
+        "id": "fr-a1-u13-cp-fr-a1u13-w16",
+        "type": "mc",
+        "prompt": "How do you say \"they are\" for a group of women?",
+        "options": [
+          "elles sont",
+          "vous êtes",
+          "je vais",
+          "il va"
+        ],
+        "answer": 0,
+        "wordId": "fr-a1u13-w16"
+      },
+      {
+        "id": "fr-a1-u13-cp-fr-a1u13-w17",
+        "type": "mc",
+        "prompt": "What does \"j'ai\" mean?",
+        "speak": "j'ai",
+        "options": [
+          "I have",
+          "we are",
+          "I speak",
+          "he goes"
+        ],
+        "answer": 0,
+        "wordId": "fr-a1u13-w17"
+      },
+      {
+        "id": "fr-a1-u13-cp-fr-a1u13-w18",
+        "type": "mc",
+        "prompt": "How do you say \"you have\" to a friend?",
+        "options": [
+          "nous sommes",
+          "tu as",
+          "vous êtes",
+          "ils ont"
+        ],
+        "answer": 1,
+        "wordId": "fr-a1u13-w18"
+      },
+      {
+        "id": "fr-a1-u13-cp-fr-a1u13-w19",
+        "type": "mc",
+        "prompt": "What does \"il a\" mean?",
+        "speak": "il a",
+        "options": [
+          "I can",
+          "they are",
+          "he has",
+          "she goes"
+        ],
+        "answer": 2,
+        "wordId": "fr-a1u13-w19"
+      },
+      {
+        "id": "fr-a1-u13-cp-fr-a1u13-w20",
+        "type": "mc",
+        "prompt": "How do you say \"she has\"?",
+        "options": [
+          "elles vont",
+          "vous allez",
+          "tu parles",
+          "elle a"
+        ],
+        "answer": 3,
+        "wordId": "fr-a1u13-w20"
+      },
+      {
+        "id": "fr-a1-u13-cp-fr-a1u13-w21",
+        "type": "mc",
+        "prompt": "What does \"nous avons\" mean?",
+        "speak": "nous avons",
+        "options": [
+          "we have",
+          "he speaks",
+          "I can",
+          "you are"
+        ],
+        "answer": 0,
+        "wordId": "fr-a1u13-w21"
+      },
+      {
+        "id": "fr-a1-u13-cp-fr-a1u13-w22",
+        "type": "mc",
+        "prompt": "How do you say \"you have\" to more than one person, or to someone you do not know?",
+        "options": [
+          "nous parlons",
+          "j'ai",
+          "vous avez",
+          "vous pouvez"
+        ],
+        "answer": 2,
+        "wordId": "fr-a1u13-w22"
+      },
+      {
+        "id": "fr-a1-u13-cp-fr-a1u13-w23",
+        "type": "mc",
+        "prompt": "What does \"ils ont\" mean?",
+        "speak": "ils ont",
+        "options": [
+          "you are",
+          "we are",
+          "we speak",
+          "they have"
+        ],
+        "answer": 3,
+        "wordId": "fr-a1u13-w23"
+      },
+      {
+        "id": "fr-a1-u13-cp-fr-a1u13-w24",
+        "type": "mc",
+        "prompt": "How do you say \"they have\" for a group of women?",
+        "options": [
+          "vous allez",
+          "tu as",
+          "il parle",
+          "elles ont"
+        ],
+        "answer": 3,
+        "wordId": "fr-a1u13-w24"
+      },
+      {
+        "id": "fr-a1-u13-cp-fr-a1u13-w25",
+        "type": "mc",
+        "prompt": "What does \"je vais\" mean?",
+        "speak": "je vais",
+        "options": [
+          "he goes",
+          "you have",
+          "you can",
+          "I go"
+        ],
+        "answer": 3,
+        "wordId": "fr-a1u13-w25"
+      },
+      {
+        "id": "fr-a1-u13-cp-fr-a1u13-w26",
+        "type": "mc",
+        "prompt": "How do you say \"you go\" to a friend?",
+        "options": [
+          "vous avez",
+          "nous pouvons",
+          "tu as",
+          "tu vas"
+        ],
+        "answer": 3,
+        "wordId": "fr-a1u13-w26"
+      },
+      {
+        "id": "fr-a1-u13-cp-fr-a1u13-w27",
+        "type": "mc",
+        "prompt": "What does \"il va\" mean?",
+        "speak": "il va",
+        "options": [
+          "he speaks",
+          "he goes",
+          "I speak",
+          "you have"
+        ],
+        "answer": 1,
+        "wordId": "fr-a1u13-w27"
+      },
+      {
+        "id": "fr-a1-u13-cp-fr-a1u13-w28",
+        "type": "mc",
+        "prompt": "How do you say \"she goes\"?",
+        "options": [
+          "elle va",
+          "elles sont",
+          "il a",
+          "vous pouvez"
+        ],
+        "answer": 0,
+        "wordId": "fr-a1u13-w28"
+      },
+      {
+        "id": "fr-a1-u13-cp-fr-a1u13-w29",
+        "type": "mc",
+        "prompt": "What does \"nous allons\" mean?",
+        "speak": "nous allons",
+        "options": [
+          "I can",
+          "they have",
+          "you have",
+          "we go"
+        ],
+        "answer": 3,
+        "wordId": "fr-a1u13-w29"
+      },
+      {
+        "id": "fr-a1-u13-cp-fr-a1u13-w30",
+        "type": "mc",
+        "prompt": "How do you say \"you go\" to more than one person, or to someone you do not know?",
+        "options": [
+          "ils vont",
+          "vous allez",
+          "vous voulez",
+          "nous pouvons"
+        ],
+        "answer": 1,
+        "wordId": "fr-a1u13-w30"
+      },
+      {
+        "id": "fr-a1-u13-cp-fr-a1u13-w31",
+        "type": "mc",
+        "prompt": "What does \"ils vont\" mean?",
+        "speak": "ils vont",
+        "options": [
+          "they go",
+          "you want",
+          "we are",
+          "she has"
+        ],
+        "answer": 0,
+        "wordId": "fr-a1u13-w31"
+      },
+      {
+        "id": "fr-a1-u13-cp-fr-a1u13-w32",
+        "type": "mc",
+        "prompt": "How do you say \"they go\" for a group of women?",
+        "options": [
+          "elle parle",
+          "elles sont",
+          "elle est",
+          "elles vont"
+        ],
+        "answer": 3,
+        "wordId": "fr-a1u13-w32"
+      },
+      {
+        "id": "fr-a1-u13-cp-fr-a1u13-w33",
+        "type": "mc",
+        "prompt": "What does \"je veux\" mean?",
+        "speak": "je veux",
+        "options": [
+          "they are",
+          "they have",
+          "I want",
+          "they speak"
+        ],
+        "answer": 2,
+        "wordId": "fr-a1u13-w33"
+      },
+      {
+        "id": "fr-a1-u13-cp-fr-a1u13-w34",
+        "type": "mc",
+        "prompt": "How do you say \"you want\" to a friend?",
+        "options": [
+          "j'ai",
+          "ils vont",
+          "elle parle",
+          "tu veux"
+        ],
+        "answer": 3,
+        "wordId": "fr-a1u13-w34"
+      },
+      {
+        "id": "fr-a1-u13-cp-fr-a1u13-w35",
+        "type": "mc",
+        "prompt": "What does \"nous voulons\" mean?",
+        "speak": "nous voulons",
+        "options": [
+          "we want",
+          "you have",
+          "they have",
+          "you are"
+        ],
+        "answer": 0,
+        "wordId": "fr-a1u13-w35"
+      },
+      {
+        "id": "fr-a1-u13-cp-fr-a1u13-w36",
+        "type": "mc",
+        "prompt": "How do you say \"you want\" to more than one person, or to someone you do not know?",
+        "options": [
+          "vous êtes",
+          "tu es",
+          "vous voulez",
+          "je veux"
+        ],
+        "answer": 2,
+        "wordId": "fr-a1u13-w36"
+      },
+      {
+        "id": "fr-a1-u13-cp-fr-a1u13-w37",
+        "type": "mc",
+        "prompt": "What does \"je peux\" mean?",
+        "speak": "je peux",
+        "options": [
+          "I speak",
+          "I can",
+          "they speak",
+          "they are"
+        ],
+        "answer": 1,
+        "wordId": "fr-a1u13-w37"
+      },
+      {
+        "id": "fr-a1-u13-cp-fr-a1u13-w38",
+        "type": "mc",
+        "prompt": "How do you say \"you can\" to a friend?",
+        "options": [
+          "vous parlez",
+          "elle a",
+          "je peux",
+          "tu peux"
+        ],
+        "answer": 3,
+        "wordId": "fr-a1u13-w38"
+      },
+      {
+        "id": "fr-a1-u13-cp-fr-a1u13-w39",
+        "type": "mc",
+        "prompt": "What does \"nous pouvons\" mean?",
+        "speak": "nous pouvons",
+        "options": [
+          "she is",
+          "they speak",
+          "we can",
+          "she has"
+        ],
+        "answer": 2,
+        "wordId": "fr-a1u13-w39"
+      },
+      {
+        "id": "fr-a1-u13-cp-fr-a1u13-w40",
+        "type": "mc",
+        "prompt": "How do you say \"you can\" to more than one person, or to someone you do not know?",
+        "options": [
+          "tu peux",
+          "elles sont",
+          "je peux",
+          "vous pouvez"
+        ],
+        "answer": 3,
+        "wordId": "fr-a1u13-w40"
+      },
+      {
+        "id": "fr-a1-u13-cp-l1-s1",
+        "type": "translate",
+        "prompt": "We speak French",
+        "answer": [
+          "Nous",
+          "parlons",
+          "français"
+        ],
+        "bank": [
+          "parlez",
+          "parlent",
+          "français",
+          "parlons",
+          "Nous"
+        ],
+        "wordIds": []
+      },
+      {
+        "id": "fr-a1-u13-cp-l1-s2",
+        "type": "translate",
+        "prompt": "They speak English at school",
+        "answer": [
+          "Ils",
+          "parlent",
+          "anglais",
+          "à",
+          "l'école"
+        ],
+        "bank": [
+          "à",
+          "parlent",
+          "Ils",
+          "l'école",
+          "parlons",
+          "anglais",
+          "parle"
+        ],
+        "wordIds": []
+      },
+      {
+        "id": "fr-a1-u13-cp-l1-s3",
+        "type": "translate",
+        "prompt": "You speak with my mother",
+        "answer": [
+          "Vous",
+          "parlez",
+          "avec",
+          "ma",
+          "mère"
+        ],
+        "bank": [
+          "mon",
+          "avec",
+          "parles",
+          "parlez",
+          "ma",
+          "mère",
+          "Vous"
+        ],
+        "wordIds": []
+      },
+      {
+        "id": "fr-a1-u13-cp-l2-s1",
+        "type": "translate",
+        "prompt": "We are at home",
+        "answer": [
+          "Nous",
+          "sommes",
+          "à",
+          "la",
+          "maison"
+        ],
+        "bank": [
+          "Nous",
+          "à",
+          "la",
+          "maison",
+          "sommes",
+          "êtes",
+          "avons"
+        ],
+        "wordIds": []
+      },
+      {
+        "id": "fr-a1-u13-cp-l2-s2",
+        "type": "translate",
+        "prompt": "They are at school",
+        "answer": [
+          "Elles",
+          "sont",
+          "à",
+          "l'école"
+        ],
+        "bank": [
+          "à",
+          "l'école",
+          "sommes",
+          "sont",
+          "Elles",
+          "est"
+        ],
+        "wordIds": []
+      },
+      {
+        "id": "fr-a1-u13-cp-l2-s3",
+        "type": "translate",
+        "prompt": "You are a student",
+        "answer": [
+          "Vous",
+          "êtes",
+          "étudiant"
+        ],
+        "bank": [
+          "Vous",
+          "es",
+          "étudiant",
+          "sont",
+          "êtes"
+        ],
+        "wordIds": []
+      },
+      {
+        "id": "fr-a1-u13-cp-l3-s1",
+        "type": "translate",
+        "prompt": "We have a car",
+        "answer": [
+          "Nous",
+          "avons",
+          "une",
+          "voiture"
+        ],
+        "bank": [
+          "avons",
+          "une",
+          "un",
+          "ont",
+          "voiture",
+          "Nous"
+        ],
+        "wordIds": []
+      },
+      {
+        "id": "fr-a1-u13-cp-l3-s2",
+        "type": "translate",
+        "prompt": "They have 2 children",
+        "answer": [
+          "Ils",
+          "ont",
+          "deux",
+          "enfants"
+        ],
+        "bank": [
+          "ont",
+          "enfants",
+          "enfant",
+          "Ils",
+          "deux",
+          "avez"
+        ],
+        "wordIds": []
+      },
+      {
+        "id": "fr-a1-u13-cp-l3-s3",
+        "type": "translate",
+        "prompt": "She is 20 years old",
+        "answer": [
+          "Elle",
+          "a",
+          "vingt",
+          "ans"
+        ],
+        "bank": [
+          "ans",
+          "a",
+          "vingt",
+          "Elle",
+          "as",
+          "est"
+        ],
+        "wordIds": []
+      },
+      {
+        "id": "fr-a1-u13-cp-l4-s1",
+        "type": "translate",
+        "prompt": "I go to the market on Saturdays",
+        "answer": [
+          "Je",
+          "vais",
+          "au",
+          "marché",
+          "le",
+          "samedi"
+        ],
+        "bank": [
+          "samedi",
+          "Je",
+          "le",
+          "à",
+          "va",
+          "vais",
+          "marché",
+          "au"
+        ],
+        "wordIds": []
+      },
+      {
+        "id": "fr-a1-u13-cp-l4-s2",
+        "type": "translate",
+        "prompt": "We go to school by bus",
+        "answer": [
+          "Nous",
+          "allons",
+          "à",
+          "l'école",
+          "en",
+          "bus"
+        ],
+        "bank": [
+          "allez",
+          "au",
+          "bus",
+          "allons",
+          "l'école",
+          "en",
+          "Nous",
+          "à"
+        ],
+        "wordIds": []
+      },
+      {
+        "id": "fr-a1-u13-cp-l4-s3",
+        "type": "translate",
+        "prompt": "Where are you going now?",
+        "answer": [
+          "Où",
+          "vas-tu",
+          "maintenant"
+        ],
+        "bank": [
+          "Où",
+          "vas-tu",
+          "est",
+          "va",
+          "maintenant"
+        ],
+        "wordIds": []
+      },
+      {
+        "id": "fr-a1-u13-cp-l5-s1",
+        "type": "translate",
+        "prompt": "We want to eat at the restaurant",
+        "answer": [
+          "Nous",
+          "voulons",
+          "manger",
+          "au",
+          "restaurant"
+        ],
+        "bank": [
+          "manger",
+          "veux",
+          "au",
+          "voulons",
+          "restaurant",
+          "mangeons",
+          "Nous"
+        ],
+        "wordIds": []
+      },
+      {
+        "id": "fr-a1-u13-cp-l5-s2",
+        "type": "translate",
+        "prompt": "You can come tomorrow",
+        "answer": [
+          "Vous",
+          "pouvez",
+          "venir",
+          "demain"
+        ],
+        "bank": [
+          "demain",
+          "venir",
+          "pouvez",
+          "Vous",
+          "venez",
+          "peux"
+        ],
+        "wordIds": []
+      },
+      {
+        "id": "fr-a1-u13-cp-l5-s3",
+        "type": "translate",
+        "prompt": "I can go to the bank",
+        "answer": [
+          "Je",
+          "peux",
+          "aller",
+          "à",
+          "la",
+          "banque"
+        ],
+        "bank": [
+          "banque",
+          "la",
+          "aller",
+          "Je",
+          "à",
+          "au",
+          "peux",
+          "vais"
+        ],
+        "wordIds": []
+      },
+      {
+        "id": "fr-a1-u13-cp-m1",
+        "type": "match",
+        "prompt": "Match each pair",
+        "pairs": [
+          {
+            "wordId": "fr-a1u13-w1",
+            "target": "je parle",
+            "english": "I speak"
+          },
+          {
+            "wordId": "fr-a1u13-w2",
+            "target": "tu parles",
+            "english": "you speak"
+          },
+          {
+            "wordId": "fr-a1u13-w3",
+            "target": "il parle",
+            "english": "he speaks"
+          },
+          {
+            "wordId": "fr-a1u13-w4",
+            "target": "elle parle",
+            "english": "she speaks"
+          },
+          {
+            "wordId": "fr-a1u13-w7",
+            "target": "ils parlent",
+            "english": "they speak"
+          }
+        ]
+      },
+      {
+        "id": "fr-a1-u13-cp-m2",
+        "type": "match",
+        "prompt": "Match each pair",
+        "pairs": [
+          {
+            "wordId": "fr-a1u13-w11",
+            "target": "il est",
+            "english": "he is"
+          },
+          {
+            "wordId": "fr-a1u13-w14",
+            "target": "vous êtes",
+            "english": "you are (polite or plural)"
+          },
+          {
+            "wordId": "fr-a1u13-w16",
+            "target": "elles sont",
+            "english": "they are"
+          },
+          {
+            "wordId": "fr-a1u13-w13",
+            "target": "nous sommes",
+            "english": "we are"
+          },
+          {
+            "wordId": "fr-a1u13-w10",
+            "target": "tu es",
+            "english": "you are (informal)"
+          }
+        ]
+      },
+      {
+        "id": "fr-a1-u13-cp-m3",
+        "type": "match",
+        "prompt": "Match each pair",
+        "pairs": [
+          {
+            "wordId": "fr-a1u13-w18",
+            "target": "tu as",
+            "english": "you have"
+          },
+          {
+            "wordId": "fr-a1u13-w23",
+            "target": "ils ont",
+            "english": "they have (men or mixed)"
+          },
+          {
+            "wordId": "fr-a1u13-w20",
+            "target": "elle a",
+            "english": "she has"
+          },
+          {
+            "wordId": "fr-a1u13-w24",
+            "target": "elles ont",
+            "english": "they have (women)"
+          },
+          {
+            "wordId": "fr-a1u13-w19",
+            "target": "il a",
+            "english": "he has"
+          }
+        ]
+      },
+      {
+        "id": "fr-a1-u13-cp-m4",
+        "type": "match",
+        "prompt": "Match each pair",
+        "pairs": [
+          {
+            "wordId": "fr-a1u13-w25",
+            "target": "je vais",
+            "english": "I go"
+          },
+          {
+            "wordId": "fr-a1u13-w29",
+            "target": "nous allons",
+            "english": "we go"
+          },
+          {
+            "wordId": "fr-a1u13-w30",
+            "target": "vous allez",
+            "english": "you go"
+          },
+          {
+            "wordId": "fr-a1u13-w27",
+            "target": "il va",
+            "english": "he goes"
+          },
+          {
+            "wordId": "fr-a1u13-w28",
+            "target": "elle va",
+            "english": "she goes"
+          }
+        ]
+      },
+      {
+        "id": "fr-a1-u13-cp-m5",
+        "type": "match",
+        "prompt": "Match each pair",
+        "pairs": [
+          {
+            "wordId": "fr-a1u13-w34",
+            "target": "tu veux",
+            "english": "you want"
+          },
+          {
+            "wordId": "fr-a1u13-w35",
+            "target": "nous voulons",
+            "english": "we want"
+          },
+          {
+            "wordId": "fr-a1u13-w38",
+            "target": "tu peux",
+            "english": "you can (informal)"
+          },
+          {
+            "wordId": "fr-a1u13-w40",
+            "target": "vous pouvez",
+            "english": "you can (polite or plural)"
+          },
+          {
+            "wordId": "fr-a1u13-w37",
+            "target": "je peux",
+            "english": "I can"
+          }
+        ]
+      }
+    ],
+    "draw": 20
+  }
+}

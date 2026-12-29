@@ -1,6 +1,6 @@
 {
   "lang": "fr",
-  "unit": 10,
+  "unit": 11,
   "level": "A2",
   "title": "Plans",
   "blurb": "Say what you are going to do and make plans with friends.",
@@ -1317,7 +1317,7 @@
   ],
   "checkpoint": {
     "id": "fr-a2-u10-cp",
-    "title": "Unit 10 checkpoint",
+    "title": "Unit 11 checkpoint",
     "pool": [
       {
         "id": "fr-a2-u10-cp-fr-a2u10-w1",

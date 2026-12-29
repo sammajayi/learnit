@@ -17,6 +17,12 @@ export function currentUnitFor(course: Lang, passedIds: Set<string>): Unit {
   return units[units.length - 1];
 }
 
+/** Whether a unit is open: it is the first, the unit before it is cleared, or the learner has already passed a lesson in it.
+ *  The last case matters when a unit is added in the middle of the path: nobody is locked out of work they had already started. */
+export function unitIsOpen(units: Unit[], i: number, passedIds: Set<string>): boolean {
+  return i === 0 || passedIds.has(units[i - 1].checkpoint.id) || units[i].lessons.some((l) => passedIds.has(l.id));
+}
+
 export function findLesson(id: string) {
   for (const lang of ["fr", "es"] as const) {
     for (const u of COURSES[lang]) {

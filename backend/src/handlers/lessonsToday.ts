@@ -3,7 +3,7 @@ import { db } from "../db";
 import { streakFor } from "../attempts";
 import { freezeNotice } from "../streak";
 import { getLives } from "../lives";
-import { COURSES } from "../lessons";
+import { COURSES, unitIsOpen } from "../lessons";
 import type { Lang } from "../content/schema";
 import { freeLessonLimit } from "../freeLessons";
 
@@ -24,11 +24,11 @@ export async function GET(req: Request) {
 
     // The path is one straight line: each lesson opens when the one before it is passed, and a unit opens
     // when the previous unit's checkpoint is passed. Passed lessons stay open so they can be replayed.
-    let open = true; // is everything before the current position passed?
     let nextLessonId: string | null = null;
     let currentUnit = COURSES[course].length;
-    const units = COURSES[course].map((u) => {
-      const unitOpen = open;
+    const units = COURSES[course].map((u, i, all) => {
+      const unitOpen = unitIsOpen(all, i, passedSet);
+      let open = unitOpen; // is everything before the current position in this unit passed?
       const lessons = u.lessons.map((l) => {
         const isPassed = passedSet.has(l.id);
         const state: State = isPassed ? "passed" : open ? "next" : "locked";
@@ -41,7 +41,6 @@ export async function GET(req: Request) {
       const lastFail = recentFails.find((f) => f.lessonId === u.checkpoint.id);
       const cooldownUntil = lastFail ? new Date(lastFail.createdAt.getTime() + 86400_000).toISOString() : null;
       const cpState: State | "cooldown" = cpPassed ? "passed" : lessonsDone && unitOpen ? (cooldownUntil ? "cooldown" : "next") : "locked";
-      if (!cpPassed) open = false;
       const done = lessons.filter((l) => l.state === "passed").length + (cpPassed ? 1 : 0);
       if (done < lessons.length + 1 && currentUnit === COURSES[course].length) currentUnit = u.unit;
       return {
