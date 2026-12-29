@@ -895,20 +895,24 @@
           "type": "translate",
           "prompt": "Can I try on this coat?",
           "answer": [
-            "Je",
+            "Est-ce",
+            "que",
+            "je",
             "peux",
             "essayer",
             "ce",
             "manteau"
           ],
           "bank": [
-            "ce",
             "essaie",
-            "cette",
             "peux",
+            "ce",
+            "que",
             "essayer",
+            "cette",
+            "je",
             "manteau",
-            "Je"
+            "Est-ce"
           ],
           "wordIds": []
         }
@@ -933,7 +937,7 @@
       ],
       "tip": {
         "title": "Too big, too small",
-        "body": "Trop means too: trop grand, trop petit. Add an e for la words: la robe est trop grande. When something looks good on you, say ça me va."
+        "body": "Trop means too: trop grand, trop petit. Add an e for la words: la robe est trop grande. When something looks good on you, say ça me va bien."
       }
     },
     {
@@ -944,15 +948,15 @@
         {
           "id": "fr-a2u11-w29-te",
           "type": "mc",
-          "prompt": "What does \"la cabine\" mean?",
-          "speak": "la cabine",
+          "prompt": "What does \"la cabine d'essayage\" mean?",
+          "speak": "la cabine d'essayage",
           "options": [
-            "I'll think about it",
             "I'll take it",
-            "the fitting room",
-            "to try on"
+            "my size",
+            "to try on",
+            "the fitting room"
           ],
-          "answer": 2,
+          "answer": 3,
           "wordId": "fr-a2u11-w29"
         },
         {
@@ -960,10 +964,10 @@
           "type": "mc",
           "prompt": "How do you say \"it suits me\"?",
           "options": [
-            "je vais réfléchir",
-            "trop grand",
+            "trop petit",
             "ma taille",
-            "ça me va"
+            "essayer",
+            "ça me va bien"
           ],
           "answer": 3,
           "wordId": "fr-a2u11-w30"
@@ -975,12 +979,12 @@
           "pairs": [
             {
               "wordId": "fr-a2u11-w29",
-              "target": "la cabine",
+              "target": "la cabine d'essayage",
               "english": "the fitting room"
             },
             {
               "wordId": "fr-a2u11-w30",
-              "target": "ça me va",
+              "target": "ça me va bien",
               "english": "it suits me"
             },
             {
@@ -1001,10 +1005,10 @@
           "prompt": "What does \"je le prends\" mean?",
           "speak": "je le prends",
           "options": [
+            "it suits me",
             "too small",
-            "too big",
             "I'll take it",
-            "my size"
+            "the fitting room"
           ],
           "answer": 2,
           "wordId": "fr-a2u11-w31"
@@ -1014,12 +1018,12 @@
           "type": "mc",
           "prompt": "How do you say \"I'll think about it\"?",
           "options": [
-            "la cabine",
-            "je vais réfléchir",
-            "ça me va",
-            "je le prends"
+            "la cabine d'essayage",
+            "ma taille",
+            "je le prends",
+            "je vais réfléchir"
           ],
-          "answer": 1,
+          "answer": 3,
           "wordId": "fr-a2u11-w32"
         },
         {
@@ -1032,22 +1036,22 @@
             "taille"
           ],
           "bank": [
-            "avoir",
             "mon",
             "ma",
-            "taille",
-            "Avez-vous"
+            "Avez-vous",
+            "avoir",
+            "taille"
           ],
           "wordIds": []
         }
       ],
       "intro": [
         {
-          "target": "la cabine",
+          "target": "la cabine d'essayage",
           "english": "the fitting room"
         },
         {
-          "target": "ça me va",
+          "target": "ça me va bien",
           "english": "it suits me"
         },
         {
@@ -1071,12 +1075,12 @@
           "prompt": "What does \"la promotion\" mean?",
           "speak": "la promotion",
           "options": [
+            "a discount",
             "the sales",
-            "the receipt",
-            "the special offer",
-            "the shop assistant"
+            "to exchange",
+            "the special offer"
           ],
-          "answer": 2,
+          "answer": 3,
           "wordId": "fr-a2u11-w33"
         },
         {
@@ -1084,12 +1088,12 @@
           "type": "mc",
           "prompt": "How do you say \"the sales\"?",
           "options": [
-            "le reçu",
+            "une réduction",
+            "le ticket de caisse",
             "les soldes",
-            "échanger",
-            "rembourser"
+            "échanger"
           ],
-          "answer": 1,
+          "answer": 2,
           "wordId": "fr-a2u11-w34"
         },
         {
@@ -1109,7 +1113,7 @@
             },
             {
               "wordId": "fr-a2u11-w35",
-              "target": "une remise",
+              "target": "une réduction",
               "english": "a discount"
             },
             {
@@ -1122,13 +1126,13 @@
         {
           "id": "fr-a2u11-w35-te",
           "type": "mc",
-          "prompt": "What does \"une remise\" mean?",
-          "speak": "une remise",
+          "prompt": "What does \"une réduction\" mean?",
+          "speak": "une réduction",
           "options": [
             "a discount",
-            "to exchange",
             "the special offer",
-            "the receipt"
+            "to exchange",
+            "the shop assistant"
           ],
           "answer": 0,
           "wordId": "fr-a2u11-w35"
@@ -1138,10 +1142,10 @@
           "type": "mc",
           "prompt": "How do you say \"free (no cost)\"?",
           "options": [
-            "une remise",
-            "la promotion",
+            "le vendeur",
+            "le ticket de caisse",
             "gratuit",
-            "le vendeur"
+            "les soldes"
           ],
           "answer": 2,
           "wordId": "fr-a2u11-w36"
@@ -1160,12 +1164,12 @@
           ],
           "bank": [
             "les",
-            "C'est",
-            "la",
             "plus",
-            "soldes",
             "moins",
+            "C'est",
             "pendant",
+            "soldes",
+            "la",
             "cher"
           ],
           "wordIds": []
@@ -1181,7 +1185,7 @@
           "english": "the sales"
         },
         {
-          "target": "une remise",
+          "target": "une réduction",
           "english": "a discount"
         },
         {
@@ -1191,7 +1195,7 @@
       ],
       "tip": {
         "title": "Asking politely",
-        "body": "Start with je voudrais plus a verb: je voudrais échanger cette chemise. Add s'il vous plaît at the end. To ask the price, say c'est combien ?"
+        "body": "Start with je voudrais plus a verb: je voudrais échanger cette chemise. Add s'il vous plaît at the end. To ask the price, say combien coûte cette robe ?"
       }
     },
     {
@@ -1202,15 +1206,15 @@
         {
           "id": "fr-a2u11-w37-te",
           "type": "mc",
-          "prompt": "What does \"le reçu\" mean?",
-          "speak": "le reçu",
+          "prompt": "What does \"le ticket de caisse\" mean?",
+          "speak": "le ticket de caisse",
           "options": [
-            "free (no cost)",
             "the shop assistant",
-            "the receipt",
-            "the sales"
+            "to exchange",
+            "to refund",
+            "the receipt"
           ],
-          "answer": 2,
+          "answer": 3,
           "wordId": "fr-a2u11-w37"
         },
         {
@@ -1218,12 +1222,12 @@
           "type": "mc",
           "prompt": "How do you say \"to exchange\"?",
           "options": [
-            "le vendeur",
-            "gratuit",
+            "le ticket de caisse",
             "échanger",
-            "les soldes"
+            "rembourser",
+            "une réduction"
           ],
-          "answer": 2,
+          "answer": 1,
           "wordId": "fr-a2u11-w38"
         },
         {
@@ -1233,7 +1237,7 @@
           "pairs": [
             {
               "wordId": "fr-a2u11-w37",
-              "target": "le reçu",
+              "target": "le ticket de caisse",
               "english": "the receipt"
             },
             {
@@ -1259,9 +1263,9 @@
           "prompt": "What does \"rembourser\" mean?",
           "speak": "rembourser",
           "options": [
-            "a discount",
-            "the receipt",
+            "to exchange",
             "free (no cost)",
+            "the receipt",
             "to refund"
           ],
           "answer": 3,
@@ -1272,12 +1276,12 @@
           "type": "mc",
           "prompt": "How do you say \"the shop assistant\"?",
           "options": [
-            "le reçu",
-            "une remise",
-            "la promotion",
-            "le vendeur"
+            "le ticket de caisse",
+            "gratuit",
+            "le vendeur",
+            "la promotion"
           ],
-          "answer": 3,
+          "answer": 2,
           "wordId": "fr-a2u11-w40"
         },
         {
@@ -1292,20 +1296,20 @@
             "chemise"
           ],
           "bank": [
+            "échanger",
+            "voudrais",
             "Je",
-            "rembourser",
-            "ce",
             "cette",
             "chemise",
-            "échanger",
-            "voudrais"
+            "ce",
+            "rembourser"
           ],
           "wordIds": []
         }
       ],
       "intro": [
         {
-          "target": "le reçu",
+          "target": "le ticket de caisse",
           "english": "the receipt"
         },
         {
@@ -1333,12 +1337,12 @@
         "prompt": "What does \"plus\" mean?",
         "speak": "plus",
         "options": [
-          "to refund",
-          "less",
-          "more",
-          "the worst"
+          "the receipt",
+          "that one",
+          "the fitting room",
+          "more"
         ],
-        "answer": 2,
+        "answer": 3,
         "wordId": "fr-a2u11-w1"
       },
       {
@@ -1346,12 +1350,12 @@
         "type": "mc",
         "prompt": "How do you say \"less\"?",
         "options": [
-          "je préfère",
-          "moins",
-          "meilleur",
-          "le meilleur"
+          "plus petit",
+          "le pire",
+          "une réduction",
+          "moins"
         ],
-        "answer": 1,
+        "answer": 3,
         "wordId": "fr-a2u11-w2"
       },
       {
@@ -1360,12 +1364,12 @@
         "prompt": "What does \"plus grand\" mean?",
         "speak": "plus grand",
         "options": [
-          "too small",
-          "a discount",
-          "as big as",
-          "bigger"
+          "better",
+          "bigger",
+          "this dress",
+          "too big"
         ],
-        "answer": 3,
+        "answer": 1,
         "wordId": "fr-a2u11-w3"
       },
       {
@@ -1373,9 +1377,9 @@
         "type": "mc",
         "prompt": "How do you say \"smaller\"?",
         "options": [
-          "plus grand",
-          "échanger",
-          "ce sac",
+          "ces chaussures",
+          "la cabine d'essayage",
+          "le meilleur",
           "plus petit"
         ],
         "answer": 3,
@@ -1387,12 +1391,12 @@
         "prompt": "What does \"plus cher\" mean?",
         "speak": "plus cher",
         "options": [
-          "too big",
-          "more expensive",
-          "I'll think about it",
-          "cheaper"
+          "a discount",
+          "I'll take it",
+          "you prefer",
+          "more expensive"
         ],
-        "answer": 1,
+        "answer": 3,
         "wordId": "fr-a2u11-w5"
       },
       {
@@ -1400,10 +1404,10 @@
         "type": "mc",
         "prompt": "How do you say \"cheaper\"?",
         "options": [
-          "je préfère",
+          "ces chaussures",
           "moins cher",
-          "lequel",
-          "plus grand"
+          "plus petit",
+          "aussi grand que"
         ],
         "answer": 1,
         "wordId": "fr-a2u11-w6"
@@ -1414,12 +1418,12 @@
         "prompt": "What does \"meilleur\" mean?",
         "speak": "meilleur",
         "options": [
-          "the worst",
-          "the cheapest",
-          "better",
-          "the sales"
+          "that one",
+          "free (no cost)",
+          "to exchange",
+          "better"
         ],
-        "answer": 2,
+        "answer": 3,
         "wordId": "fr-a2u11-w7"
       },
       {
@@ -1427,12 +1431,12 @@
         "type": "mc",
         "prompt": "How do you say \"as big as\"?",
         "options": [
-          "moins cher",
+          "le moins cher",
+          "je préfère",
           "aussi grand que",
-          "lequel",
-          "plus petit"
+          "ma taille"
         ],
-        "answer": 1,
+        "answer": 2,
         "wordId": "fr-a2u11-w8"
       },
       {
@@ -1441,12 +1445,12 @@
         "prompt": "What does \"ce sac\" mean?",
         "speak": "ce sac",
         "options": [
-          "the special offer",
-          "this hotel",
           "this bag",
-          "the shop assistant"
+          "more expensive",
+          "you prefer",
+          "I'll take it"
         ],
-        "answer": 2,
+        "answer": 0,
         "wordId": "fr-a2u11-w9"
       },
       {
@@ -1454,12 +1458,12 @@
         "type": "mc",
         "prompt": "How do you say \"this dress\"?",
         "options": [
-          "aussi grand que",
-          "tu préfères",
-          "cette robe",
-          "trop petit"
+          "je vais réfléchir",
+          "lequel",
+          "le ticket de caisse",
+          "cette robe"
         ],
-        "answer": 2,
+        "answer": 3,
         "wordId": "fr-a2u11-w10"
       },
       {
@@ -1468,10 +1472,10 @@
         "prompt": "What does \"cet hôtel\" mean?",
         "speak": "cet hôtel",
         "options": [
-          "smaller",
-          "to try on",
+          "I think that",
+          "these shoes",
           "this hotel",
-          "too big"
+          "the fitting room"
         ],
         "answer": 2,
         "wordId": "fr-a2u11-w11"
@@ -1481,10 +1485,10 @@
         "type": "mc",
         "prompt": "How do you say \"these shoes\"?",
         "options": [
-          "une remise",
-          "plus grand",
+          "le pire",
+          "plus petit",
           "ces chaussures",
-          "plus petit"
+          "échanger"
         ],
         "answer": 2,
         "wordId": "fr-a2u11-w12"
@@ -1495,12 +1499,12 @@
         "prompt": "What does \"celui-ci\" mean?",
         "speak": "celui-ci",
         "options": [
+          "the sales",
+          "the fitting room",
           "this one",
-          "the special offer",
-          "this dress",
-          "I'll think about it"
+          "this bag"
         ],
-        "answer": 0,
+        "answer": 2,
         "wordId": "fr-a2u11-w13"
       },
       {
@@ -1508,10 +1512,10 @@
         "type": "mc",
         "prompt": "How do you say \"that one\"?",
         "options": [
-          "échanger",
+          "meilleur",
           "celui-là",
-          "je vais réfléchir",
-          "plus grand"
+          "le vendeur",
+          "rembourser"
         ],
         "answer": 1,
         "wordId": "fr-a2u11-w14"
@@ -1522,12 +1526,12 @@
         "prompt": "What does \"lequel\" mean?",
         "speak": "lequel",
         "options": [
-          "my size",
-          "I'll take it",
-          "which one",
-          "more"
+          "more",
+          "this one",
+          "these shoes",
+          "which one"
         ],
-        "answer": 2,
+        "answer": 3,
         "wordId": "fr-a2u11-w15"
       },
       {
@@ -1536,9 +1540,9 @@
         "prompt": "How do you say \"the other one\"?",
         "options": [
           "l'autre",
-          "ces chaussures",
-          "les soldes",
-          "le meilleur"
+          "ça me va bien",
+          "je préfère",
+          "la cabine d'essayage"
         ],
         "answer": 0,
         "wordId": "fr-a2u11-w16"
@@ -1549,12 +1553,12 @@
         "prompt": "What does \"je préfère\" mean?",
         "speak": "je préfère",
         "options": [
-          "to try on",
+          "I prefer",
           "the fitting room",
-          "the most expensive",
-          "I prefer"
+          "you prefer",
+          "this dress"
         ],
-        "answer": 3,
+        "answer": 0,
         "wordId": "fr-a2u11-w17"
       },
       {
@@ -1562,10 +1566,10 @@
         "type": "mc",
         "prompt": "How do you say \"you prefer\" to a friend?",
         "options": [
-          "je vais réfléchir",
-          "je le prends",
+          "plus",
+          "le ticket de caisse",
           "tu préfères",
-          "plus"
+          "celui-ci"
         ],
         "answer": 2,
         "wordId": "fr-a2u11-w18"
@@ -1576,12 +1580,12 @@
         "prompt": "What does \"à mon avis\" mean?",
         "speak": "à mon avis",
         "options": [
+          "the cheapest",
           "in my opinion",
-          "the best",
-          "more expensive",
-          "less"
+          "this dress",
+          "the most expensive"
         ],
-        "answer": 0,
+        "answer": 1,
         "wordId": "fr-a2u11-w19"
       },
       {
@@ -1589,12 +1593,12 @@
         "type": "mc",
         "prompt": "How do you say \"I think that\"?",
         "options": [
+          "plus grand",
+          "je préfère",
           "je pense que",
-          "plus",
-          "la promotion",
-          "je préfère"
+          "à mon avis"
         ],
-        "answer": 0,
+        "answer": 2,
         "wordId": "fr-a2u11-w20"
       },
       {
@@ -1603,12 +1607,12 @@
         "prompt": "What does \"le meilleur\" mean?",
         "speak": "le meilleur",
         "options": [
-          "a discount",
           "the best",
-          "that one",
-          "I think that"
+          "a discount",
+          "free (no cost)",
+          "this bag"
         ],
-        "answer": 1,
+        "answer": 0,
         "wordId": "fr-a2u11-w21"
       },
       {
@@ -1616,10 +1620,10 @@
         "type": "mc",
         "prompt": "How do you say \"the worst\"?",
         "options": [
-          "rembourser",
+          "celui-là",
           "le pire",
-          "échanger",
-          "cette robe"
+          "le vendeur",
+          "les soldes"
         ],
         "answer": 1,
         "wordId": "fr-a2u11-w22"
@@ -1630,12 +1634,12 @@
         "prompt": "What does \"le plus cher\" mean?",
         "speak": "le plus cher",
         "options": [
-          "the fitting room",
           "the most expensive",
-          "my size",
-          "these shoes"
+          "I'll take it",
+          "the cheapest",
+          "the shop assistant"
         ],
-        "answer": 1,
+        "answer": 0,
         "wordId": "fr-a2u11-w23"
       },
       {
@@ -1643,12 +1647,12 @@
         "type": "mc",
         "prompt": "How do you say \"the cheapest\"?",
         "options": [
-          "ça me va",
           "le moins cher",
-          "je le prends",
-          "moins"
+          "la cabine d'essayage",
+          "échanger",
+          "cette robe"
         ],
-        "answer": 1,
+        "answer": 0,
         "wordId": "fr-a2u11-w24"
       },
       {
@@ -1657,12 +1661,12 @@
         "prompt": "What does \"essayer\" mean?",
         "speak": "essayer",
         "options": [
-          "free (no cost)",
-          "to refund",
-          "less",
-          "to try on"
+          "the worst",
+          "this bag",
+          "to try on",
+          "you prefer"
         ],
-        "answer": 3,
+        "answer": 2,
         "wordId": "fr-a2u11-w25"
       },
       {
@@ -1670,12 +1674,12 @@
         "type": "mc",
         "prompt": "How do you say \"my size\"?",
         "options": [
-          "le reçu",
+          "plus cher",
+          "je préfère",
           "ma taille",
-          "lequel",
-          "la promotion"
+          "le moins cher"
         ],
-        "answer": 1,
+        "answer": 2,
         "wordId": "fr-a2u11-w26"
       },
       {
@@ -1684,12 +1688,12 @@
         "prompt": "What does \"trop grand\" mean?",
         "speak": "trop grand",
         "options": [
-          "the worst",
           "too big",
-          "the special offer",
-          "more expensive"
+          "the receipt",
+          "which one",
+          "to try on"
         ],
-        "answer": 1,
+        "answer": 0,
         "wordId": "fr-a2u11-w27"
       },
       {
@@ -1697,23 +1701,23 @@
         "type": "mc",
         "prompt": "How do you say \"too small\"?",
         "options": [
-          "une remise",
-          "cette robe",
-          "trop petit",
-          "je le prends"
+          "plus cher",
+          "plus",
+          "plus grand",
+          "trop petit"
         ],
-        "answer": 2,
+        "answer": 3,
         "wordId": "fr-a2u11-w28"
       },
       {
         "id": "fr-a2-u11-cp-fr-a2u11-w29",
         "type": "mc",
-        "prompt": "What does \"la cabine\" mean?",
-        "speak": "la cabine",
+        "prompt": "What does \"la cabine d'essayage\" mean?",
+        "speak": "la cabine d'essayage",
         "options": [
-          "too big",
-          "more expensive",
-          "a discount",
+          "this bag",
+          "the receipt",
+          "I'll think about it",
           "the fitting room"
         ],
         "answer": 3,
@@ -1724,12 +1728,12 @@
         "type": "mc",
         "prompt": "How do you say \"it suits me\"?",
         "options": [
-          "ça me va",
-          "je pense que",
-          "cette robe",
-          "la cabine"
+          "gratuit",
+          "ça me va bien",
+          "le pire",
+          "rembourser"
         ],
-        "answer": 0,
+        "answer": 1,
         "wordId": "fr-a2u11-w30"
       },
       {
@@ -1738,12 +1742,12 @@
         "prompt": "What does \"je le prends\" mean?",
         "speak": "je le prends",
         "options": [
-          "the special offer",
-          "I'll take it",
-          "a discount",
-          "to exchange"
+          "these shoes",
+          "the worst",
+          "free (no cost)",
+          "I'll take it"
         ],
-        "answer": 1,
+        "answer": 3,
         "wordId": "fr-a2u11-w31"
       },
       {
@@ -1751,10 +1755,10 @@
         "type": "mc",
         "prompt": "How do you say \"I'll think about it\"?",
         "options": [
-          "meilleur",
+          "ce sac",
           "je vais réfléchir",
-          "la promotion",
-          "je préfère"
+          "à mon avis",
+          "plus petit"
         ],
         "answer": 1,
         "wordId": "fr-a2u11-w32"
@@ -1765,12 +1769,12 @@
         "prompt": "What does \"la promotion\" mean?",
         "speak": "la promotion",
         "options": [
-          "the receipt",
-          "I'll take it",
+          "the sales",
           "the special offer",
-          "this dress"
+          "this hotel",
+          "more"
         ],
-        "answer": 2,
+        "answer": 1,
         "wordId": "fr-a2u11-w33"
       },
       {
@@ -1778,26 +1782,26 @@
         "type": "mc",
         "prompt": "How do you say \"the sales\"?",
         "options": [
-          "échanger",
-          "les soldes",
-          "trop petit",
-          "l'autre"
+          "tu préfères",
+          "aussi grand que",
+          "rembourser",
+          "les soldes"
         ],
-        "answer": 1,
+        "answer": 3,
         "wordId": "fr-a2u11-w34"
       },
       {
         "id": "fr-a2-u11-cp-fr-a2u11-w35",
         "type": "mc",
-        "prompt": "What does \"une remise\" mean?",
-        "speak": "une remise",
+        "prompt": "What does \"une réduction\" mean?",
+        "speak": "une réduction",
         "options": [
-          "I'll think about it",
           "a discount",
-          "the most expensive",
-          "free (no cost)"
+          "to try on",
+          "which one",
+          "the shop assistant"
         ],
-        "answer": 1,
+        "answer": 0,
         "wordId": "fr-a2u11-w35"
       },
       {
@@ -1805,10 +1809,10 @@
         "type": "mc",
         "prompt": "How do you say \"free (no cost)\"?",
         "options": [
-          "tu préfères",
-          "le plus cher",
+          "le meilleur",
+          "à mon avis",
           "gratuit",
-          "à mon avis"
+          "essayer"
         ],
         "answer": 2,
         "wordId": "fr-a2u11-w36"
@@ -1816,15 +1820,15 @@
       {
         "id": "fr-a2-u11-cp-fr-a2u11-w37",
         "type": "mc",
-        "prompt": "What does \"le reçu\" mean?",
-        "speak": "le reçu",
+        "prompt": "What does \"le ticket de caisse\" mean?",
+        "speak": "le ticket de caisse",
         "options": [
-          "you prefer",
-          "my size",
           "the receipt",
-          "I think that"
+          "it suits me",
+          "my size",
+          "the shop assistant"
         ],
-        "answer": 2,
+        "answer": 0,
         "wordId": "fr-a2u11-w37"
       },
       {
@@ -1832,10 +1836,10 @@
         "type": "mc",
         "prompt": "How do you say \"to exchange\"?",
         "options": [
-          "une remise",
-          "le moins cher",
+          "tu préfères",
+          "moins",
           "échanger",
-          "je vais réfléchir"
+          "la promotion"
         ],
         "answer": 2,
         "wordId": "fr-a2u11-w38"
@@ -1846,12 +1850,12 @@
         "prompt": "What does \"rembourser\" mean?",
         "speak": "rembourser",
         "options": [
+          "that one",
+          "this one",
           "the cheapest",
-          "to refund",
-          "these shoes",
-          "this dress"
+          "to refund"
         ],
-        "answer": 1,
+        "answer": 3,
         "wordId": "fr-a2u11-w39"
       },
       {
@@ -1859,12 +1863,12 @@
         "type": "mc",
         "prompt": "How do you say \"the shop assistant\"?",
         "options": [
-          "trop petit",
           "le vendeur",
-          "lequel",
+          "celui-là",
+          "ce sac",
           "plus"
         ],
-        "answer": 1,
+        "answer": 0,
         "wordId": "fr-a2u11-w40"
       },
       {
@@ -1882,16 +1886,16 @@
           "bus"
         ],
         "bank": [
-          "train",
-          "très",
-          "que",
-          "est",
-          "moins",
-          "rapide",
-          "plus",
-          "Le",
           "le",
-          "bus"
+          "très",
+          "est",
+          "train",
+          "moins",
+          "plus",
+          "bus",
+          "que",
+          "rapide",
+          "Le"
         ],
         "wordIds": []
       },
@@ -1910,16 +1914,16 @@
           "valise"
         ],
         "bank": [
-          "moins",
           "sac",
-          "plus",
-          "valise",
-          "cher",
-          "que",
-          "Ce",
-          "cette",
           "est",
-          "la"
+          "que",
+          "cher",
+          "moins",
+          "plus",
+          "la",
+          "cette",
+          "Ce",
+          "valise"
         ],
         "wordIds": []
       },
@@ -1937,15 +1941,15 @@
           "moi"
         ],
         "bank": [
-          "suis",
+          "Ma",
+          "est",
           "sœur",
-          "que",
+          "petite",
           "grande",
           "moi",
-          "petite",
+          "suis",
           "plus",
-          "est",
-          "Ma"
+          "que"
         ],
         "wordIds": []
       },
@@ -1961,13 +1965,13 @@
           "jolie"
         ],
         "bank": [
-          "Cette",
-          "est",
           "robe",
-          "ce",
+          "Cette",
+          "très",
           "jolie",
+          "est",
           "joli",
-          "très"
+          "ce"
         ],
         "wordIds": []
       },
@@ -1984,12 +1988,12 @@
         ],
         "bank": [
           "est",
-          "chères",
-          "Ces",
-          "plus",
-          "chaussures",
           "sont",
-          "cette"
+          "chères",
+          "plus",
+          "Ces",
+          "cette",
+          "chaussures"
         ],
         "wordIds": []
       },
@@ -2006,14 +2010,14 @@
           "plaît"
         ],
         "bank": [
+          "voudrais",
           "cette",
-          "plaît",
-          "Je",
           "s'il",
           "vous",
+          "Je",
           "celui-ci",
-          "celui-là",
-          "voudrais"
+          "plaît",
+          "celui-là"
         ],
         "wordIds": []
       },
@@ -2030,13 +2034,13 @@
           "café"
         ],
         "bank": [
-          "préfère",
-          "café",
           "au",
-          "thé",
           "le",
-          "que",
+          "préfère",
           "du",
+          "que",
+          "café",
+          "thé",
           "Je"
         ],
         "wordIds": []
@@ -2054,14 +2058,14 @@
           "meilleur"
         ],
         "bank": [
-          "avis",
           "pire",
-          "mon",
-          "c'est",
+          "le",
+          "avis",
           "À",
+          "c'est",
           "ma",
-          "meilleur",
-          "le"
+          "mon",
+          "meilleur"
         ],
         "wordIds": []
       },
@@ -2079,11 +2083,11 @@
         "bank": [
           "Je",
           "qui",
-          "facile",
           "c'est",
-          "pense",
+          "difficile",
           "que",
-          "difficile"
+          "facile",
+          "pense"
         ],
         "wordIds": []
       },
@@ -2092,7 +2096,9 @@
         "type": "translate",
         "prompt": "Can I try on this coat?",
         "answer": [
-          "Je",
+          "Est-ce",
+          "que",
+          "je",
           "peux",
           "essayer",
           "ce",
@@ -2100,12 +2106,14 @@
         ],
         "bank": [
           "ce",
-          "manteau",
+          "je",
+          "cette",
           "essayer",
-          "Je",
-          "peux",
+          "Est-ce",
           "essaie",
-          "cette"
+          "manteau",
+          "que",
+          "peux"
         ],
         "wordIds": []
       },
@@ -2119,11 +2127,11 @@
           "taille"
         ],
         "bank": [
-          "mon",
-          "taille",
-          "ma",
+          "Avez-vous",
           "avoir",
-          "Avez-vous"
+          "ma",
+          "taille",
+          "mon"
         ],
         "wordIds": []
       },
@@ -2139,13 +2147,13 @@
           "petite"
         ],
         "bank": [
-          "veste",
-          "grande",
-          "Cette",
           "ce",
-          "est",
+          "petite",
+          "Cette",
           "trop",
-          "petite"
+          "grande",
+          "est",
+          "veste"
         ],
         "wordIds": []
       },
@@ -2161,13 +2169,13 @@
           "chemise"
         ],
         "bank": [
-          "rembourser",
           "chemise",
-          "Je",
-          "cette",
-          "voudrais",
           "ce",
-          "échanger"
+          "voudrais",
+          "rembourser",
+          "échanger",
+          "cette",
+          "Je"
         ],
         "wordIds": []
       },
@@ -2176,18 +2184,20 @@
         "type": "translate",
         "prompt": "Do you have the receipt?",
         "answer": [
-          "Vous",
-          "avez",
+          "Avez-vous",
           "le",
-          "reçu"
+          "ticket",
+          "de",
+          "caisse"
         ],
         "bank": [
+          "Avez-vous",
+          "caisse",
+          "avoir",
+          "la",
+          "ticket",
           "le",
-          "ai",
-          "prix",
-          "avez",
-          "Vous",
-          "reçu"
+          "de"
         ],
         "wordIds": []
       },
@@ -2204,14 +2214,14 @@
           "soldes"
         ],
         "bank": [
-          "les",
-          "la",
-          "C'est",
-          "plus",
-          "soldes",
-          "cher",
+          "moins",
           "pendant",
-          "moins"
+          "plus",
+          "la",
+          "cher",
+          "soldes",
+          "les",
+          "C'est"
         ],
         "wordIds": []
       },
@@ -2220,6 +2230,11 @@
         "type": "match",
         "prompt": "Match each pair",
         "pairs": [
+          {
+            "wordId": "fr-a2u11-w8",
+            "target": "aussi grand que",
+            "english": "as big as"
+          },
           {
             "wordId": "fr-a2u11-w3",
             "target": "plus grand",
@@ -2236,14 +2251,9 @@
             "english": "more expensive"
           },
           {
-            "wordId": "fr-a2u11-w1",
-            "target": "plus",
-            "english": "more"
-          },
-          {
-            "wordId": "fr-a2u11-w7",
-            "target": "meilleur",
-            "english": "better"
+            "wordId": "fr-a2u11-w2",
+            "target": "moins",
+            "english": "less"
           }
         ]
       },
@@ -2253,9 +2263,9 @@
         "prompt": "Match each pair",
         "pairs": [
           {
-            "wordId": "fr-a2u11-w15",
-            "target": "lequel",
-            "english": "which one"
+            "wordId": "fr-a2u11-w14",
+            "target": "celui-là",
+            "english": "that one"
           },
           {
             "wordId": "fr-a2u11-w9",
@@ -2263,19 +2273,19 @@
             "english": "this bag"
           },
           {
-            "wordId": "fr-a2u11-w16",
-            "target": "l'autre",
-            "english": "the other one"
-          },
-          {
             "wordId": "fr-a2u11-w12",
             "target": "ces chaussures",
             "english": "these shoes"
           },
           {
-            "wordId": "fr-a2u11-w14",
-            "target": "celui-là",
-            "english": "that one"
+            "wordId": "fr-a2u11-w13",
+            "target": "celui-ci",
+            "english": "this one"
+          },
+          {
+            "wordId": "fr-a2u11-w10",
+            "target": "cette robe",
+            "english": "this dress"
           }
         ]
       },
@@ -2285,6 +2295,16 @@
         "prompt": "Match each pair",
         "pairs": [
           {
+            "wordId": "fr-a2u11-w23",
+            "target": "le plus cher",
+            "english": "the most expensive"
+          },
+          {
+            "wordId": "fr-a2u11-w18",
+            "target": "tu préfères",
+            "english": "you prefer"
+          },
+          {
             "wordId": "fr-a2u11-w21",
             "target": "le meilleur",
             "english": "the best"
@@ -2293,16 +2313,6 @@
             "wordId": "fr-a2u11-w24",
             "target": "le moins cher",
             "english": "the cheapest"
-          },
-          {
-            "wordId": "fr-a2u11-w17",
-            "target": "je préfère",
-            "english": "I prefer"
-          },
-          {
-            "wordId": "fr-a2u11-w18",
-            "target": "tu préfères",
-            "english": "you prefer"
           },
           {
             "wordId": "fr-a2u11-w22",
@@ -2317,9 +2327,14 @@
         "prompt": "Match each pair",
         "pairs": [
           {
-            "wordId": "fr-a2u11-w30",
-            "target": "ça me va",
-            "english": "it suits me"
+            "wordId": "fr-a2u11-w28",
+            "target": "trop petit",
+            "english": "too small"
+          },
+          {
+            "wordId": "fr-a2u11-w32",
+            "target": "je vais réfléchir",
+            "english": "I'll think about it"
           },
           {
             "wordId": "fr-a2u11-w26",
@@ -2332,14 +2347,9 @@
             "english": "too big"
           },
           {
-            "wordId": "fr-a2u11-w29",
-            "target": "la cabine",
-            "english": "the fitting room"
-          },
-          {
-            "wordId": "fr-a2u11-w31",
-            "target": "je le prends",
-            "english": "I'll take it"
+            "wordId": "fr-a2u11-w30",
+            "target": "ça me va bien",
+            "english": "it suits me"
           }
         ]
       },
@@ -2349,9 +2359,14 @@
         "prompt": "Match each pair",
         "pairs": [
           {
-            "wordId": "fr-a2u11-w37",
-            "target": "le reçu",
-            "english": "the receipt"
+            "wordId": "fr-a2u11-w40",
+            "target": "le vendeur",
+            "english": "the shop assistant"
+          },
+          {
+            "wordId": "fr-a2u11-w36",
+            "target": "gratuit",
+            "english": "free (no cost)"
           },
           {
             "wordId": "fr-a2u11-w39",
@@ -2359,19 +2374,14 @@
             "english": "to refund"
           },
           {
+            "wordId": "fr-a2u11-w35",
+            "target": "une réduction",
+            "english": "a discount"
+          },
+          {
             "wordId": "fr-a2u11-w38",
             "target": "échanger",
             "english": "to exchange"
-          },
-          {
-            "wordId": "fr-a2u11-w34",
-            "target": "les soldes",
-            "english": "the sales"
-          },
-          {
-            "wordId": "fr-a2u11-w35",
-            "target": "une remise",
-            "english": "a discount"
           }
         ]
       }

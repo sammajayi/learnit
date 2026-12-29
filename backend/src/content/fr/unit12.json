@@ -846,7 +846,7 @@
             },
             {
               "wordId": "fr-a2u12-w28",
-              "target": "le sirop",
+              "target": "le sirop pour la toux",
               "english": "the cough syrup"
             }
           ]
@@ -871,7 +871,7 @@
           "prompt": "How do you say \"the cough syrup\"?",
           "options": [
             "le médicament",
-            "le sirop",
+            "le sirop pour la toux",
             "les comprimés",
             "deux fois par jour"
           ],
@@ -913,7 +913,7 @@
           "english": "the tablets"
         },
         {
-          "target": "le sirop",
+          "target": "le sirop pour la toux",
           "english": "the cough syrup"
         }
       ],
@@ -949,7 +949,7 @@
             "deux fois par jour",
             "une ordonnance",
             "après le repas",
-            "le sirop"
+            "le sirop pour la toux"
           ],
           "answer": 0,
           "wordId": "fr-a2u12-w30"
@@ -1011,7 +1011,7 @@
         {
           "id": "fr-a2-u12-l8-s",
           "type": "translate",
-          "prompt": "Take this cough syrup twice a day",
+          "prompt": "Take this syrup twice a day",
           "answer": [
             "Prenez",
             "ce",
@@ -1395,7 +1395,7 @@
         "prompt": "How do you say \"the throat\"?",
         "options": [
           "il faut",
-          "le sirop",
+          "le sirop pour la toux",
           "la pharmacie",
           "la gorge"
         ],
@@ -1451,7 +1451,7 @@
           "enceinte",
           "j'ai mal à la tête",
           "je tousse",
-          "le sirop"
+          "le sirop pour la toux"
         ],
         "answer": 2,
         "wordId": "fr-a2u12-w10"
@@ -1693,7 +1693,7 @@
         "options": [
           "la santé",
           "j'ai la grippe",
-          "le sirop",
+          "le sirop pour la toux",
           "tu dois"
         ],
         "answer": 2,
@@ -2106,7 +2106,7 @@
       {
         "id": "fr-a2-u12-cp-l4-s3",
         "type": "translate",
-        "prompt": "Take this cough syrup twice a day",
+        "prompt": "Take this syrup twice a day",
         "answer": [
           "Prenez",
           "ce",
