@@ -1,6 +1,6 @@
 {
   "lang": "es",
-  "unit": 10,
+  "unit": 11,
   "level": "A2",
   "title": "Plans",
   "blurb": "Say what you are going to do, invite friends and set a time.",
@@ -1311,7 +1311,7 @@
   ],
   "checkpoint": {
     "id": "es-a2-u10-cp",
-    "title": "Unit 10 checkpoint",
+    "title": "Unit 11 checkpoint",
     "pool": [
       {
         "id": "es-a2-u10-cp-es-a2u10-w1",

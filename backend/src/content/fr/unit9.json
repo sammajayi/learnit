@@ -1,6 +1,6 @@
 {
   "lang": "fr",
-  "unit": 9,
+  "unit": 10,
   "level": "A2",
   "title": "Yesterday",
   "blurb": "Talk about what you did and when you did it.",
@@ -1319,7 +1319,7 @@
   ],
   "checkpoint": {
     "id": "fr-a2-u9-cp",
-    "title": "Unit 9 checkpoint",
+    "title": "Unit 10 checkpoint",
     "pool": [
       {
         "id": "fr-a2-u9-cp-fr-a2u9-w1",

@@ -10,7 +10,8 @@ Last updated: 29 December 2026. Applies to French and Spanish. Both courses foll
 |---|---|
 | Units 1 to 8 (word lessons, shown as A1 today; units 1 to 3 can be relabelled A0 later without touching ids) | Built and live |
 | A2 units 9 and 10 (word lessons with grammar tips) | Built and live |
-| A2 units 11 and 12 (word lessons with grammar tips) | Built, goes live when merged |
+| A2 units 11 and 12 (word lessons with grammar tips) | Built and live |
+| The present tense (A1, ids `a1-u13`), shown as unit 7 on the path | Built, goes live when merged |
 | A2 units 13 to 16 | Planned below, not written |
 | Wording review of units 1 to 10, 29 December 2026: standard French instead of casual forms, dated phrases replaced | Done |
 | Essays, story lessons, revision units, new-word card rule | Specified in this document, not built |
@@ -112,6 +113,8 @@ The last section of each level is a revision unit. It teaches nothing new.
 
 ## Unit map
 
+The numbers in this map, and everywhere else in this document, are the ones in the ids. On the path, **The present tense** (id 13) comes right after Everyday life and is shown as unit 7, so every later unit shows one number higher. Someone who had already started a later unit keeps it open. The next new A2 unit takes id 14: the generator skips 13.
+
 Unit numbers are the same in both languages.
 
 | Unit | Level | Title | Focus | Status |
@@ -123,6 +126,7 @@ Unit numbers are the same in both languages.
 | 4 | A1 | Food and drink | Drinks, food, fruit, ordering, likes | Built |
 | 5 | A1 | Around town | Places, transport, directions, question words | Built |
 | 6 | A1 | Everyday life | Common verbs, the home, objects, my day | Built |
+| id 13 | A1 | The present tense | Regular verbs, to be, to have, to go, to want and can, with tips | Built |
 | 7 | A1 | Describing things | Opposites, feelings, the body, weather | Built |
 | 8 | A1 | Shopping and travel | Prices, clothes, hotel, getting help, getting by | Built |
 | Revision | A1 | A1 revision | Units 4 to 8 | Specified |
@@ -130,10 +134,10 @@ Unit numbers are the same in both languages.
 | 10 | A2 | Plans | Going to, invitations, accepting and declining, appointments, forecasts | Built |
 | 11 | A2 | Shopping and comparing | More than and less than, this and that, the best, preferences, trying clothes on, exchanges | Built |
 | 12 | A2 | Health and the body | Symptoms, pharmacy, doctor, advice with must, have to and should | Built |
-| 13 | A2 | Daily routine | Frequency words, reflexive verbs, clock times, chores, habits | Planned |
-| 14 | A2 | Work and study | Jobs, workplace, timetables, phone calls, simple emails | Planned |
-| 15 | A2 | Travel problems | Tickets, delays, lost items, changing a booking, hotel complaints | Planned |
-| 16 | A2 | Telling a story | First, then, because, but, describing past events and people | Planned |
+| 14 | A2 | Daily routine | Frequency words, reflexive verbs, clock times, chores, habits | Planned |
+| 15 | A2 | Work and study | Jobs, workplace, timetables, phone calls, simple emails | Planned |
+| 16 | A2 | Travel problems | Tickets, delays, lost items, changing a booking, hotel complaints | Planned |
+| 17 | A2 | Telling a story | First, then, because, but, describing past events and people | Planned |
 | Revision | A2 | A2 revision | Units 9 to 16 | Specified, built after unit 16 |
 
 Every regular unit also gets a story, and every theme in it an essay. The story and essay for each unit are written for that unit's vocabulary, so they are written with the unit and not before it.
@@ -160,7 +164,7 @@ Every unit teaches 40 new words or chunks (5 themes of 8) and 15 sentences (3 pe
 
 | | Regular units | Words per language | Sentences per language | Essays per language | Stories per language |
 |---|---|---|---|---|---|
-| Today (built) | 12 | 480 | 180 | 0 | 0 |
+| Today (built) | 13 | 520 | 195 | 0 | 0 |
 | With essays and stories for units 1 to 10 | 10 | 400 | 150 | 50 | 10 |
 | At 16 units | 16 | 640 | 240 | 80 | 16 |
 
@@ -188,7 +192,8 @@ These are choices I made while specifying the changes. Each is easy to reverse.
 
 - Source: `backend/scripts/a1/{fr,es}.ts` (units 1 to 8) and `backend/scripts/a2/{fr,es}.ts` (units 9 onwards). The A2 files use the same helpers.
 - Helpers: `U` unit, `T` theme, `S` sentence, `G` attaches a grammar tip to a theme.
-- Check: `npx tsx scripts/check-units.ts a1|a2 fr|es` (from `backend/`) validates the shape and catches duplicates and dash characters.
+- The present tense unit is in `backend/scripts/a1/present.ts`.
+- Check: `npx tsx scripts/check-units.ts a1|a2|present fr|es` (from `backend/`) validates the shape and catches duplicates and dash characters.
 - Generate: `npm run content` writes `backend/src/content/{fr,es}/unit{N}.json` and `index.ts`. Do not edit the JSON.
 - Level is stored per unit (`A0`, `A1` or `A2`) and shown on the learning path.
 - **Ids never change once published.** Learner progress is stored under lesson and checkpoint ids. Units 1 to 8 keep their original `a1` ids even though units 1 to 3 now show as A0. New A2 units use `a2` ids. Revision units and stories will use their own id patterns so they never collide.

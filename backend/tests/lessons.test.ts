@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { COURSES, currentUnitFor } from "../src/lessons";
+import { COURSES, currentUnitFor, unitIsOpen } from "../src/lessons";
 
 describe("currentUnitFor", () => {
   it("starts on unit 1 with nothing passed", () => {
@@ -19,17 +19,36 @@ describe("currentUnitFor", () => {
   });
 });
 
+describe("unitIsOpen", () => {
+  const units = COURSES.fr;
+  const clear = (n: number) => units.slice(0, n).flatMap((u) => [...u.lessons.map((l) => l.id), u.checkpoint.id]);
+  it("opens only the first unit for a new learner", () => {
+    expect(units.map((_, i) => unitIsOpen(units, i, new Set())).filter(Boolean)).toHaveLength(1);
+  });
+  it("opens the present tense once Everyday life is cleared, and not the unit after it", () => {
+    const passed = new Set(clear(6));
+    expect(unitIsOpen(units, 6, passed)).toBe(true); expect(unitIsOpen(units, 7, passed)).toBe(false);
+  });
+  it("does not lock someone who was already past the new unit", () => {
+    const passed = new Set([...clear(6), ...units[7].lessons.map((l) => l.id), units[7].checkpoint.id]);
+    expect(unitIsOpen(units, 6, passed)).toBe(true); // the new unit
+    expect(unitIsOpen(units, 8, passed)).toBe(true); // where they were
+    expect(unitIsOpen(units, 9, passed)).toBe(false);
+  });
+});
+
 describe("course content", () => {
   for (const lang of ["fr", "es"] as const) {
-    it(`${lang}: units 1-8 stay A1 (unchanged for learners), units 9+ are A2, and unit numbers are 1..n`, () => {
+    it(`${lang}: units 1-9 are A1, units 10+ are A2, and unit numbers are 1..n`, () => {
       const units = COURSES[lang];
       expect(units.map((u) => u.unit)).toEqual(units.map((_, i) => i + 1));
-      expect(units.slice(0, 8).every((u) => u.level === "A1")).toBe(true);
-      expect(units.slice(8).every((u) => u.level === "A2")).toBe(true);
+      expect(units.slice(0, 9).every((u) => u.level === "A1")).toBe(true);
+      expect(units.slice(9).every((u) => u.level === "A2")).toBe(true);
     });
-    it(`${lang}: ids of the first 8 units never change (learner progress is stored under them)`, () => {
+    it(`${lang}: unit ids never change, even when a unit is added between them (learner progress is stored under them)`, () => {
       expect(COURSES[lang][0].lessons[0].id).toBe(`${lang}-a1-u1-l1`);
-      expect(COURSES[lang][7].checkpoint.id).toBe(`${lang}-a1-u8-cp`);
+      expect(COURSES[lang].map((u) => u.checkpoint.id.replace(`${lang}-`, "")).slice(0, 13)).toEqual(
+        ["a1-u1-cp", "a1-u2-cp", "a1-u3-cp", "a1-u4-cp", "a1-u5-cp", "a1-u6-cp", "a1-u13-cp", "a1-u7-cp", "a1-u8-cp", "a2-u9-cp", "a2-u10-cp", "a2-u11-cp", "a2-u12-cp"]);
     });
     it(`${lang}: every unit has 10 six-question lessons and a 60-question checkpoint pool`, () => {
       expect(COURSES[lang].length).toBeGreaterThanOrEqual(8);

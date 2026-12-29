@@ -1,6 +1,6 @@
 {
   "lang": "fr",
-  "unit": 11,
+  "unit": 12,
   "level": "A2",
   "title": "Shopping and comparing",
   "blurb": "Compare things, say what you prefer and shop for clothes.",
@@ -1329,7 +1329,7 @@
   ],
   "checkpoint": {
     "id": "fr-a2-u11-cp",
-    "title": "Unit 11 checkpoint",
+    "title": "Unit 12 checkpoint",
     "pool": [
       {
         "id": "fr-a2-u11-cp-fr-a2u11-w1",

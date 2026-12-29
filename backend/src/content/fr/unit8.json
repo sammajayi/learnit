@@ -1,6 +1,6 @@
 {
   "lang": "fr",
-  "unit": 8,
+  "unit": 9,
   "level": "A1",
   "title": "Shopping and travel",
   "blurb": "Shop, travel and ask for help.",
@@ -1265,7 +1265,7 @@
   ],
   "checkpoint": {
     "id": "fr-a1-u8-cp",
-    "title": "Unit 8 checkpoint",
+    "title": "Unit 9 checkpoint",
     "pool": [
       {
         "id": "fr-a1-u8-cp-fr-a1u8-w1",

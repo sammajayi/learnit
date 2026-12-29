@@ -1,6 +1,6 @@
 {
   "lang": "fr",
-  "unit": 12,
+  "unit": 13,
   "level": "A2",
   "title": "Health and the body",
   "blurb": "Say what hurts, visit a pharmacy and understand a doctor's advice.",
@@ -1319,7 +1319,7 @@
   ],
   "checkpoint": {
     "id": "fr-a2-u12-cp",
-    "title": "Unit 12 checkpoint",
+    "title": "Unit 13 checkpoint",
     "pool": [
       {
         "id": "fr-a2-u12-cp-fr-a2u12-w1",

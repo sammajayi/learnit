@@ -93,9 +93,9 @@ const Calendar = ({ size = 76, className }: P) => (
   </Pic>
 );
 
-const BY_UNIT = [Wave, Numbers, Badge, Coffee, Pin, House, Smile, Case, Back, Calendar];
+const BY_UNIT = [Wave, Numbers, Badge, Coffee, Pin, House, null, Smile, Case, Back, Calendar];
 
-/** The picture for a unit (1 to 10). A unit without one keeps the book. */
+/** The picture for a unit, by its place on the path. Unit 7 (the present tense) has none yet. A unit without one keeps the book. */
 export function UnitPicture({ unit, size = 76, className }: { unit: number; size?: number; className?: string }) {
   const C = BY_UNIT[unit - 1];
   return C ? <C size={size} className={className} /> : <Book3D size={size} className={className} />;

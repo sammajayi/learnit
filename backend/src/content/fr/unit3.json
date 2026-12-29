@@ -69,7 +69,6 @@
           "id": "fr-a1u3-w3-te",
           "type": "mc",
           "prompt": "What does \"il\" mean?",
-          "speak": "il",
           "options": [
             "he",
             "you",
@@ -193,7 +192,6 @@
           "id": "fr-a1u3-w7-te",
           "type": "mc",
           "prompt": "What does \"ils\" mean?",
-          "speak": "ils",
           "options": [
             "I",
             "we",
@@ -1288,7 +1286,6 @@
         "id": "fr-a1-u3-cp-fr-a1u3-w3",
         "type": "mc",
         "prompt": "What does \"il\" mean?",
-        "speak": "il",
         "options": [
           "woman",
           "French",
@@ -1342,7 +1339,6 @@
         "id": "fr-a1-u3-cp-fr-a1u3-w7",
         "type": "mc",
         "prompt": "What does \"ils\" mean?",
-        "speak": "ils",
         "options": [
           "France",
           "he",
