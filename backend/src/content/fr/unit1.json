@@ -1022,7 +1022,7 @@
           "options": [
             "je vais bien",
             "ça va",
-            "comme ci comme ça",
+            "pas mal",
             "ça va bien"
           ],
           "answer": 1,
@@ -1064,7 +1064,7 @@
             "how are you",
             "how is it going",
             "it is going well",
-            "so-so"
+            "not bad"
           ],
           "answer": 2,
           "wordId": "fr-a1u1-w35"
@@ -1075,7 +1075,7 @@
           "prompt": "How do you say \"very well\"?",
           "options": [
             "ça va",
-            "comme ci comme ça",
+            "pas mal",
             "et vous",
             "très bien"
           ],
@@ -1128,10 +1128,10 @@
         {
           "id": "fr-a1u1-w37-te",
           "type": "mc",
-          "prompt": "What does \"comme ci comme ça\" mean?",
-          "speak": "comme ci comme ça",
+          "prompt": "What does \"pas mal\" mean?",
+          "speak": "pas mal",
           "options": [
-            "so-so",
+            "not bad",
             "how are you",
             "how is it going",
             "and you"
@@ -1147,7 +1147,7 @@
             "mal",
             "ça va bien",
             "comment allez-vous",
-            "comme ci comme ça"
+            "pas mal"
           ],
           "answer": 0,
           "wordId": "fr-a1u1-w38"
@@ -1159,8 +1159,8 @@
           "pairs": [
             {
               "wordId": "fr-a1u1-w37",
-              "target": "comme ci comme ça",
-              "english": "so-so"
+              "target": "pas mal",
+              "english": "not bad"
             },
             {
               "wordId": "fr-a1u1-w38",
@@ -1225,8 +1225,8 @@
       ],
       "intro": [
         {
-          "target": "comme ci comme ça",
-          "english": "so-so"
+          "target": "pas mal",
+          "english": "not bad"
         },
         {
           "target": "mal",
@@ -1321,7 +1321,7 @@
         "prompt": "How do you say \"see you soon\"?",
         "options": [
           "à bientôt",
-          "comme ci comme ça",
+          "pas mal",
           "je m'appelle",
           "bien sûr"
         ],
@@ -1402,7 +1402,7 @@
         "prompt": "How do you say \"you're welcome\"?",
         "options": [
           "de rien",
-          "comme ci comme ça",
+          "pas mal",
           "mal",
           "salut"
         ],
@@ -1671,7 +1671,7 @@
         "type": "mc",
         "prompt": "How do you say \"sir\"?",
         "options": [
-          "comme ci comme ça",
+          "pas mal",
           "monsieur",
           "je ne comprends pas",
           "peut-être"
@@ -1736,10 +1736,10 @@
       {
         "id": "fr-a1-u1-cp-fr-a1u1-w37",
         "type": "mc",
-        "prompt": "What does \"comme ci comme ça\" mean?",
-        "speak": "comme ci comme ça",
+        "prompt": "What does \"pas mal\" mean?",
+        "speak": "pas mal",
         "options": [
-          "so-so",
+          "not bad",
           "see you soon",
           "sorry",
           "how are you"

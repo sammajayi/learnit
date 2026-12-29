@@ -980,7 +980,7 @@
             },
             {
               "wordId": "fr-a2u9-w32",
-              "target": "on a regardé un film",
+              "target": "nous avons regardé un film",
               "english": "we watched a film"
             }
           ]
@@ -1004,7 +1004,7 @@
           "type": "mc",
           "prompt": "How do you say \"we watched a film\"?",
           "options": [
-            "on a regardé un film",
+            "nous avons regardé un film",
             "j'ai visité",
             "j'ai rencontré",
             "c'était super"
@@ -1049,7 +1049,7 @@
           "english": "I slept"
         },
         {
-          "target": "on a regardé un film",
+          "target": "nous avons regardé un film",
           "english": "we watched a film"
         }
       ]
@@ -1079,8 +1079,8 @@
           "prompt": "How do you say \"what did you do\" to someone you do not know?",
           "options": [
             "avec qui",
-            "tu as bien dormi",
-            "tu as aimé",
+            "as-tu bien dormi",
+            "as-tu aimé",
             "qu'est-ce que vous avez fait"
           ],
           "answer": 3,
@@ -1133,7 +1133,7 @@
           "prompt": "How do you say \"who with\"?",
           "options": [
             "qu'est-ce que vous avez fait",
-            "tu as aimé",
+            "as-tu aimé",
             "où es-tu allé",
             "avec qui"
           ],
@@ -1196,8 +1196,8 @@
         {
           "id": "fr-a2u9-w37-te",
           "type": "mc",
-          "prompt": "What does \"tu as bien dormi\" mean?",
-          "speak": "tu as bien dormi",
+          "prompt": "What does \"as-tu bien dormi\" mean?",
+          "speak": "as-tu bien dormi",
           "options": [
             "when",
             "did you sleep well",
@@ -1212,7 +1212,7 @@
           "type": "mc",
           "prompt": "How do you say \"how was it\"?",
           "options": [
-            "c'était comment",
+            "comment était-ce",
             "qu'est-ce que tu as fait",
             "où es-tu allé",
             "quand"
@@ -1227,12 +1227,12 @@
           "pairs": [
             {
               "wordId": "fr-a2u9-w37",
-              "target": "tu as bien dormi",
+              "target": "as-tu bien dormi",
               "english": "did you sleep well"
             },
             {
               "wordId": "fr-a2u9-w38",
-              "target": "c'était comment",
+              "target": "comment était-ce",
               "english": "how was it"
             },
             {
@@ -1242,7 +1242,7 @@
             },
             {
               "wordId": "fr-a2u9-w40",
-              "target": "tu as aimé",
+              "target": "as-tu aimé",
               "english": "did you like it"
             }
           ]
@@ -1266,8 +1266,8 @@
           "type": "mc",
           "prompt": "How do you say \"did you like it\" to a friend?",
           "options": [
-            "tu as aimé",
-            "tu as bien dormi",
+            "as-tu aimé",
+            "as-tu bien dormi",
             "qu'est-ce que tu as fait",
             "où es-tu allé"
           ],
@@ -1299,11 +1299,11 @@
       ],
       "intro": [
         {
-          "target": "tu as bien dormi",
+          "target": "as-tu bien dormi",
           "english": "did you sleep well (informal)"
         },
         {
-          "target": "c'était comment",
+          "target": "comment était-ce",
           "english": "how was it"
         },
         {
@@ -1311,7 +1311,7 @@
           "english": "when"
         },
         {
-          "target": "tu as aimé",
+          "target": "as-tu aimé",
           "english": "did you like it (informal)"
         }
       ]
@@ -1343,7 +1343,7 @@
           "j'ai dansé",
           "la semaine dernière",
           "hier soir",
-          "tu as aimé"
+          "as-tu aimé"
         ],
         "answer": 2,
         "wordId": "fr-a2u9-w2"
@@ -1370,7 +1370,7 @@
           "avec qui",
           "j'ai vu",
           "avant-hier",
-          "c'était comment"
+          "comment était-ce"
         ],
         "answer": 2,
         "wordId": "fr-a2u9-w4"
@@ -1421,7 +1421,7 @@
         "type": "mc",
         "prompt": "How do you say \"2 days ago\"?",
         "options": [
-          "tu as aimé",
+          "as-tu aimé",
           "il y a deux jours",
           "avec qui",
           "je suis allé"
@@ -1475,7 +1475,7 @@
         "type": "mc",
         "prompt": "How do you say \"I did\"?",
         "options": [
-          "tu as aimé",
+          "as-tu aimé",
           "j'ai fait",
           "avant-hier",
           "il pleuvait"
@@ -1638,7 +1638,7 @@
         "prompt": "How do you say \"I fell\"?",
         "options": [
           "j'ai vu",
-          "on a regardé un film",
+          "nous avons regardé un film",
           "je suis tombé",
           "je suis parti"
         ],
@@ -1720,7 +1720,7 @@
         "options": [
           "la semaine dernière",
           "j'ai dansé",
-          "c'était comment",
+          "comment était-ce",
           "c'était super"
         ],
         "answer": 1,
@@ -1746,7 +1746,7 @@
         "prompt": "How do you say \"we watched a film\"?",
         "options": [
           "je suis arrivé",
-          "on a regardé un film",
+          "nous avons regardé un film",
           "j'ai parlé",
           "ce matin"
         ],
@@ -1810,8 +1810,8 @@
       {
         "id": "fr-a2-u9-cp-fr-a2u9-w37",
         "type": "mc",
-        "prompt": "What does \"tu as bien dormi\" mean?",
-        "speak": "tu as bien dormi",
+        "prompt": "What does \"as-tu bien dormi\" mean?",
+        "speak": "as-tu bien dormi",
         "options": [
           "I ate",
           "last week",
@@ -1827,7 +1827,7 @@
         "prompt": "How do you say \"how was it\"?",
         "options": [
           "j'ai rencontré",
-          "c'était comment",
+          "comment était-ce",
           "j'ai vu",
           "j'ai fait"
         ],
@@ -1853,7 +1853,7 @@
         "type": "mc",
         "prompt": "How do you say \"did you like it\" to a friend?",
         "options": [
-          "tu as aimé",
+          "as-tu aimé",
           "il y a deux jours",
           "je suis rentré",
           "qu'est-ce que vous avez fait"
@@ -2184,18 +2184,16 @@
         "type": "translate",
         "prompt": "Did you like the film?",
         "answer": [
-          "Tu",
-          "as",
+          "As-tu",
           "aimé",
           "le",
           "film"
         ],
         "bank": [
-          "as",
           "film",
           "aimé",
           "aime",
-          "Tu",
+          "As-tu",
           "le",
           "un"
         ],
@@ -2207,9 +2205,9 @@
         "prompt": "Match each pair",
         "pairs": [
           {
-            "wordId": "fr-a2u9-w7",
-            "target": "le week-end dernier",
-            "english": "last weekend"
+            "wordId": "fr-a2u9-w3",
+            "target": "hier après-midi",
+            "english": "yesterday afternoon"
           },
           {
             "wordId": "fr-a2u9-w4",
@@ -2217,19 +2215,19 @@
             "english": "the day before yesterday"
           },
           {
+            "wordId": "fr-a2u9-w8",
+            "target": "il y a deux jours",
+            "english": "2 days ago"
+          },
+          {
             "wordId": "fr-a2u9-w6",
             "target": "la semaine dernière",
             "english": "last week"
           },
           {
-            "wordId": "fr-a2u9-w1",
-            "target": "hier",
-            "english": "yesterday"
-          },
-          {
-            "wordId": "fr-a2u9-w3",
-            "target": "hier après-midi",
-            "english": "yesterday afternoon"
+            "wordId": "fr-a2u9-w7",
+            "target": "le week-end dernier",
+            "english": "last weekend"
           }
         ]
       },
@@ -2239,19 +2237,14 @@
         "prompt": "Match each pair",
         "pairs": [
           {
-            "wordId": "fr-a2u9-w12",
-            "target": "j'ai fait",
-            "english": "I did"
-          },
-          {
             "wordId": "fr-a2u9-w9",
             "target": "j'ai mangé",
             "english": "I ate"
           },
           {
-            "wordId": "fr-a2u9-w13",
-            "target": "j'ai eu",
-            "english": "I had"
+            "wordId": "fr-a2u9-w12",
+            "target": "j'ai fait",
+            "english": "I did"
           },
           {
             "wordId": "fr-a2u9-w10",
@@ -2259,9 +2252,14 @@
             "english": "I drank"
           },
           {
-            "wordId": "fr-a2u9-w14",
-            "target": "j'ai acheté",
-            "english": "I bought"
+            "wordId": "fr-a2u9-w13",
+            "target": "j'ai eu",
+            "english": "I had"
+          },
+          {
+            "wordId": "fr-a2u9-w15",
+            "target": "j'ai pris",
+            "english": "I took"
           }
         ]
       },
@@ -2270,16 +2268,6 @@
         "type": "match",
         "prompt": "Match each pair",
         "pairs": [
-          {
-            "wordId": "fr-a2u9-w21",
-            "target": "je suis venu",
-            "english": "I came"
-          },
-          {
-            "wordId": "fr-a2u9-w24",
-            "target": "je suis tombé",
-            "english": "I fell"
-          },
           {
             "wordId": "fr-a2u9-w23",
             "target": "je suis sorti",
@@ -2294,6 +2282,16 @@
             "wordId": "fr-a2u9-w19",
             "target": "je suis resté",
             "english": "I stayed"
+          },
+          {
+            "wordId": "fr-a2u9-w22",
+            "target": "je suis rentré",
+            "english": "I went home"
+          },
+          {
+            "wordId": "fr-a2u9-w24",
+            "target": "je suis tombé",
+            "english": "I fell"
           }
         ]
       },
@@ -2303,24 +2301,24 @@
         "prompt": "Match each pair",
         "pairs": [
           {
-            "wordId": "fr-a2u9-w29",
-            "target": "j'ai visité",
-            "english": "I visited"
+            "wordId": "fr-a2u9-w28",
+            "target": "j'ai rencontré",
+            "english": "I met"
           },
           {
             "wordId": "fr-a2u9-w32",
-            "target": "on a regardé un film",
+            "target": "nous avons regardé un film",
             "english": "we watched a film"
-          },
-          {
-            "wordId": "fr-a2u9-w25",
-            "target": "il faisait beau",
-            "english": "the weather was nice"
           },
           {
             "wordId": "fr-a2u9-w31",
             "target": "j'ai dormi",
             "english": "I slept"
+          },
+          {
+            "wordId": "fr-a2u9-w30",
+            "target": "j'ai dansé",
+            "english": "I danced"
           },
           {
             "wordId": "fr-a2u9-w26",
@@ -2335,9 +2333,14 @@
         "prompt": "Match each pair",
         "pairs": [
           {
-            "wordId": "fr-a2u9-w36",
-            "target": "avec qui",
-            "english": "who with"
+            "wordId": "fr-a2u9-w39",
+            "target": "quand",
+            "english": "when"
+          },
+          {
+            "wordId": "fr-a2u9-w38",
+            "target": "comment était-ce",
+            "english": "how was it"
           },
           {
             "wordId": "fr-a2u9-w34",
@@ -2345,19 +2348,14 @@
             "english": "what did you do"
           },
           {
-            "wordId": "fr-a2u9-w39",
-            "target": "quand",
-            "english": "when"
-          },
-          {
-            "wordId": "fr-a2u9-w38",
-            "target": "c'était comment",
-            "english": "how was it"
-          },
-          {
             "wordId": "fr-a2u9-w35",
             "target": "où es-tu allé",
             "english": "where did you go"
+          },
+          {
+            "wordId": "fr-a2u9-w40",
+            "target": "as-tu aimé",
+            "english": "did you like it"
           }
         ]
       }

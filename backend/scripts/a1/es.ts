@@ -6,11 +6,11 @@ export const ES_A1: UnitData[] = [
       S("Hola y bienvenido", "Hello and welcome", "adiós mañana"), S("Adiós hasta mañana", "Goodbye, see you tomorrow", "luego tardes"), S("Buenas noches y adiós", "Good night and goodbye", "hola días")),
     T("Please and thank you", "por favor=please | gracias=thank you | muchas gracias=thank you very much | de nada=you're welcome | perdón=sorry | disculpe=excuse me | no pasa nada=it's fine | con gusto=gladly",
       S("Muchas gracias", "Thank you very much", "nada favor"), S("De nada", "You're welcome", "gracias gusto"), S("Disculpe por favor", "Excuse me, please", "nada gracias")),
-    T("Yes and no", "sí=yes | no=no | quizás=maybe | vale=okay | claro que sí=of course | no sé=I don't know | entiendo=I understand | no entiendo=I don't understand",
+    T("Yes and no", "sí=yes | no=no | quizás=maybe | de acuerdo=okay | claro que sí=of course | no sé=I don't know | entiendo=I understand | no entiendo=I don't understand",
       S("Sí claro que sí", "Yes, of course", "no gracias"), S("No gracias", "No, thank you", "sí nada"), S("No entiendo", "I don't understand", "sé sí")),
     T("My name is", "me llamo=my name is | cómo te llamas=what is your name (informal) | mucho gusto=nice to meet you | yo=I | y tú=and you (informal) | aquí está=here is | señora=madam | señor=sir",
       S("Me llamo Sofía", "My name is Sofía", "yo tú"), S("Mucho gusto Sofía", "Nice to meet you, Sofía", "señor aquí"), S("Cómo te llamas", "What is your name?", "yo llamo")),
-    T("How are you", "cómo estás=how are you (informal) | qué tal=how is it going | estoy bien=I am fine | muy bien=very well | así así=so-so | mal=bad | y usted=and you (polite) | más o menos=more or less",
+    T("How are you", "cómo estás=how are you (informal) | qué tal=how is it going | estoy bien=I am fine | muy bien=very well | regular=so-so | mal=bad | y usted=and you (polite) | más o menos=more or less",
       S("Estoy muy bien", "I am very well", "mal tal"), S("Cómo estás", "How are you?", "bien usted"), S("Muy bien y usted", "Very well, and you?", "mal qué"))),
 
   U("Numbers, colours and days", "Count, name colours and talk about days.",
@@ -71,7 +71,7 @@ export const ES_A1: UnitData[] = [
     T("Things I use", "el teléfono=phone | la computadora=computer | el libro=book | el bolígrafo=pen | la bolsa=bag | las llaves=keys | la televisión=television | la música=music",
       S("Dónde está mi teléfono", "Where is my phone?", "libro bolsa"), S("Me gusta la música", "I like music", "televisión llaves"), S("El libro está en la mesa", "The book is on the table", "bolígrafo silla")),
     T("My day", "despertarse=to wake up | lavarse=to get washed | trabajar=to work | estudiar=to study | volver a casa=to go home | cocinar=to cook | acostarse=to go to bed | descansar=to rest",
-      S("Trabajo por la mañana", "I work in the morning", "estudio cocino"), S("Ella estudia por la tarde", "She studies in the afternoon", "cocina vuelve"), S("Me acuesto por la noche", "I go to bed at night", "levanto lavo"))),
+      S("Trabajo por la mañana", "I work in the morning", "estudio cocino"), S("Ella estudia por la tarde", "She studies in the afternoon", "cocina vuelve"), S("Me acuesto a las diez", "I go to bed at 10", "levanto lavo"))),
 
   U("Describing things", "Describe people, feelings and the weather.",
     T("Opposites", "grande=big | pequeño=small | bueno=good | malo=bad | nuevo=new | viejo=old | caliente=hot | frío=cold",

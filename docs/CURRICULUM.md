@@ -4,7 +4,7 @@ Last updated: 29 December 2026. Applies to French and Spanish. Both courses foll
 
 ## Status
 
-**Rule for every change to this course:** units 1 to 8 are live. Their lesson, word and checkpoint ids never change, because learners' progress is stored under them, and new work only adds units after them. Regenerating content must leave units 1 to 8 byte-for-byte identical to main.
+**Rule for every change to this course:** units 1 to 8 are live. Their lesson, word and checkpoint ids never change, because learners' progress is stored under them, and new work only adds units after them. Wording can be corrected, but only by replacing a word or sentence in place, never by adding, removing or reordering, so every id keeps its meaning.
 
 | Part | Status |
 |---|---|
@@ -12,6 +12,7 @@ Last updated: 29 December 2026. Applies to French and Spanish. Both courses foll
 | A2 units 9 and 10 (word lessons with grammar tips) | Built and live |
 | A2 units 11 and 12 (word lessons with grammar tips) | Built, goes live when merged |
 | A2 units 13 to 16 | Planned below, not written |
+| Wording review of units 1 to 10, 29 December 2026: standard French instead of casual forms, dated phrases replaced | Done |
 | Essays, story lessons, revision units, new-word card rule | Specified in this document, not built |
 
 The roadmap commits to the first 2 A2 units per language only (French by 24 January 2027, Spanish by 31 January 2027). Everything else here is the proposed shape of the course, not a dated promise.

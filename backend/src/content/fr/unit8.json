@@ -95,18 +95,20 @@
         {
           "id": "fr-a1-u8-l1-s",
           "type": "translate",
-          "prompt": "How much does it cost?",
+          "prompt": "What is the price?",
           "answer": [
-            "Combien",
-            "ça",
-            "coûte"
+            "Quel",
+            "est",
+            "le",
+            "prix"
           ],
           "bank": [
-            "coûte",
-            "cher",
-            "Combien",
+            "monnaie",
             "prix",
-            "ça"
+            "cher",
+            "Quel",
+            "le",
+            "est"
           ],
           "wordIds": []
         }
@@ -142,8 +144,8 @@
           "speak": "payer",
           "options": [
             "to pay",
-            "money",
-            "change (money)",
+            "price",
+            "to buy",
             "expensive"
           ],
           "answer": 0,
@@ -154,12 +156,12 @@
           "type": "mc",
           "prompt": "How do you say \"money\"?",
           "options": [
-            "l'argent",
             "la monnaie",
+            "l'argent",
             "la carte",
-            "cher"
+            "pas cher"
           ],
-          "answer": 0,
+          "answer": 1,
           "wordId": "fr-a1u8-w6"
         },
         {
@@ -195,12 +197,12 @@
           "prompt": "What does \"la carte\" mean?",
           "speak": "la carte",
           "options": [
-            "cheap",
-            "money",
-            "price",
-            "card"
+            "change (money)",
+            "to pay",
+            "card",
+            "price"
           ],
-          "answer": 3,
+          "answer": 2,
           "wordId": "fr-a1u8-w7"
         },
         {
@@ -208,12 +210,12 @@
           "type": "mc",
           "prompt": "How do you say \"change (money)\"?",
           "options": [
-            "le prix",
-            "la carte",
+            "la monnaie",
             "acheter",
-            "la monnaie"
+            "l'argent",
+            "payer"
           ],
-          "answer": 3,
+          "answer": 0,
           "wordId": "fr-a1u8-w8"
         },
         {
@@ -226,11 +228,11 @@
             "cher"
           ],
           "bank": [
-            "bon",
+            "pas",
+            "cher",
             "trop",
             "C'est",
-            "pas",
-            "cher"
+            "bon"
           ],
           "wordIds": []
         }
@@ -280,8 +282,8 @@
           "options": [
             "le pantalon",
             "le chapeau",
-            "la chemise",
-            "les chaussures"
+            "le manteau",
+            "la chemise"
           ],
           "answer": 0,
           "wordId": "fr-a1u8-w10"
@@ -319,12 +321,12 @@
           "prompt": "What does \"la robe\" mean?",
           "speak": "la robe",
           "options": [
-            "trousers",
+            "coat",
+            "shoes",
             "dress",
-            "hat",
             "socks"
           ],
-          "answer": 1,
+          "answer": 2,
           "wordId": "fr-a1u8-w11"
         },
         {
@@ -334,8 +336,8 @@
           "options": [
             "le chapeau",
             "les chaussures",
-            "le pantalon",
-            "la veste"
+            "les chaussettes",
+            "le pantalon"
           ],
           "answer": 1,
           "wordId": "fr-a1u8-w12"
@@ -351,12 +353,12 @@
             "chaussures"
           ],
           "bank": [
-            "pantalon",
             "chaussettes",
+            "voudrais",
+            "pantalon",
             "chaussures",
             "des",
-            "Je",
-            "voudrais"
+            "Je"
           ],
           "wordIds": []
         }
@@ -391,12 +393,12 @@
           "prompt": "What does \"le chapeau\" mean?",
           "speak": "le chapeau",
           "options": [
-            "shirt",
             "trousers",
-            "shoes",
-            "hat"
+            "hat",
+            "shirt",
+            "coat"
           ],
-          "answer": 3,
+          "answer": 1,
           "wordId": "fr-a1u8-w13"
         },
         {
@@ -404,8 +406,8 @@
           "type": "mc",
           "prompt": "How do you say \"coat\"?",
           "options": [
-            "le chapeau",
             "la veste",
+            "le chapeau",
             "le manteau",
             "les chaussettes"
           ],
@@ -445,12 +447,12 @@
           "prompt": "What does \"la veste\" mean?",
           "speak": "la veste",
           "options": [
+            "hat",
             "trousers",
-            "coat",
-            "shirt",
-            "jacket"
+            "jacket",
+            "shirt"
           ],
-          "answer": 3,
+          "answer": 2,
           "wordId": "fr-a1u8-w15"
         },
         {
@@ -458,12 +460,12 @@
           "type": "mc",
           "prompt": "How do you say \"socks\"?",
           "options": [
-            "les chaussures",
             "la chemise",
-            "les chaussettes",
-            "le pantalon"
+            "le pantalon",
+            "le chapeau",
+            "les chaussettes"
           ],
-          "answer": 2,
+          "answer": 3,
           "wordId": "fr-a1u8-w16"
         },
         {
@@ -478,11 +480,11 @@
           ],
           "bank": [
             "noir",
-            "Le",
             "manteau",
-            "chapeau",
+            "Le",
             "rouge",
-            "est"
+            "est",
+            "chapeau"
           ],
           "wordIds": []
         }
@@ -517,12 +519,12 @@
           "prompt": "What does \"l'hôtel\" mean?",
           "speak": "l'hôtel",
           "options": [
+            "trip",
             "hotel",
             "suitcase",
-            "trip",
             "to leave"
           ],
-          "answer": 0,
+          "answer": 1,
           "wordId": "fr-a1u8-w17"
         },
         {
@@ -530,12 +532,12 @@
           "type": "mc",
           "prompt": "How do you say \"booking\"?",
           "options": [
-            "le voyage",
+            "arriver",
             "l'hôtel",
-            "la réservation",
-            "arriver"
+            "la valise",
+            "la réservation"
           ],
-          "answer": 2,
+          "answer": 3,
           "wordId": "fr-a1u8-w18"
         },
         {
@@ -571,12 +573,12 @@
           "prompt": "What does \"le passeport\" mean?",
           "speak": "le passeport",
           "options": [
-            "hotel",
-            "passport",
             "suitcase",
-            "to arrive"
+            "to arrive",
+            "passport",
+            "to leave"
           ],
-          "answer": 1,
+          "answer": 2,
           "wordId": "fr-a1u8-w19"
         },
         {
@@ -585,11 +587,11 @@
           "prompt": "How do you say \"ticket\"?",
           "options": [
             "arriver",
+            "le voyage",
             "le billet",
-            "la valise",
-            "le voyage"
+            "le passeport"
           ],
-          "answer": 1,
+          "answer": 2,
           "wordId": "fr-a1u8-w20"
         },
         {
@@ -603,12 +605,12 @@
             "demain"
           ],
           "bank": [
-            "voyage",
+            "Le",
             "train",
-            "part",
-            "arrive",
             "demain",
-            "Le"
+            "part",
+            "voyage",
+            "arrive"
           ],
           "wordIds": []
         }
@@ -643,12 +645,12 @@
           "prompt": "What does \"la valise\" mean?",
           "speak": "la valise",
           "options": [
-            "passport",
+            "to leave",
+            "booking",
             "suitcase",
-            "hotel",
-            "booking"
+            "passport"
           ],
-          "answer": 1,
+          "answer": 2,
           "wordId": "fr-a1u8-w21"
         },
         {
@@ -656,12 +658,12 @@
           "type": "mc",
           "prompt": "How do you say \"trip\"?",
           "options": [
-            "l'hôtel",
+            "arriver",
+            "partir",
             "le voyage",
-            "le billet",
-            "partir"
+            "le billet"
           ],
-          "answer": 1,
+          "answer": 2,
           "wordId": "fr-a1u8-w22"
         },
         {
@@ -697,12 +699,12 @@
           "prompt": "What does \"arriver\" mean?",
           "speak": "arriver",
           "options": [
+            "to arrive",
             "trip",
-            "suitcase",
             "hotel",
-            "to arrive"
+            "to leave"
           ],
-          "answer": 3,
+          "answer": 0,
           "wordId": "fr-a1u8-w23"
         },
         {
@@ -710,12 +712,12 @@
           "type": "mc",
           "prompt": "How do you say \"to leave\"?",
           "options": [
-            "le passeport",
-            "le voyage",
+            "la valise",
+            "partir",
             "l'hôtel",
-            "partir"
+            "le passeport"
           ],
-          "answer": 3,
+          "answer": 1,
           "wordId": "fr-a1u8-w24"
         },
         {
@@ -728,11 +730,11 @@
             "réservation"
           ],
           "bank": [
-            "billet",
-            "J'ai",
-            "réservation",
             "valise",
-            "une"
+            "une",
+            "J'ai",
+            "billet",
+            "réservation"
           ],
           "wordIds": []
         }
@@ -767,10 +769,10 @@
           "prompt": "What does \"au secours\" mean?",
           "speak": "au secours",
           "options": [
-            "I am lost",
-            "help!",
             "police",
-            "emergency"
+            "help!",
+            "emergency",
+            "I need"
           ],
           "answer": 1,
           "wordId": "fr-a1u8-w25"
@@ -780,12 +782,12 @@
           "type": "mc",
           "prompt": "How do you say \"help me\"?",
           "options": [
-            "aidez-moi",
             "la police",
-            "l'urgence",
-            "au secours"
+            "aidez-moi",
+            "au secours",
+            "je suis perdu"
           ],
-          "answer": 0,
+          "answer": 1,
           "wordId": "fr-a1u8-w26"
         },
         {
@@ -822,8 +824,8 @@
           "speak": "je suis perdu",
           "options": [
             "help!",
-            "do you speak English",
-            "police",
+            "emergency",
+            "help me",
             "I am lost"
           ],
           "answer": 3,
@@ -834,12 +836,12 @@
           "type": "mc",
           "prompt": "How do you say \"doctor\"?",
           "options": [
-            "la police",
             "je suis perdu",
-            "le médecin",
-            "aidez-moi"
+            "parlez-vous anglais",
+            "la police",
+            "le médecin"
           ],
-          "answer": 2,
+          "answer": 3,
           "wordId": "fr-a1u8-w28"
         },
         {
@@ -853,12 +855,12 @@
             "plaît"
           ],
           "bank": [
-            "plaît",
             "secours",
             "vous",
             "police",
-            "s'il",
-            "Aidez-moi"
+            "plaît",
+            "Aidez-moi",
+            "s'il"
           ],
           "wordIds": []
         }
@@ -893,12 +895,12 @@
           "prompt": "What does \"la police\" mean?",
           "speak": "la police",
           "options": [
-            "I am lost",
+            "doctor",
             "help!",
-            "police",
-            "do you speak English"
+            "I am lost",
+            "police"
           ],
-          "answer": 2,
+          "answer": 3,
           "wordId": "fr-a1u8-w29"
         },
         {
@@ -906,12 +908,12 @@
           "type": "mc",
           "prompt": "How do you say \"emergency\"?",
           "options": [
-            "je suis perdu",
+            "parlez-vous anglais",
+            "le médecin",
             "l'urgence",
-            "aidez-moi",
-            "parlez-vous anglais"
+            "la police"
           ],
-          "answer": 1,
+          "answer": 2,
           "wordId": "fr-a1u8-w30"
         },
         {
@@ -947,12 +949,12 @@
           "prompt": "What does \"j'ai besoin de\" mean?",
           "speak": "j'ai besoin de",
           "options": [
-            "help!",
-            "I am lost",
             "I need",
-            "do you speak English"
+            "emergency",
+            "help!",
+            "I am lost"
           ],
-          "answer": 2,
+          "answer": 0,
           "wordId": "fr-a1u8-w31"
         },
         {
@@ -960,9 +962,9 @@
           "type": "mc",
           "prompt": "How do you say \"do you speak English\"?",
           "options": [
-            "je suis perdu",
             "au secours",
-            "j'ai besoin de",
+            "le médecin",
+            "la police",
             "parlez-vous anglais"
           ],
           "answer": 3,
@@ -980,9 +982,9 @@
           "bank": [
             "perdu",
             "Je",
-            "urgence",
             "besoin",
-            "suis"
+            "suis",
+            "urgence"
           ],
           "wordIds": []
         }
@@ -1018,9 +1020,9 @@
           "speak": "parlez lentement",
           "options": [
             "speak slowly",
-            "I am looking for",
             "that is all",
-            "good luck"
+            "I am looking for",
+            "what is this"
           ],
           "answer": 0,
           "wordId": "fr-a1u8-w33"
@@ -1031,8 +1033,8 @@
           "prompt": "How do you say \"please repeat\"?",
           "options": [
             "répétez s'il vous plaît",
-            "bonne chance",
-            "comment dit-on",
+            "c'est tout",
+            "pouvez-vous m'aider",
             "je cherche"
           ],
           "answer": 0,
@@ -1071,10 +1073,10 @@
           "prompt": "What does \"qu'est-ce que c'est\" mean?",
           "speak": "qu'est-ce que c'est",
           "options": [
-            "please repeat",
+            "speak slowly",
             "what is this",
-            "can you help me",
-            "speak slowly"
+            "good luck",
+            "I am looking for"
           ],
           "answer": 1,
           "wordId": "fr-a1u8-w35"
@@ -1084,12 +1086,12 @@
           "type": "mc",
           "prompt": "How do you say \"how do you say\"?",
           "options": [
-            "je cherche",
             "qu'est-ce que c'est",
-            "comment dit-on",
-            "parlez lentement"
+            "je cherche",
+            "parlez lentement",
+            "comment dit-on"
           ],
-          "answer": 2,
+          "answer": 3,
           "wordId": "fr-a1u8-w36"
         },
         {
@@ -1105,12 +1107,12 @@
           ],
           "bank": [
             "répétez",
+            "s'il",
             "plaît",
             "Parlez",
+            "lentement",
             "cherche",
-            "vous",
-            "s'il",
-            "lentement"
+            "vous"
           ],
           "wordIds": []
         }
@@ -1145,12 +1147,12 @@
           "prompt": "What does \"je cherche\" mean?",
           "speak": "je cherche",
           "options": [
-            "that is all",
             "I am looking for",
+            "can you help me",
             "good luck",
             "what is this"
           ],
-          "answer": 1,
+          "answer": 0,
           "wordId": "fr-a1u8-w37"
         },
         {
@@ -1158,12 +1160,12 @@
           "type": "mc",
           "prompt": "How do you say \"that is all\"?",
           "options": [
+            "comment dit-on",
             "c'est tout",
-            "répétez s'il vous plaît",
-            "je cherche",
-            "parlez lentement"
+            "bonne chance",
+            "répétez s'il vous plaît"
           ],
-          "answer": 0,
+          "answer": 1,
           "wordId": "fr-a1u8-w38"
         },
         {
@@ -1199,12 +1201,12 @@
           "prompt": "What does \"bonne chance\" mean?",
           "speak": "bonne chance",
           "options": [
-            "how do you say",
+            "can you help me",
+            "please repeat",
             "good luck",
-            "that is all",
-            "please repeat"
+            "what is this"
           ],
-          "answer": 1,
+          "answer": 2,
           "wordId": "fr-a1u8-w39"
         },
         {
@@ -1212,9 +1214,9 @@
           "type": "mc",
           "prompt": "How do you say \"can you help me\"?",
           "options": [
-            "je cherche",
-            "répétez s'il vous plaît",
             "parlez lentement",
+            "qu'est-ce que c'est",
+            "c'est tout",
             "pouvez-vous m'aider"
           ],
           "answer": 3,
@@ -1231,12 +1233,12 @@
             "gare"
           ],
           "bank": [
+            "la",
             "cherche",
             "Je",
-            "tout",
-            "la",
+            "chance",
             "gare",
-            "chance"
+            "tout"
           ],
           "wordIds": []
         }
@@ -1272,9 +1274,9 @@
         "speak": "le prix",
         "options": [
           "price",
-          "dress",
-          "I am lost",
-          "to buy"
+          "to leave",
+          "to buy",
+          "shirt"
         ],
         "answer": 0,
         "wordId": "fr-a1u8-w1"
@@ -1284,12 +1286,12 @@
         "type": "mc",
         "prompt": "How do you say \"expensive\"?",
         "options": [
-          "le manteau",
-          "je suis perdu",
-          "cher",
-          "répétez s'il vous plaît"
+          "la veste",
+          "le médecin",
+          "la police",
+          "cher"
         ],
-        "answer": 2,
+        "answer": 3,
         "wordId": "fr-a1u8-w2"
       },
       {
@@ -1298,12 +1300,12 @@
         "prompt": "What does \"pas cher\" mean?",
         "speak": "pas cher",
         "options": [
-          "how do you say",
+          "jacket",
+          "money",
           "cheap",
-          "card",
-          "good luck"
+          "change (money)"
         ],
-        "answer": 1,
+        "answer": 2,
         "wordId": "fr-a1u8-w3"
       },
       {
@@ -1311,12 +1313,12 @@
         "type": "mc",
         "prompt": "How do you say \"to buy\"?",
         "options": [
-          "j'ai besoin de",
-          "le manteau",
-          "acheter",
-          "la valise"
+          "je cherche",
+          "qu'est-ce que c'est",
+          "la veste",
+          "acheter"
         ],
-        "answer": 2,
+        "answer": 3,
         "wordId": "fr-a1u8-w4"
       },
       {
@@ -1326,9 +1328,9 @@
         "speak": "payer",
         "options": [
           "to pay",
-          "doctor",
-          "good luck",
-          "coat"
+          "can you help me",
+          "jacket",
+          "hotel"
         ],
         "answer": 0,
         "wordId": "fr-a1u8-w5"
@@ -1338,12 +1340,12 @@
         "type": "mc",
         "prompt": "How do you say \"money\"?",
         "options": [
-          "la robe",
+          "l'argent",
           "bonne chance",
-          "le chapeau",
-          "l'argent"
+          "les chaussettes",
+          "pas cher"
         ],
-        "answer": 3,
+        "answer": 0,
         "wordId": "fr-a1u8-w6"
       },
       {
@@ -1352,12 +1354,12 @@
         "prompt": "What does \"la carte\" mean?",
         "speak": "la carte",
         "options": [
-          "to pay",
-          "trousers",
-          "shoes",
-          "card"
+          "dress",
+          "help me",
+          "card",
+          "to pay"
         ],
-        "answer": 3,
+        "answer": 2,
         "wordId": "fr-a1u8-w7"
       },
       {
@@ -1365,12 +1367,12 @@
         "type": "mc",
         "prompt": "How do you say \"change (money)\"?",
         "options": [
-          "l'urgence",
+          "j'ai besoin de",
+          "le voyage",
           "le manteau",
-          "la monnaie",
-          "bonne chance"
+          "la monnaie"
         ],
-        "answer": 2,
+        "answer": 3,
         "wordId": "fr-a1u8-w8"
       },
       {
@@ -1379,12 +1381,12 @@
         "prompt": "What does \"la chemise\" mean?",
         "speak": "la chemise",
         "options": [
+          "can you help me",
+          "hotel",
           "good luck",
-          "cheap",
-          "shirt",
-          "to arrive"
+          "shirt"
         ],
-        "answer": 2,
+        "answer": 3,
         "wordId": "fr-a1u8-w9"
       },
       {
@@ -1392,12 +1394,12 @@
         "type": "mc",
         "prompt": "How do you say \"trousers\"?",
         "options": [
-          "payer",
+          "le médecin",
+          "acheter",
           "le pantalon",
-          "pouvez-vous m'aider",
-          "je cherche"
+          "la monnaie"
         ],
-        "answer": 1,
+        "answer": 2,
         "wordId": "fr-a1u8-w10"
       },
       {
@@ -1406,12 +1408,12 @@
         "prompt": "What does \"la robe\" mean?",
         "speak": "la robe",
         "options": [
+          "trousers",
           "dress",
-          "emergency",
-          "shirt",
-          "expensive"
+          "cheap",
+          "what is this"
         ],
-        "answer": 0,
+        "answer": 1,
         "wordId": "fr-a1u8-w11"
       },
       {
@@ -1419,12 +1421,12 @@
         "type": "mc",
         "prompt": "How do you say \"shoes\"?",
         "options": [
-          "les chaussures",
           "l'argent",
-          "payer",
-          "le médecin"
+          "les chaussures",
+          "le pantalon",
+          "au secours"
         ],
-        "answer": 0,
+        "answer": 1,
         "wordId": "fr-a1u8-w12"
       },
       {
@@ -1433,12 +1435,12 @@
         "prompt": "What does \"le chapeau\" mean?",
         "speak": "le chapeau",
         "options": [
-          "police",
-          "ticket",
+          "I need",
           "hat",
-          "can you help me"
+          "expensive",
+          "doctor"
         ],
-        "answer": 2,
+        "answer": 1,
         "wordId": "fr-a1u8-w13"
       },
       {
@@ -1446,12 +1448,12 @@
         "type": "mc",
         "prompt": "How do you say \"coat\"?",
         "options": [
-          "la police",
-          "parlez lentement",
-          "les chaussures",
-          "le manteau"
+          "le manteau",
+          "je suis perdu",
+          "l'urgence",
+          "le chapeau"
         ],
-        "answer": 3,
+        "answer": 0,
         "wordId": "fr-a1u8-w14"
       },
       {
@@ -1461,9 +1463,9 @@
         "speak": "la veste",
         "options": [
           "jacket",
-          "ticket",
-          "booking",
-          "hotel"
+          "can you help me",
+          "socks",
+          "dress"
         ],
         "answer": 0,
         "wordId": "fr-a1u8-w15"
@@ -1473,12 +1475,12 @@
         "type": "mc",
         "prompt": "How do you say \"socks\"?",
         "options": [
-          "cher",
-          "le pantalon",
-          "l'argent",
-          "les chaussettes"
+          "la valise",
+          "aidez-moi",
+          "les chaussettes",
+          "le voyage"
         ],
-        "answer": 3,
+        "answer": 2,
         "wordId": "fr-a1u8-w16"
       },
       {
@@ -1488,9 +1490,9 @@
         "speak": "l'hôtel",
         "options": [
           "hotel",
-          "can you help me",
-          "doctor",
-          "I am looking for"
+          "I am lost",
+          "police",
+          "ticket"
         ],
         "answer": 0,
         "wordId": "fr-a1u8-w17"
@@ -1500,10 +1502,10 @@
         "type": "mc",
         "prompt": "How do you say \"booking\"?",
         "options": [
-          "la valise",
+          "arriver",
           "la réservation",
-          "comment dit-on",
-          "j'ai besoin de"
+          "le médecin",
+          "je cherche"
         ],
         "answer": 1,
         "wordId": "fr-a1u8-w18"
@@ -1514,12 +1516,12 @@
         "prompt": "What does \"le passeport\" mean?",
         "speak": "le passeport",
         "options": [
-          "I am lost",
-          "cheap",
-          "passport",
-          "hat"
+          "change (money)",
+          "I need",
+          "to buy",
+          "passport"
         ],
-        "answer": 2,
+        "answer": 3,
         "wordId": "fr-a1u8-w19"
       },
       {
@@ -1527,12 +1529,12 @@
         "type": "mc",
         "prompt": "How do you say \"ticket\"?",
         "options": [
+          "le prix",
           "le billet",
-          "les chaussettes",
-          "la monnaie",
-          "je cherche"
+          "partir",
+          "j'ai besoin de"
         ],
-        "answer": 0,
+        "answer": 1,
         "wordId": "fr-a1u8-w20"
       },
       {
@@ -1541,12 +1543,12 @@
         "prompt": "What does \"la valise\" mean?",
         "speak": "la valise",
         "options": [
-          "cheap",
+          "passport",
+          "money",
           "help!",
-          "suitcase",
-          "to leave"
+          "suitcase"
         ],
-        "answer": 2,
+        "answer": 3,
         "wordId": "fr-a1u8-w21"
       },
       {
@@ -1554,10 +1556,10 @@
         "type": "mc",
         "prompt": "How do you say \"trip\"?",
         "options": [
-          "comment dit-on",
+          "la réservation",
           "le voyage",
-          "qu'est-ce que c'est",
-          "le passeport"
+          "les chaussures",
+          "comment dit-on"
         ],
         "answer": 1,
         "wordId": "fr-a1u8-w22"
@@ -1569,9 +1571,9 @@
         "speak": "arriver",
         "options": [
           "to arrive",
-          "change (money)",
-          "price",
-          "shirt"
+          "shirt",
+          "police",
+          "price"
         ],
         "answer": 0,
         "wordId": "fr-a1u8-w23"
@@ -1581,12 +1583,12 @@
         "type": "mc",
         "prompt": "How do you say \"to leave\"?",
         "options": [
-          "répétez s'il vous plaît",
-          "la chemise",
-          "le voyage",
-          "partir"
+          "partir",
+          "les chaussures",
+          "le pantalon",
+          "arriver"
         ],
-        "answer": 3,
+        "answer": 0,
         "wordId": "fr-a1u8-w24"
       },
       {
@@ -1595,12 +1597,12 @@
         "prompt": "What does \"au secours\" mean?",
         "speak": "au secours",
         "options": [
-          "coat",
+          "jacket",
+          "please repeat",
           "help!",
-          "emergency",
-          "good luck"
+          "trousers"
         ],
-        "answer": 1,
+        "answer": 2,
         "wordId": "fr-a1u8-w25"
       },
       {
@@ -1608,12 +1610,12 @@
         "type": "mc",
         "prompt": "How do you say \"help me\"?",
         "options": [
-          "le passeport",
-          "je cherche",
-          "les chaussettes",
-          "aidez-moi"
+          "la réservation",
+          "aidez-moi",
+          "arriver",
+          "je suis perdu"
         ],
-        "answer": 3,
+        "answer": 1,
         "wordId": "fr-a1u8-w26"
       },
       {
@@ -1622,12 +1624,12 @@
         "prompt": "What does \"je suis perdu\" mean?",
         "speak": "je suis perdu",
         "options": [
-          "jacket",
-          "emergency",
-          "I am lost",
-          "that is all"
+          "ticket",
+          "I need",
+          "help!",
+          "I am lost"
         ],
-        "answer": 2,
+        "answer": 3,
         "wordId": "fr-a1u8-w27"
       },
       {
@@ -1635,12 +1637,12 @@
         "type": "mc",
         "prompt": "How do you say \"doctor\"?",
         "options": [
-          "acheter",
-          "le passeport",
           "le médecin",
-          "répétez s'il vous plaît"
+          "c'est tout",
+          "qu'est-ce que c'est",
+          "le manteau"
         ],
-        "answer": 2,
+        "answer": 0,
         "wordId": "fr-a1u8-w28"
       },
       {
@@ -1649,12 +1651,12 @@
         "prompt": "What does \"la police\" mean?",
         "speak": "la police",
         "options": [
-          "socks",
+          "booking",
+          "I am looking for",
           "police",
-          "that is all",
-          "jacket"
+          "to leave"
         ],
-        "answer": 1,
+        "answer": 2,
         "wordId": "fr-a1u8-w29"
       },
       {
@@ -1662,12 +1664,12 @@
         "type": "mc",
         "prompt": "How do you say \"emergency\"?",
         "options": [
-          "la chemise",
-          "le manteau",
-          "l'urgence",
-          "la police"
+          "la police",
+          "qu'est-ce que c'est",
+          "le pantalon",
+          "l'urgence"
         ],
-        "answer": 2,
+        "answer": 3,
         "wordId": "fr-a1u8-w30"
       },
       {
@@ -1676,9 +1678,9 @@
         "prompt": "What does \"j'ai besoin de\" mean?",
         "speak": "j'ai besoin de",
         "options": [
-          "coat",
-          "to leave",
-          "trousers",
+          "suitcase",
+          "help!",
+          "jacket",
           "I need"
         ],
         "answer": 3,
@@ -1690,9 +1692,9 @@
         "prompt": "How do you say \"do you speak English\"?",
         "options": [
           "parlez-vous anglais",
-          "parlez lentement",
-          "la veste",
-          "j'ai besoin de"
+          "la carte",
+          "qu'est-ce que c'est",
+          "parlez lentement"
         ],
         "answer": 0,
         "wordId": "fr-a1u8-w32"
@@ -1703,12 +1705,12 @@
         "prompt": "What does \"parlez lentement\" mean?",
         "speak": "parlez lentement",
         "options": [
+          "shirt",
           "speak slowly",
-          "that is all",
-          "help!",
-          "shoes"
+          "hat",
+          "to pay"
         ],
-        "answer": 0,
+        "answer": 1,
         "wordId": "fr-a1u8-w33"
       },
       {
@@ -1716,12 +1718,12 @@
         "type": "mc",
         "prompt": "How do you say \"please repeat\"?",
         "options": [
-          "la robe",
-          "les chaussures",
-          "répétez s'il vous plaît",
-          "payer"
+          "le voyage",
+          "le pantalon",
+          "au secours",
+          "répétez s'il vous plaît"
         ],
-        "answer": 2,
+        "answer": 3,
         "wordId": "fr-a1u8-w34"
       },
       {
@@ -1730,12 +1732,12 @@
         "prompt": "What does \"qu'est-ce que c'est\" mean?",
         "speak": "qu'est-ce que c'est",
         "options": [
-          "emergency",
-          "I am looking for",
-          "I need",
-          "what is this"
+          "help!",
+          "jacket",
+          "what is this",
+          "hat"
         ],
-        "answer": 3,
+        "answer": 2,
         "wordId": "fr-a1u8-w35"
       },
       {
@@ -1743,12 +1745,12 @@
         "type": "mc",
         "prompt": "How do you say \"how do you say\"?",
         "options": [
+          "je cherche",
           "comment dit-on",
-          "la carte",
-          "l'urgence",
-          "au secours"
+          "acheter",
+          "la robe"
         ],
-        "answer": 0,
+        "answer": 1,
         "wordId": "fr-a1u8-w36"
       },
       {
@@ -1757,12 +1759,12 @@
         "prompt": "What does \"je cherche\" mean?",
         "speak": "je cherche",
         "options": [
+          "I am looking for",
+          "ticket",
           "money",
-          "to pay",
-          "shoes",
-          "I am looking for"
+          "hat"
         ],
-        "answer": 3,
+        "answer": 0,
         "wordId": "fr-a1u8-w37"
       },
       {
@@ -1770,10 +1772,10 @@
         "type": "mc",
         "prompt": "How do you say \"that is all\"?",
         "options": [
-          "j'ai besoin de",
+          "répétez s'il vous plaît",
           "c'est tout",
           "parlez-vous anglais",
-          "arriver"
+          "j'ai besoin de"
         ],
         "answer": 1,
         "wordId": "fr-a1u8-w38"
@@ -1784,12 +1786,12 @@
         "prompt": "What does \"bonne chance\" mean?",
         "speak": "bonne chance",
         "options": [
-          "that is all",
+          "I am lost",
+          "hotel",
           "good luck",
-          "socks",
-          "cheap"
+          "help me"
         ],
-        "answer": 1,
+        "answer": 2,
         "wordId": "fr-a1u8-w39"
       },
       {
@@ -1797,29 +1799,31 @@
         "type": "mc",
         "prompt": "How do you say \"can you help me\"?",
         "options": [
-          "l'hôtel",
-          "la veste",
-          "pouvez-vous m'aider",
-          "la chemise"
+          "la réservation",
+          "qu'est-ce que c'est",
+          "je cherche",
+          "pouvez-vous m'aider"
         ],
-        "answer": 2,
+        "answer": 3,
         "wordId": "fr-a1u8-w40"
       },
       {
         "id": "fr-a1-u8-cp-l1-s1",
         "type": "translate",
-        "prompt": "How much does it cost?",
+        "prompt": "What is the price?",
         "answer": [
-          "Combien",
-          "ça",
-          "coûte"
+          "Quel",
+          "est",
+          "le",
+          "prix"
         ],
         "bank": [
-          "ça",
-          "coûte",
-          "cher",
+          "est",
           "prix",
-          "Combien"
+          "le",
+          "cher",
+          "monnaie",
+          "Quel"
         ],
         "wordIds": []
       },
@@ -1833,11 +1837,11 @@
           "cher"
         ],
         "bank": [
-          "C'est",
-          "cher",
-          "pas",
           "trop",
-          "bon"
+          "bon",
+          "C'est",
+          "pas",
+          "cher"
         ],
         "wordIds": []
       },
@@ -1851,11 +1855,11 @@
           "payer"
         ],
         "bank": [
-          "acheter",
+          "veux",
           "payer",
-          "Je",
+          "acheter",
           "argent",
-          "veux"
+          "Je"
         ],
         "wordIds": []
       },
@@ -1869,11 +1873,11 @@
           "robe"
         ],
         "bank": [
+          "cette",
           "chemise",
           "robe",
-          "J'aime",
           "veste",
-          "cette"
+          "J'aime"
         ],
         "wordIds": []
       },
@@ -1889,11 +1893,11 @@
         ],
         "bank": [
           "Le",
-          "rouge",
+          "manteau",
           "noir",
           "est",
-          "manteau",
-          "chapeau"
+          "chapeau",
+          "rouge"
         ],
         "wordIds": []
       },
@@ -1908,12 +1912,12 @@
           "chaussures"
         ],
         "bank": [
-          "des",
+          "pantalon",
+          "chaussettes",
           "chaussures",
           "voudrais",
-          "Je",
-          "chaussettes",
-          "pantalon"
+          "des",
+          "Je"
         ],
         "wordIds": []
       },
@@ -1928,10 +1932,10 @@
         ],
         "bank": [
           "J'ai",
-          "billet",
-          "une",
           "valise",
-          "réservation"
+          "réservation",
+          "billet",
+          "une"
         ],
         "wordIds": []
       },
@@ -1945,11 +1949,11 @@
           "passeport"
         ],
         "bank": [
-          "Voici",
           "passeport",
-          "mon",
+          "Voici",
+          "billet",
           "hôtel",
-          "billet"
+          "mon"
         ],
         "wordIds": []
       },
@@ -1964,12 +1968,12 @@
           "demain"
         ],
         "bank": [
-          "voyage",
+          "arrive",
+          "demain",
           "part",
           "Le",
-          "arrive",
-          "train",
-          "demain"
+          "voyage",
+          "train"
         ],
         "wordIds": []
       },
@@ -1985,11 +1989,11 @@
         ],
         "bank": [
           "Aidez-moi",
-          "plaît",
           "vous",
+          "police",
+          "plaît",
           "secours",
-          "s'il",
-          "police"
+          "s'il"
         ],
         "wordIds": []
       },
@@ -2004,10 +2008,10 @@
         ],
         "bank": [
           "Je",
-          "perdu",
           "urgence",
-          "besoin",
-          "suis"
+          "suis",
+          "perdu",
+          "besoin"
         ],
         "wordIds": []
       },
@@ -2022,12 +2026,12 @@
           "médecin"
         ],
         "bank": [
-          "besoin",
-          "perdu",
-          "J'ai",
-          "police",
+          "d'un",
           "médecin",
-          "d'un"
+          "police",
+          "besoin",
+          "J'ai",
+          "perdu"
         ],
         "wordIds": []
       },
@@ -2042,12 +2046,12 @@
           "gare"
         ],
         "bank": [
-          "cherche",
-          "tout",
-          "chance",
           "la",
+          "cherche",
           "gare",
-          "Je"
+          "chance",
+          "Je",
+          "tout"
         ],
         "wordIds": []
       },
@@ -2063,13 +2067,13 @@
           "plaît"
         ],
         "bank": [
-          "plaît",
-          "Parlez",
           "répétez",
-          "cherche",
-          "s'il",
+          "plaît",
           "vous",
-          "lentement"
+          "Parlez",
+          "cherche",
+          "lentement",
+          "s'il"
         ],
         "wordIds": []
       },
@@ -2083,11 +2087,11 @@
           "c'est"
         ],
         "bank": [
+          "Qu'est-ce",
+          "comment",
           "c'est",
           "tout",
-          "comment",
-          "que",
-          "Qu'est-ce"
+          "que"
         ],
         "wordIds": []
       },
@@ -2097,14 +2101,9 @@
         "prompt": "Match each pair",
         "pairs": [
           {
-            "wordId": "fr-a1u8-w2",
-            "target": "cher",
-            "english": "expensive"
-          },
-          {
-            "wordId": "fr-a1u8-w8",
-            "target": "la monnaie",
-            "english": "change (money)"
+            "wordId": "fr-a1u8-w4",
+            "target": "acheter",
+            "english": "to buy"
           },
           {
             "wordId": "fr-a1u8-w3",
@@ -2112,14 +2111,19 @@
             "english": "cheap"
           },
           {
-            "wordId": "fr-a1u8-w1",
-            "target": "le prix",
-            "english": "price"
+            "wordId": "fr-a1u8-w7",
+            "target": "la carte",
+            "english": "card"
           },
           {
-            "wordId": "fr-a1u8-w4",
-            "target": "acheter",
-            "english": "to buy"
+            "wordId": "fr-a1u8-w2",
+            "target": "cher",
+            "english": "expensive"
+          },
+          {
+            "wordId": "fr-a1u8-w5",
+            "target": "payer",
+            "english": "to pay"
           }
         ]
       },
@@ -2129,29 +2133,29 @@
         "prompt": "Match each pair",
         "pairs": [
           {
-            "wordId": "fr-a1u8-w16",
-            "target": "les chaussettes",
-            "english": "socks"
-          },
-          {
             "wordId": "fr-a1u8-w10",
             "target": "le pantalon",
             "english": "trousers"
           },
           {
-            "wordId": "fr-a1u8-w15",
-            "target": "la veste",
-            "english": "jacket"
+            "wordId": "fr-a1u8-w11",
+            "target": "la robe",
+            "english": "dress"
           },
           {
-            "wordId": "fr-a1u8-w13",
-            "target": "le chapeau",
-            "english": "hat"
+            "wordId": "fr-a1u8-w9",
+            "target": "la chemise",
+            "english": "shirt"
           },
           {
             "wordId": "fr-a1u8-w14",
             "target": "le manteau",
             "english": "coat"
+          },
+          {
+            "wordId": "fr-a1u8-w15",
+            "target": "la veste",
+            "english": "jacket"
           }
         ]
       },
@@ -2166,24 +2170,24 @@
             "english": "to leave"
           },
           {
-            "wordId": "fr-a1u8-w22",
-            "target": "le voyage",
-            "english": "trip"
+            "wordId": "fr-a1u8-w17",
+            "target": "l'hôtel",
+            "english": "hotel"
           },
           {
-            "wordId": "fr-a1u8-w23",
-            "target": "arriver",
-            "english": "to arrive"
-          },
-          {
-            "wordId": "fr-a1u8-w20",
-            "target": "le billet",
-            "english": "ticket"
+            "wordId": "fr-a1u8-w18",
+            "target": "la réservation",
+            "english": "booking"
           },
           {
             "wordId": "fr-a1u8-w21",
             "target": "la valise",
             "english": "suitcase"
+          },
+          {
+            "wordId": "fr-a1u8-w20",
+            "target": "le billet",
+            "english": "ticket"
           }
         ]
       },
@@ -2193,29 +2197,29 @@
         "prompt": "Match each pair",
         "pairs": [
           {
-            "wordId": "fr-a1u8-w31",
-            "target": "j'ai besoin de",
-            "english": "I need"
-          },
-          {
-            "wordId": "fr-a1u8-w26",
-            "target": "aidez-moi",
-            "english": "help me"
-          },
-          {
             "wordId": "fr-a1u8-w25",
             "target": "au secours",
             "english": "help!"
           },
           {
-            "wordId": "fr-a1u8-w29",
-            "target": "la police",
-            "english": "police"
+            "wordId": "fr-a1u8-w31",
+            "target": "j'ai besoin de",
+            "english": "I need"
           },
           {
-            "wordId": "fr-a1u8-w30",
-            "target": "l'urgence",
-            "english": "emergency"
+            "wordId": "fr-a1u8-w27",
+            "target": "je suis perdu",
+            "english": "I am lost"
+          },
+          {
+            "wordId": "fr-a1u8-w28",
+            "target": "le médecin",
+            "english": "doctor"
+          },
+          {
+            "wordId": "fr-a1u8-w26",
+            "target": "aidez-moi",
+            "english": "help me"
           }
         ]
       },
@@ -2230,6 +2234,11 @@
             "english": "please repeat"
           },
           {
+            "wordId": "fr-a1u8-w36",
+            "target": "comment dit-on",
+            "english": "how do you say"
+          },
+          {
             "wordId": "fr-a1u8-w35",
             "target": "qu'est-ce que c'est",
             "english": "what is this"
@@ -2238,11 +2247,6 @@
             "wordId": "fr-a1u8-w37",
             "target": "je cherche",
             "english": "I am looking for"
-          },
-          {
-            "wordId": "fr-a1u8-w38",
-            "target": "c'est tout",
-            "english": "that is all"
           },
           {
             "wordId": "fr-a1u8-w39",

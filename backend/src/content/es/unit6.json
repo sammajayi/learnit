@@ -2072,19 +2072,19 @@
       {
         "id": "es-a1-u6-cp-l5-s3",
         "type": "translate",
-        "prompt": "I go to bed at night",
+        "prompt": "I go to bed at 10",
         "answer": [
           "Me",
           "acuesto",
-          "por",
-          "la",
-          "noche"
+          "a",
+          "las",
+          "diez"
         ],
         "bank": [
-          "la",
-          "por",
+          "las",
+          "a",
           "acuesto",
-          "noche",
+          "diez",
           "Me",
           "levanto",
           "lavo"

@@ -10,7 +10,7 @@ export const FR_A1: UnitData[] = [
       S("Oui bien sûr", "Yes, of course", "non merci"), S("Non merci", "No, thank you", "oui rien"), S("Je ne comprends pas", "I don't understand", "sais oui")),
     T("My name is", "je m'appelle=my name is | comment vous appelez-vous=what is your name (polite) | enchanté=nice to meet you | moi=me | et toi=and you (informal) | voici=here is | madame=madam | monsieur=sir",
       S("Je m'appelle Léa", "My name is Léa", "suis toi"), S("Enchanté Léa", "Nice to meet you, Léa", "moi voici"), S("Comment vous appelez-vous", "What is your name?", "je ami")),
-    T("How are you", "comment allez-vous=how are you (polite) | ça va=how is it going | ça va bien=it is going well | très bien=very well | comme ci comme ça=so-so | mal=bad | et vous=and you (polite) | je vais bien=I am fine",
+    T("How are you", "comment allez-vous=how are you (polite) | ça va=how is it going | ça va bien=it is going well | très bien=very well | pas mal=not bad | mal=bad | et vous=and you (polite) | je vais bien=I am fine",
       S("Ça va bien", "It is going well", "mal très"), S("Comment allez-vous", "How are you?", "bien et"), S("Très bien et vous", "Very well, and you?", "mal va"))),
 
   U("Numbers, colours and days", "Count, name colours and talk about days.",
@@ -59,7 +59,7 @@ export const FR_A1: UnitData[] = [
     T("Where is it", "où=where | il y a=there is | la ville=city | le village=village | le pays=country | le centre-ville=city centre | la carte=map | c'est=it is",
       S("Où est la gare", "Where is the train station?", "ville carte"), S("Il y a un parc", "There is a park", "village pays"), S("La carte est ici", "The map is here", "où pays")),
     T("Question words", "qui=who | que=what | quand=when | pourquoi=why | comment=how | combien=how much | quel=which | d'où=where from",
-      S("Qui est-ce", "Who is it?", "quand que"), S("Combien ça coûte", "How much does it cost?", "quel pourquoi"), S("Quand part le train", "When does the train leave?", "qui comment"))),
+      S("Qui est-ce", "Who is it?", "quand que"), S("Combien coûte le café", "How much does the coffee cost?", "quel pourquoi"), S("Quand part le train", "When does the train leave?", "qui comment"))),
 
   U("Everyday life", "Talk about what you do, your home and your day.",
     T("Common verbs", "manger=to eat | boire=to drink | dormir=to sleep | aller=to go | venir=to come | faire=to do or make | voir=to see | parler=to speak",
@@ -71,7 +71,7 @@ export const FR_A1: UnitData[] = [
     T("Things I use", "le téléphone=phone | l'ordinateur=computer | le livre=book | le stylo=pen | le sac=bag | les clés=keys | la télévision=television | la musique=music",
       S("Où est mon téléphone", "Where is my phone?", "livre sac"), S("J'aime la musique", "I like music", "télévision clés"), S("Le livre est sur la table", "The book is on the table", "stylo chaise")),
     T("My day", "se réveiller=to wake up | se laver=to get washed | travailler=to work | étudier=to study | rentrer=to go home | cuisiner=to cook | se coucher=to go to bed | se reposer=to rest",
-      S("Je travaille le matin", "I work in the morning", "étudie cuisine"), S("Elle étudie le soir", "She studies in the evening", "rentre cuisine"), S("Je me couche la nuit", "I go to bed at night", "lève lave"))),
+      S("Je travaille le matin", "I work in the morning", "étudie cuisine"), S("Elle étudie le soir", "She studies in the evening", "rentre cuisine"), S("Je me couche à dix heures", "I go to bed at 10", "lève lave"))),
 
   U("Describing things", "Describe people, feelings and the weather.",
     T("Opposites", "grand=big | petit=small | bon=good | mauvais=bad | nouveau=new | vieux=old | chaud=hot | froid=cold",
@@ -87,7 +87,7 @@ export const FR_A1: UnitData[] = [
 
   U("Shopping and travel", "Shop, travel and ask for help.",
     T("Prices", "le prix=price | cher=expensive | pas cher=cheap | acheter=to buy | payer=to pay | l'argent=money | la carte=card | la monnaie=change (money)",
-      S("Combien ça coûte", "How much does it cost?", "cher prix"), S("C'est trop cher", "It is too expensive", "pas bon"), S("Je veux payer", "I want to pay", "acheter argent")),
+      S("Quel est le prix", "What is the price?", "cher monnaie"), S("C'est trop cher", "It is too expensive", "pas bon"), S("Je veux payer", "I want to pay", "acheter argent")),
     T("Clothes", "la chemise=shirt | le pantalon=trousers | la robe=dress | les chaussures=shoes | le chapeau=hat | le manteau=coat | la veste=jacket | les chaussettes=socks",
       S("J'aime cette robe", "I like this dress", "chemise veste"), S("Le manteau est noir", "The coat is black", "rouge chapeau"), S("Je voudrais des chaussures", "I would like some shoes", "chaussettes pantalon")),
     T("Hotel and travel", "l'hôtel=hotel | la réservation=booking | le passeport=passport | le billet=ticket | la valise=suitcase | le voyage=trip | arriver=to arrive | partir=to leave",
