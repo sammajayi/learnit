@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { Award, Check, Clock, Lock, Play } from "@/components/icons";
 import { cn } from "@/lib/cn";
+import { Star3D } from "./art/Objects";
 
 export type NodeState = "passed" | "next" | "locked" | "cooldown";
 
 /** One stop on the learning path. The ring around it has one segment per stop in the unit, filled as the learner gets through them. */
-export function PathNode({ href, state, done, total, size = 72, kind = "lesson", label }: { href?: string; state: NodeState; done: number; total: number; size?: number; kind?: "lesson" | "checkpoint"; label: string }) {
+export function PathNode({ href, state, gold = false, done, total, size = 72, kind = "lesson", label }: { href?: string; state: NodeState; /** Passed in hard mode: a star in place of the tick. */ gold?: boolean; done: number; total: number; size?: number; kind?: "lesson" | "checkpoint"; label: string }) {
   const stroke = Math.round(size * 0.095);
   const r = (size - stroke) / 2;
   const n = Math.max(1, total);
@@ -13,11 +14,12 @@ export function PathNode({ href, state, done, total, size = 72, kind = "lesson",
   const gap = n > 1 ? 0.16 : 0; // radians left between segments
   const seg = (2 * Math.PI) / n;
   const point = (a: number) => [size / 2 + r * Math.cos(a), size / 2 + r * Math.sin(a)];
-  const on = state === "next" ? "var(--coral-600)" : "var(--sage-600)";
+  const on = gold ? "#d9a516" : state === "next" ? "var(--coral-600)" : "var(--sage-600)";
   const Icon = state === "passed" ? Check : state === "next" ? (kind === "checkpoint" ? Award : Play) : state === "cooldown" ? Clock : kind === "checkpoint" ? Award : Lock;
   // The edge under the button is drawn inside it, so the button stays centred in its ring.
   const face =
-    state === "passed" ? "bg-sage-600 text-white shadow-[inset_0_-4px_0_var(--sage-700)]"
+    gold ? "bg-surface ring-1 ring-inset ring-line"
+    : state === "passed" ? "bg-sage-600 text-white shadow-[inset_0_-4px_0_var(--sage-700)]"
     : state === "next" ? "bg-coral-600 text-white shadow-[inset_0_-4px_0_var(--coral-700)]"
     : "bg-surface text-muted ring-1 ring-inset ring-line-strong";
   const inner = (
@@ -31,14 +33,14 @@ export function PathNode({ href, state, done, total, size = 72, kind = "lesson",
         })}
       </svg>
       <span className={cn("relative grid place-items-center rounded-full transition duration-200", face)} style={{ width: size - stroke * 2 - 10, height: size - stroke * 2 - 10 }}>
-        <Icon size={kind === "checkpoint" ? 26 : 22} strokeWidth={state === "passed" ? 3 : 2} className={state === "next" && kind === "lesson" ? "translate-x-px fill-current" : ""} aria-hidden />
+        {gold ? <Star3D size={40} /> : <Icon size={kind === "checkpoint" ? 26 : 22} strokeWidth={state === "passed" ? 3 : 2} className={state === "next" && kind === "lesson" ? "translate-x-px fill-current" : ""} aria-hidden />}
       </span>
     </span>
   );
   const open = state === "passed" || state === "next";
   if (!open || !href) return <span role="img" aria-label={`${label}, ${state === "cooldown" ? "try again later" : "locked"}`} className="block">{inner}</span>;
   return (
-    <Link href={href} aria-label={`${label}, ${state === "passed" ? "completed, replay" : "start"}`}
+    <Link href={href} aria-label={`${label}, ${state === "passed" ? gold ? "gold, replay" : "completed, replay" : "start"}`}
       className="block rounded-full transition duration-200 ease-soft hover:-translate-y-0.5 active:translate-y-0.5 active:scale-[0.97]">
       {inner}
     </Link>

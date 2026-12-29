@@ -5,7 +5,7 @@ import { cn } from "@/lib/cn";
 import { PathNode, type NodeState } from "./PathNode";
 import { Badge, ProgressRing } from "./ui";
 
-export type PathNodeData = { id: string; title: string; state: "passed" | "next" | "locked" };
+export type PathNodeData = { id: string; title: string; state: "passed" | "next" | "locked"; /** Passed in hard mode. */ gold?: boolean };
 export type PathUnit = { n: number; title: string; blurb: string; level: string; done: number; total: number; lessons: PathNodeData[]; checkpoint: { id: string; state: NodeState; cooldownUntil: string | null } };
 
 // A gentle S-curve, in pixels from the centre line, so the path winds like a trail.
@@ -53,7 +53,7 @@ export function LearnPath({ units, currentUnit, nextLessonId }: { units: PathUni
                         <span aria-hidden className="absolute -bottom-1 left-1/2 h-2 w-2 -translate-x-1/2 rotate-45 bg-surface ring-1 ring-line [clip-path:polygon(100%_0,100%_100%,0_100%)]" />
                       </div>
                     )}
-                    <PathNode href={`/learn/${l.id}`} state={l.state} done={u.done} total={u.total} label={l.title} />
+                    <PathNode href={`/learn/${l.id}`} state={l.state} gold={l.gold} done={u.done} total={u.total} label={l.title} />
                     <span className="pointer-events-none absolute left-[calc(100%+14px)] top-1/2 hidden w-40 -translate-y-1/2 text-sm font-medium text-ink-2 sm:block">
                       {l.state !== "locked" && l.title}
                     </span>

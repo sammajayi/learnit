@@ -41,6 +41,7 @@ model User {
   avatar          Avatar?
   pushSubscriptions PushSubscription[]
   chatConversations ChatConversation[]
+  hardLessons     HardLesson[]
 
   @@map("users")
 }
@@ -72,6 +73,21 @@ model LessonAttempt {
 
   @@index([userId, localDate])
   @@map("lesson_attempts")
+}
+
+/// Hard mode, unlocked for one lesson with one G$ payment (its CreditEntry has reason "shop-hard"). Kept apart from LessonAttempt, so it never counts
+/// towards points, contests, streaks or rewards.
+model HardLesson {
+  id        String    @id @default(cuid())
+  userId    String
+  lessonId  String
+  bestScore Float     @default(0)
+  passedAt  DateTime? // the first pass, which turns the lesson gold
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id])
+
+  @@unique([userId, lessonId])
+  @@map("hard_lessons")
 }
 
 model StreakDay {
@@ -318,7 +334,7 @@ model CreditEntry {
   id        String   @id @default(cuid())
   root      String
   delta     Int      // + bought, trial or refund; - spent
-  reason    String   // trial | purchase | message | refund | shop-lives | shop-freeze (shop sales have delta 0)
+  reason    String   // trial | purchase | message | refund | shop-lives | shop-freeze | shop-hard (shop sales have delta 0)
   ref       String   @unique
   amount    String?  // purchase only: G$ wei that reached the treasury
   wallet    String?  // purchase only: the wallet that paid

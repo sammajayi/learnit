@@ -13,13 +13,14 @@ import { Coin3D, Flame3D } from "./art/Objects";
 import { Illustration } from "./Illustration";
 import { sceneFor } from "@/lib/scenes";
 import { ApiError, useApi } from "@/lib/useApi";
-import { REGEN_MS } from "@learnit/backend/livesLogic";
+import { MAX_LIVES, REGEN_MS } from "@learnit/backend/livesLogic";
 import { Hearts, fmtWait, useSecondsUntil, type LivesInfo } from "./Lives";
 import type { PublicExercise } from "@learnit/backend/lessons";
 import { fmtGD } from "@learnit/backend/format";
 import { LessonSkeleton } from "./Skeletons";
 import { ReminderPrompt } from "./ReminderPrompt";
 import { StakeAfterLesson } from "./StakePrompt";
+import { HardOffer } from "./HardOffer";
 import { useMe } from "@/lib/useMe";
 import { GoalReminder } from "./GoalReminder";
 import { GoalPrompt } from "./GoalPrompt";
@@ -137,17 +138,28 @@ export function LessonPlayer({ id, onDone }: { id: string; onDone?: (r: Result) 
     }
   }, [api, qc, data, base, onDone]);
 
-  const next = useCallback(() => {
-    if (!data) return;
-    setFb(null); setCur(null);
-    if (livesOn && livesInfo && livesInfo.lives <= 0) { setGate(livesInfo); return; }
+  /** To the next question, or the missed ones again, or the end. */
+  const advance = useCallback(() => {
     if (pos + 1 < queue.length) return setPos(pos + 1);
     // End of round: retry the exercises that were missed until all are right.
     const again = missed.current;
     missed.current = [];
     if (again.length) { setQueue(again); setPos(0); setRound((n) => n + 1); return; }
     void submit(firstRef.current);
-  }, [data, pos, queue, submit, livesOn, livesInfo]);
+  }, [pos, queue, submit]);
+
+  const next = useCallback(() => {
+    if (!data) return;
+    setFb(null); setCur(null);
+    if (livesOn && livesInfo && livesInfo.lives <= 0) { setGate(livesInfo); return; }
+    advance();
+  }, [data, livesOn, livesInfo, advance]);
+
+  /** Lives were refilled from the screen that stopped this lesson: go on to the next question with every answer kept. */
+  const resume = useCallback(() => {
+    setLivesInfo((p) => ({ max: p?.max ?? MAX_LIVES, lives: p?.max ?? MAX_LIVES, nextAt: null }));
+    setGate(null); advance();
+  }, [advance]);
 
   /** Match pairs are checked on the device, so finishing one needs no Check button and no network call. */
   const matchDone = useCallback((answer: Pair[], mistake: boolean) => {
@@ -192,7 +204,10 @@ export function LessonPlayer({ id, onDone }: { id: string; onDone?: (r: Result) 
     if (ex?.type === "mc" && ex.speak && data) speak(ex.speak, data.speechLang); else playCorrect();
   };
 
-  if (gate) return <OutOfLives info={gate} onReady={reset} />;
+  // `data` means the lesson had started, so there is a place to keep. With no lives at the door there is not.
+  if (gate) return <OutOfLives info={gate} onReady={reset} onRefilled={data ? resume : reset}
+    place={data ? (round === 1 && pos + 1 < queue.length ? `Carry on from question ${pos + 2}` : "Carry on where you stopped") : null}
+    bar={data && <LessonTopBar title={data.title} done={Math.min(data.exercises.length, Object.keys(first).length)} total={data.exercises.length} combo={0} lives={gate} sound={sound} onSound={sound ? soundOff : soundOn} />} />;
   if (needVerify) return (
     <main className="mx-auto grid min-h-[100dvh] max-w-md content-center gap-4 px-5 py-8">
       <Notice tone="info" title="Verify to keep learning">You have used your free lessons. A quick face check proves you are one real person. Lessons, and the G$ you have already earned, open as soon as it is done.</Notice>
@@ -516,6 +531,7 @@ function Results({ r, id }: { r: Result; id: string }) {
   const reduce = !!useReducedMotion();
   const { data: me } = useMe();
   const [voucher, setVoucher] = useState<{ amount: string } | null>(null);
+  const [asked, setAsked] = useState(false); // the stake popup came up, so nothing else is offered this time
   const [locked, setLocked] = useState<{ amount: string } | null>(null); // earned during the free lessons, claimable once they verify
   const [pending, setPending] = useState(r.voucherPending);
   const [review, setReview] = useState(r.reviewPending);
@@ -572,7 +588,7 @@ function Results({ r, id }: { r: Result; id: string }) {
           style={{ background: `radial-gradient(120% 60% at 50% 26%, ${GLOW[k]} 0%, rgb(248 246 241 / 0) 62%)` }} />
       ))}
       {r.passed && !reduce && <Confetti />}
-      {r.passed && <StakeAfterLesson ready={actions && !pending} />}
+      {r.passed && <StakeAfterLesson ready={actions && !pending} onShow={() => setAsked(true)} />}
       <main className="relative mx-auto flex min-h-[100dvh] max-w-lg flex-col px-5 pb-8 pt-10">
         <h1 className="sr-only">{title}</h1>
         <p role="status" aria-live="polite" className="sr-only">{summary}</p>
@@ -614,7 +630,7 @@ function Results({ r, id }: { r: Result; id: string }) {
           </AnimatePresence>
         </div>
         {actions && (
-          <motion.div className="grid gap-3" initial={reduce ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, ease: EASE }}>
+          <motion.div className="grid gap-3 [&:has([data-ask]_section)_[data-hard]]:hidden" initial={reduce ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, ease: EASE }}>
             {pending && <div className="flex items-center justify-center gap-2 rounded-input bg-sunken px-4 py-3 text-sm text-muted"><span className="h-2 w-2 animate-pulse rounded-full bg-sage-500" /> Working out your reward…</div>}
             {voucher && (
               <ButtonLink href="/earn" variant="subtle" size="lg" block className="justify-between px-5">
@@ -629,10 +645,12 @@ function Results({ r, id }: { r: Result; id: string }) {
                 <ButtonLink href="/home" size="md" block className="mt-3">Verify to earn</ButtonLink>
               </section>
             )}
-            {r.passed && <GoalPrompt />}
+            {r.passed && <div data-ask className="contents"><GoalPrompt /></div>}
             {!r.passed && <GoalReminder />}
-            {r.passed && <ReminderPrompt />}
+            {r.passed && <div data-ask className="contents"><ReminderPrompt /></div>}
             {r.passed && !pending && !voucher && review && <Notice tone="info">Your reward is being reviewed. It will show up in Rewards once that clears.</Notice>}
+            {/* One ask at a time: hidden while a goal or reminder card is up, or once the stake popup has shown. */}
+            {r.passed && !isCheckpoint(id) && !pending && !asked && <div data-hard className="mb-1"><HardOffer id={id} /></div>}
             <ButtonLink href="/learn" size="lg" block variant={voucher ? "secondary" : "primary"} iconRight={ArrowRight}>{r.passed ? "Continue" : "Back to your path"}</ButtonLink>
           </motion.div>
         )}
@@ -722,7 +740,10 @@ function Intro({ words, tip, scene, lang, title, lives, onStart }: { scene?: str
 }
 
 /** Shown when the last life goes, or when a lesson is opened with none. Lessons wait until the next one is back. */
-function OutOfLives({ info, onReady }: { info: LivesInfo; onReady: () => void }) {
+function OutOfLives({ info, onReady, onRefilled, place, bar }: {
+  info: LivesInfo; /** Waited for a life: the lesson starts again. */ onReady: () => void; /** Bought lives: the lesson carries on. */ onRefilled: () => void;
+  /** Where a refill carries on from, when a lesson was under way. */ place: string | null; bar: React.ReactNode;
+}) {
   const reduce = useReducedMotion();
   const left = useSecondsUntil(info.nextAt);
   const ready = left <= 0;
@@ -733,16 +754,23 @@ function OutOfLives({ info, onReady }: { info: LivesInfo; onReady: () => void })
   const buy = async () => {
     if (!refill) return;
     if (shop.cannotPay(refill)) { setShort(true); return; }
-    if (await shop.buy(refill)) onReady();
+    await shop.buy(refill);
   };
+  // However the lives arrived: bought just now, or a payment from a moment ago that has gone through.
+  const refilled = useRef(onRefilled);
+  refilled.current = onRefilled;
+  useEffect(() => { if (shop.done === "lives") refilled.current(); }, [shop.done]);
+  const keep = !!place && !!refill && !ready;
   return (
-    <main className="mx-auto flex min-h-[100dvh] max-w-lg flex-col px-5 pb-8 pt-12">
+    <div className="flex min-h-[100dvh] flex-col">
+    {bar}
+    <main className="mx-auto flex w-full max-w-lg flex-1 flex-col px-5 pb-8 pt-12">
       <motion.div initial={reduce ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }} className="flex flex-1 flex-col">
         <div className="my-auto pb-10 text-center">
           <Heart3D size={112} className="mx-auto" />
-          <h1 className="mt-6 text-balance font-display text-[32px] font-semibold leading-tight tracking-[-0.02em] text-ink">{ready ? "A life is back" : "You are out of lives"}</h1>
+          <h1 className="mt-6 text-balance font-display text-[32px] font-semibold leading-tight tracking-[-0.02em] text-ink">{ready ? "A life is back" : keep ? place : "You are out of lives"}</h1>
           <p className="mx-auto mt-3 max-w-[32ch] text-pretty text-base leading-relaxed text-ink-2">
-            {ready ? "Start the lesson again when you are ready." : <>{refill ? "Refill now to keep going, or wait. " : ""}Your next life is back in <span className="tabular font-semibold text-ink">{fmtWait(left)}</span>.</>}
+            {ready ? "Start the lesson again when you are ready." : keep ? <>You are out of lives. Refill now and keep your place, or wait <span className="tabular font-semibold text-ink">{fmtWait(left)}</span> for a life and start the lesson again.</> : <>{refill ? "Refill now to keep going, or wait. " : ""}Your next life is back in <span className="tabular font-semibold text-ink">{fmtWait(left)}</span>.</>}
           </p>
         </div>
         <div className="grid gap-4">
@@ -757,5 +785,6 @@ function OutOfLives({ info, onReady }: { info: LivesInfo; onReady: () => void })
       </motion.div>
       {refill && <ShortSheet open={short} onClose={() => setShort(false)} item={refill} gd={gd} />}
     </main>
+    </div>
   );
 }

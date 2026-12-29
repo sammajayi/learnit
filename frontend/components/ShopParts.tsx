@@ -5,7 +5,7 @@ import { fmtGD } from "@learnit/backend/format";
 import { useApi } from "@/lib/useApi";
 import { useMe } from "@/lib/useMe";
 import { BOUGHT, type Shop, type ShopItem } from "@/lib/useShop";
-import { Heart3D, Ice3D } from "./art/Objects";
+import { Heart3D, Ice3D, Star3D } from "./art/Objects";
 import { Button, ButtonLink, Notice } from "./ui";
 import { Sheet } from "./ui/Sheet";
 
@@ -33,9 +33,9 @@ export function ShortSheet({ open, onClose, item, gd }: { open: boolean; onClose
   return (
     <Sheet open={open} onClose={onClose} title={`You need ${missing} G$ more`}>
       <div className="text-center">
-        {item.id === "lives" ? <Heart3D size={88} className="mx-auto" /> : <Ice3D size={88} className="mx-auto" />}
+        {item.id === "lives" ? <Heart3D size={88} className="mx-auto" /> : item.id === "hard" ? <Star3D size={88} className="mx-auto" /> : <Ice3D size={88} className="mx-auto" />}
         <p className="mx-auto mt-4 max-w-[32ch] text-pretty text-base leading-relaxed text-ink-2">
-          {item.id === "lives" ? "A refill" : "A freeze"} costs {item.priceG} G$ and you have {fmtGD(have, 0)} G$.{canClaim ? " Your free daily G$ is ready to claim." : ""}
+          {item.id === "lives" ? "A refill" : item.id === "hard" ? "Hard mode" : "A freeze"} costs {item.priceG} G$ and you have {fmtGD(have, 0)} G$.{canClaim ? " Your free daily G$ is ready to claim." : ""}
         </p>
         <ButtonLink href="/earn" size="lg" block className="mt-6">{canClaim ? "Claim today's G$" : "See your rewards"}</ButtonLink>
       </div>

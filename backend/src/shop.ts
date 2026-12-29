@@ -8,6 +8,8 @@ import { listCohortIds } from "./cohorts";
 import { db } from "./db";
 import { publicClient } from "./identity";
 import { getLives, MAX_LIVES } from "./lives";
+import { hasPassed } from "./hard";
+import { HARD_PRICE_G } from "./hardRules";
 import { blockedFor, SHOP_IDS, SHOP_ITEMS, type ShopItemId } from "./shopRules";
 import { FREEZE_CAP } from "./streak";
 
@@ -60,17 +62,22 @@ export async function shopFor(user: User) {
  * never used up without the item arriving. The transaction hash shares its unique key with credit packs, so one payment buys one thing.
  * When the item cannot be given yet (2 freezes held, or a challenge running) nothing is recorded, and the same payment works later.
  */
-export async function buyItem(user: User, id: ShopItemId, hash: `0x${string}`) {
+export async function buyItem(user: User, id: ShopItemId | "hard", hash: `0x${string}`, lessonId?: string) {
   const wallet = getAddress(user.wallet);
   const ref = `tx:${hash.toLowerCase()}`;
   if (await db.creditEntry.findUnique({ where: { ref } })) return { already: true };
   const paid = await paidToTreasury(wallet, hash);
-  if (paid < parseUnits(SHOP_ITEMS[id].priceG, 18)) throw new PurchaseError("That payment is less than the price. Contact us and we will sort it out.", 400);
+  if (paid < parseUnits(id === "hard" ? HARD_PRICE_G : SHOP_ITEMS[id].priceG, 18)) throw new PurchaseError("That payment is less than the price. Contact us and we will sort it out.", 400);
   if (id === "freeze" && (await inChallenge(wallet))) throw new PurchaseError("You have G$ staked. Your payment is kept, and the freeze can be added once your stake ends.", 409);
+  if (id === "hard") {
+    if (!lessonId || !(await hasPassed(user.id, lessonId))) throw new PurchaseError("Finish this lesson first. Your payment is kept, and hard mode can be unlocked once you have.", 409);
+    if (await db.hardLesson.findUnique({ where: { userId_lessonId: { userId: user.id, lessonId } } })) throw new PurchaseError("Hard mode was already unlocked for this lesson. Contact us and we will sort out the extra payment.", 400);
+  }
   try {
     await db.$transaction(async (tx) => {
       await tx.creditEntry.create({ data: { root: (user.whitelistedRoot ?? wallet).toLowerCase(), delta: 0, reason: `shop-${id}`, ref, amount: paid.toString(), wallet } });
       if (id === "lives") await tx.user.update({ where: { id: user.id }, data: { lives: MAX_LIVES, livesAt: null } });
+      else if (id === "hard") await tx.hardLesson.create({ data: { userId: user.id, lessonId: lessonId! } });
       else {
         const r = await tx.user.updateMany({ where: { id: user.id, streakFreezes: { lt: FREEZE_CAP } }, data: { streakFreezes: { increment: 1 } } });
         if (!r.count) throw new PurchaseError(`You already hold ${FREEZE_CAP} freezes. Your payment is kept, and this one can be added once you have used one.`, 409);
@@ -78,7 +85,11 @@ export async function buyItem(user: User, id: ShopItemId, hash: `0x${string}`) {
     });
     return { already: false };
   } catch (e) {
-    if (e instanceof Prisma.PrismaClientKnownRequestError && e.code === "P2002") return { already: true };
+    if (e instanceof Prisma.PrismaClientKnownRequestError && e.code === "P2002") {
+      // Usually the same payment sent twice. For hard mode it can also be a second payment for a lesson unlocked a moment ago, and that one was not used.
+      if (id === "hard" && !(await db.creditEntry.findUnique({ where: { ref } }))) throw new PurchaseError("Hard mode was already unlocked for this lesson. Contact us and we will sort out the extra payment.", 400);
+      return { already: true };
+    }
     throw e;
   }
 }
