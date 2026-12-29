@@ -1,0 +1,2335 @@
+{
+  "lang": "es",
+  "unit": 12,
+  "level": "A2",
+  "title": "Health and the body",
+  "blurb": "Say what hurts, visit a pharmacy and understand a doctor's advice.",
+  "speechLang": "es-ES",
+  "lessons": [
+    {
+      "id": "es-a2-u12-l1",
+      "title": "What hurts, part 1",
+      "theme": "what hurts",
+      "exercises": [
+        {
+          "id": "es-a2u12-w1-te",
+          "type": "mc",
+          "prompt": "What does \"me duele la cabeza\" mean?",
+          "speak": "me duele la cabeza",
+          "options": [
+            "my head hurts",
+            "my feet hurt",
+            "my back hurts",
+            "the leg"
+          ],
+          "answer": 0,
+          "wordId": "es-a2u12-w1"
+        },
+        {
+          "id": "es-a2u12-w2-et",
+          "type": "mc",
+          "prompt": "How do you say \"my stomach hurts\"?",
+          "options": [
+            "me duele el estómago",
+            "me duele la cabeza",
+            "la pierna",
+            "me duelen los pies"
+          ],
+          "answer": 0,
+          "wordId": "es-a2u12-w2"
+        },
+        {
+          "id": "es-a2-u12-l1-m",
+          "type": "match",
+          "prompt": "Match each pair",
+          "pairs": [
+            {
+              "wordId": "es-a2u12-w1",
+              "target": "me duele la cabeza",
+              "english": "my head hurts"
+            },
+            {
+              "wordId": "es-a2u12-w2",
+              "target": "me duele el estómago",
+              "english": "my stomach hurts"
+            },
+            {
+              "wordId": "es-a2u12-w3",
+              "target": "me duele la espalda",
+              "english": "my back hurts"
+            },
+            {
+              "wordId": "es-a2u12-w4",
+              "target": "me duelen los pies",
+              "english": "my feet hurt"
+            }
+          ]
+        },
+        {
+          "id": "es-a2u12-w3-te",
+          "type": "mc",
+          "prompt": "What does \"me duele la espalda\" mean?",
+          "speak": "me duele la espalda",
+          "options": [
+            "the leg",
+            "my back hurts",
+            "the ear",
+            "my head hurts"
+          ],
+          "answer": 1,
+          "wordId": "es-a2u12-w3"
+        },
+        {
+          "id": "es-a2u12-w4-et",
+          "type": "mc",
+          "prompt": "How do you say \"my feet hurt\"?",
+          "options": [
+            "me duele el estómago",
+            "el dolor",
+            "el oído",
+            "me duelen los pies"
+          ],
+          "answer": 3,
+          "wordId": "es-a2u12-w4"
+        },
+        {
+          "id": "es-a2-u12-l1-s",
+          "type": "translate",
+          "prompt": "Today my eyes hurt",
+          "answer": [
+            "Hoy",
+            "me",
+            "duelen",
+            "los",
+            "ojos"
+          ],
+          "bank": [
+            "Hoy",
+            "las",
+            "me",
+            "los",
+            "duelen",
+            "ojos",
+            "duele"
+          ],
+          "wordIds": []
+        }
+      ],
+      "intro": [
+        {
+          "target": "me duele la cabeza",
+          "english": "my head hurts"
+        },
+        {
+          "target": "me duele el estómago",
+          "english": "my stomach hurts"
+        },
+        {
+          "target": "me duele la espalda",
+          "english": "my back hurts"
+        },
+        {
+          "target": "me duelen los pies",
+          "english": "my feet hurt"
+        }
+      ],
+      "tip": {
+        "title": "Saying what hurts",
+        "body": "Use me duele for one thing and me duelen for more than one: me duele la cabeza, me duelen los pies. Spanish uses el or la here, not my. To ask a friend, say ¿Te duele?"
+      }
+    },
+    {
+      "id": "es-a2-u12-l2",
+      "title": "What hurts, part 2",
+      "theme": "what hurts",
+      "exercises": [
+        {
+          "id": "es-a2u12-w5-te",
+          "type": "mc",
+          "prompt": "What does \"la garganta\" mean?",
+          "speak": "la garganta",
+          "options": [
+            "my back hurts",
+            "my feet hurt",
+            "the throat",
+            "the leg"
+          ],
+          "answer": 2,
+          "wordId": "es-a2u12-w5"
+        },
+        {
+          "id": "es-a2u12-w6-et",
+          "type": "mc",
+          "prompt": "How do you say \"the leg\"?",
+          "options": [
+            "me duelen los pies",
+            "la garganta",
+            "me duele el estómago",
+            "la pierna"
+          ],
+          "answer": 3,
+          "wordId": "es-a2u12-w6"
+        },
+        {
+          "id": "es-a2-u12-l2-m",
+          "type": "match",
+          "prompt": "Match each pair",
+          "pairs": [
+            {
+              "wordId": "es-a2u12-w5",
+              "target": "la garganta",
+              "english": "the throat"
+            },
+            {
+              "wordId": "es-a2u12-w6",
+              "target": "la pierna",
+              "english": "the leg"
+            },
+            {
+              "wordId": "es-a2u12-w7",
+              "target": "el oído",
+              "english": "the ear"
+            },
+            {
+              "wordId": "es-a2u12-w8",
+              "target": "el dolor",
+              "english": "the pain"
+            }
+          ]
+        },
+        {
+          "id": "es-a2u12-w7-te",
+          "type": "mc",
+          "prompt": "What does \"el oído\" mean?",
+          "speak": "el oído",
+          "options": [
+            "my back hurts",
+            "my stomach hurts",
+            "my head hurts",
+            "the ear"
+          ],
+          "answer": 3,
+          "wordId": "es-a2u12-w7"
+        },
+        {
+          "id": "es-a2u12-w8-et",
+          "type": "mc",
+          "prompt": "How do you say \"the pain\"?",
+          "options": [
+            "el dolor",
+            "la pierna",
+            "me duelen los pies",
+            "me duele la cabeza"
+          ],
+          "answer": 0,
+          "wordId": "es-a2u12-w8"
+        },
+        {
+          "id": "es-a2-u12-l2-s",
+          "type": "translate",
+          "prompt": "My throat hurts",
+          "answer": [
+            "Me",
+            "duele",
+            "la",
+            "garganta"
+          ],
+          "bank": [
+            "garganta",
+            "la",
+            "duelen",
+            "duele",
+            "el",
+            "Me"
+          ],
+          "wordIds": []
+        }
+      ],
+      "intro": [
+        {
+          "target": "la garganta",
+          "english": "the throat"
+        },
+        {
+          "target": "la pierna",
+          "english": "the leg"
+        },
+        {
+          "target": "el oído",
+          "english": "the ear"
+        },
+        {
+          "target": "el dolor",
+          "english": "the pain"
+        }
+      ]
+    },
+    {
+      "id": "es-a2-u12-l3",
+      "title": "Symptoms, part 1",
+      "theme": "symptoms",
+      "exercises": [
+        {
+          "id": "es-a2u12-w9-te",
+          "type": "mc",
+          "prompt": "What does \"tengo fiebre\" mean?",
+          "speak": "tengo fiebre",
+          "options": [
+            "I am allergic",
+            "I have a cold",
+            "I have a fever",
+            "I have the flu"
+          ],
+          "answer": 2,
+          "wordId": "es-a2u12-w9"
+        },
+        {
+          "id": "es-a2u12-w10-et",
+          "type": "mc",
+          "prompt": "How do you say \"I have a cough\"?",
+          "options": [
+            "me siento mejor",
+            "tengo gripe",
+            "tengo tos",
+            "tengo un resfriado"
+          ],
+          "answer": 2,
+          "wordId": "es-a2u12-w10"
+        },
+        {
+          "id": "es-a2-u12-l3-m",
+          "type": "match",
+          "prompt": "Match each pair",
+          "pairs": [
+            {
+              "wordId": "es-a2u12-w9",
+              "target": "tengo fiebre",
+              "english": "I have a fever"
+            },
+            {
+              "wordId": "es-a2u12-w10",
+              "target": "tengo tos",
+              "english": "I have a cough"
+            },
+            {
+              "wordId": "es-a2u12-w11",
+              "target": "tengo un resfriado",
+              "english": "I have a cold"
+            },
+            {
+              "wordId": "es-a2u12-w12",
+              "target": "tengo gripe",
+              "english": "I have the flu"
+            }
+          ]
+        },
+        {
+          "id": "es-a2u12-w11-te",
+          "type": "mc",
+          "prompt": "What does \"tengo un resfriado\" mean?",
+          "speak": "tengo un resfriado",
+          "options": [
+            "I have a cold",
+            "I feel unwell",
+            "I have a fever",
+            "I am allergic"
+          ],
+          "answer": 0,
+          "wordId": "es-a2u12-w11"
+        },
+        {
+          "id": "es-a2u12-w12-et",
+          "type": "mc",
+          "prompt": "How do you say \"I have the flu\"?",
+          "options": [
+            "me siento mal",
+            "tengo gripe",
+            "soy alérgico",
+            "tengo un resfriado"
+          ],
+          "answer": 1,
+          "wordId": "es-a2u12-w12"
+        },
+        {
+          "id": "es-a2-u12-l3-s",
+          "type": "translate",
+          "prompt": "Today I feel better",
+          "answer": [
+            "Hoy",
+            "me",
+            "siento",
+            "mejor"
+          ],
+          "bank": [
+            "mal",
+            "sientes",
+            "me",
+            "Hoy",
+            "siento",
+            "mejor"
+          ],
+          "wordIds": []
+        }
+      ],
+      "intro": [
+        {
+          "target": "tengo fiebre",
+          "english": "I have a fever"
+        },
+        {
+          "target": "tengo tos",
+          "english": "I have a cough"
+        },
+        {
+          "target": "tengo un resfriado",
+          "english": "I have a cold"
+        },
+        {
+          "target": "tengo gripe",
+          "english": "I have the flu"
+        }
+      ],
+      "tip": {
+        "title": "How long",
+        "body": "Use desde hace plus a length of time for something still going on. Tengo tos desde hace dos días means I have had a cough for 2 days. For a starting point, use desde: desde ayer."
+      }
+    },
+    {
+      "id": "es-a2-u12-l4",
+      "title": "Symptoms, part 2",
+      "theme": "symptoms",
+      "exercises": [
+        {
+          "id": "es-a2u12-w13-te",
+          "type": "mc",
+          "prompt": "What does \"me siento mal\" mean?",
+          "speak": "me siento mal",
+          "options": [
+            "pregnant",
+            "I feel unwell",
+            "I have a fever",
+            "I have the flu"
+          ],
+          "answer": 1,
+          "wordId": "es-a2u12-w13"
+        },
+        {
+          "id": "es-a2u12-w14-et",
+          "type": "mc",
+          "prompt": "How do you say \"I feel better\"?",
+          "options": [
+            "me siento mejor",
+            "tengo tos",
+            "tengo gripe",
+            "me siento mal"
+          ],
+          "answer": 0,
+          "wordId": "es-a2u12-w14"
+        },
+        {
+          "id": "es-a2-u12-l4-m",
+          "type": "match",
+          "prompt": "Match each pair",
+          "pairs": [
+            {
+              "wordId": "es-a2u12-w13",
+              "target": "me siento mal",
+              "english": "I feel unwell"
+            },
+            {
+              "wordId": "es-a2u12-w14",
+              "target": "me siento mejor",
+              "english": "I feel better"
+            },
+            {
+              "wordId": "es-a2u12-w15",
+              "target": "soy alérgico",
+              "english": "I am allergic"
+            },
+            {
+              "wordId": "es-a2u12-w16",
+              "target": "embarazada",
+              "english": "pregnant"
+            }
+          ]
+        },
+        {
+          "id": "es-a2u12-w15-te",
+          "type": "mc",
+          "prompt": "What does \"soy alérgico\" mean?",
+          "speak": "soy alérgico",
+          "options": [
+            "I have the flu",
+            "pregnant",
+            "I am allergic",
+            "I have a fever"
+          ],
+          "answer": 2,
+          "wordId": "es-a2u12-w15"
+        },
+        {
+          "id": "es-a2u12-w16-et",
+          "type": "mc",
+          "prompt": "How do you say \"pregnant\"?",
+          "options": [
+            "me siento mal",
+            "soy alérgico",
+            "embarazada",
+            "tengo tos"
+          ],
+          "answer": 2,
+          "wordId": "es-a2u12-w16"
+        },
+        {
+          "id": "es-a2-u12-l4-s",
+          "type": "translate",
+          "prompt": "I have a fever and I feel unwell",
+          "answer": [
+            "Tengo",
+            "fiebre",
+            "y",
+            "me",
+            "siento",
+            "mal"
+          ],
+          "bank": [
+            "me",
+            "Tengo",
+            "y",
+            "mejor",
+            "fiebre",
+            "siento",
+            "siente",
+            "mal"
+          ],
+          "wordIds": []
+        }
+      ],
+      "intro": [
+        {
+          "target": "me siento mal",
+          "english": "I feel unwell"
+        },
+        {
+          "target": "me siento mejor",
+          "english": "I feel better"
+        },
+        {
+          "target": "soy alérgico",
+          "english": "I am allergic (said by a man)"
+        },
+        {
+          "target": "embarazada",
+          "english": "pregnant"
+        }
+      ]
+    },
+    {
+      "id": "es-a2-u12-l5",
+      "title": "Must and should, part 1",
+      "theme": "must and should",
+      "exercises": [
+        {
+          "id": "es-a2u12-w17-te",
+          "type": "mc",
+          "prompt": "What does \"tengo que\" mean?",
+          "speak": "tengo que",
+          "options": [
+            "he or she has to",
+            "it is necessary to",
+            "they have to",
+            "I have to"
+          ],
+          "answer": 3,
+          "wordId": "es-a2u12-w17"
+        },
+        {
+          "id": "es-a2u12-w18-et",
+          "type": "mc",
+          "prompt": "How do you say \"you have to\" to a friend?",
+          "options": [
+            "tienes que",
+            "deberías",
+            "tengo que",
+            "tiene que"
+          ],
+          "answer": 0,
+          "wordId": "es-a2u12-w18"
+        },
+        {
+          "id": "es-a2-u12-l5-m",
+          "type": "match",
+          "prompt": "Match each pair",
+          "pairs": [
+            {
+              "wordId": "es-a2u12-w17",
+              "target": "tengo que",
+              "english": "I have to"
+            },
+            {
+              "wordId": "es-a2u12-w18",
+              "target": "tienes que",
+              "english": "you have to"
+            },
+            {
+              "wordId": "es-a2u12-w19",
+              "target": "tiene que",
+              "english": "he or she has to"
+            },
+            {
+              "wordId": "es-a2u12-w20",
+              "target": "tenemos que",
+              "english": "we have to"
+            }
+          ]
+        },
+        {
+          "id": "es-a2u12-w19-te",
+          "type": "mc",
+          "prompt": "What does \"tiene que\" mean?",
+          "speak": "tiene que",
+          "options": [
+            "you have to",
+            "he or she has to",
+            "I must",
+            "we have to"
+          ],
+          "answer": 1,
+          "wordId": "es-a2u12-w19"
+        },
+        {
+          "id": "es-a2u12-w20-et",
+          "type": "mc",
+          "prompt": "How do you say \"we have to\"?",
+          "options": [
+            "debo",
+            "deberías",
+            "tenemos que",
+            "tengo que"
+          ],
+          "answer": 2,
+          "wordId": "es-a2u12-w20"
+        },
+        {
+          "id": "es-a2-u12-l5-s",
+          "type": "translate",
+          "prompt": "You have to drink a lot of water",
+          "answer": [
+            "Tienes",
+            "que",
+            "beber",
+            "mucha",
+            "agua"
+          ],
+          "bank": [
+            "Tienes",
+            "que",
+            "tengo",
+            "mucha",
+            "bebes",
+            "beber",
+            "agua"
+          ],
+          "wordIds": []
+        }
+      ],
+      "intro": [
+        {
+          "target": "tengo que",
+          "english": "I have to"
+        },
+        {
+          "target": "tienes que",
+          "english": "you have to (informal)"
+        },
+        {
+          "target": "tiene que",
+          "english": "he or she has to"
+        },
+        {
+          "target": "tenemos que",
+          "english": "we have to"
+        }
+      ],
+      "tip": {
+        "title": "Tener que plus a verb",
+        "body": "Tener que means to have to. The form of tener changes with the person, but the next verb does not: tengo que dormir, tenemos que dormir. Deberías is softer and means you should. Hay que works for everyone."
+      }
+    },
+    {
+      "id": "es-a2-u12-l6",
+      "title": "Must and should, part 2",
+      "theme": "must and should",
+      "exercises": [
+        {
+          "id": "es-a2u12-w21-te",
+          "type": "mc",
+          "prompt": "What does \"tienen que\" mean?",
+          "speak": "tienen que",
+          "options": [
+            "he or she has to",
+            "you should",
+            "they have to",
+            "I must"
+          ],
+          "answer": 2,
+          "wordId": "es-a2u12-w21"
+        },
+        {
+          "id": "es-a2u12-w22-et",
+          "type": "mc",
+          "prompt": "How do you say \"I must\"?",
+          "options": [
+            "tenemos que",
+            "hay que",
+            "tienes que",
+            "debo"
+          ],
+          "answer": 3,
+          "wordId": "es-a2u12-w22"
+        },
+        {
+          "id": "es-a2-u12-l6-m",
+          "type": "match",
+          "prompt": "Match each pair",
+          "pairs": [
+            {
+              "wordId": "es-a2u12-w21",
+              "target": "tienen que",
+              "english": "they have to"
+            },
+            {
+              "wordId": "es-a2u12-w22",
+              "target": "debo",
+              "english": "I must"
+            },
+            {
+              "wordId": "es-a2u12-w23",
+              "target": "hay que",
+              "english": "it is necessary to"
+            },
+            {
+              "wordId": "es-a2u12-w24",
+              "target": "deberías",
+              "english": "you should"
+            }
+          ]
+        },
+        {
+          "id": "es-a2u12-w23-te",
+          "type": "mc",
+          "prompt": "What does \"hay que\" mean?",
+          "speak": "hay que",
+          "options": [
+            "it is necessary to",
+            "I have to",
+            "we have to",
+            "you should"
+          ],
+          "answer": 0,
+          "wordId": "es-a2u12-w23"
+        },
+        {
+          "id": "es-a2u12-w24-et",
+          "type": "mc",
+          "prompt": "How do you say \"you should\" to a friend?",
+          "options": [
+            "tienes que",
+            "tenemos que",
+            "tienen que",
+            "deberías"
+          ],
+          "answer": 3,
+          "wordId": "es-a2u12-w24"
+        },
+        {
+          "id": "es-a2-u12-l6-s",
+          "type": "translate",
+          "prompt": "You should rest today",
+          "answer": [
+            "Deberías",
+            "descansar",
+            "hoy"
+          ],
+          "bank": [
+            "Deberías",
+            "descansas",
+            "debo",
+            "hoy",
+            "descansar"
+          ],
+          "wordIds": []
+        }
+      ],
+      "intro": [
+        {
+          "target": "tienen que",
+          "english": "they have to"
+        },
+        {
+          "target": "debo",
+          "english": "I must"
+        },
+        {
+          "target": "hay que",
+          "english": "it is necessary to"
+        },
+        {
+          "target": "deberías",
+          "english": "you should (informal)"
+        }
+      ]
+    },
+    {
+      "id": "es-a2-u12-l7",
+      "title": "At the pharmacy, part 1",
+      "theme": "at the pharmacy",
+      "exercises": [
+        {
+          "id": "es-a2u12-w25-te",
+          "type": "mc",
+          "prompt": "What does \"la farmacia\" mean?",
+          "speak": "la farmacia",
+          "options": [
+            "a prescription",
+            "the pharmacy",
+            "after dinner",
+            "the medicine"
+          ],
+          "answer": 1,
+          "wordId": "es-a2u12-w25"
+        },
+        {
+          "id": "es-a2u12-w26-et",
+          "type": "mc",
+          "prompt": "How do you say \"the medicine\"?",
+          "options": [
+            "el jarabe",
+            "después de la cena",
+            "la medicina",
+            "la farmacia"
+          ],
+          "answer": 2,
+          "wordId": "es-a2u12-w26"
+        },
+        {
+          "id": "es-a2-u12-l7-m",
+          "type": "match",
+          "prompt": "Match each pair",
+          "pairs": [
+            {
+              "wordId": "es-a2u12-w25",
+              "target": "la farmacia",
+              "english": "the pharmacy"
+            },
+            {
+              "wordId": "es-a2u12-w26",
+              "target": "la medicina",
+              "english": "the medicine"
+            },
+            {
+              "wordId": "es-a2u12-w27",
+              "target": "las pastillas",
+              "english": "the tablets"
+            },
+            {
+              "wordId": "es-a2u12-w28",
+              "target": "el jarabe",
+              "english": "the cough syrup"
+            }
+          ]
+        },
+        {
+          "id": "es-a2u12-w27-te",
+          "type": "mc",
+          "prompt": "What does \"las pastillas\" mean?",
+          "speak": "las pastillas",
+          "options": [
+            "the tablets",
+            "twice a day",
+            "the pharmacy",
+            "a prescription"
+          ],
+          "answer": 0,
+          "wordId": "es-a2u12-w27"
+        },
+        {
+          "id": "es-a2u12-w28-et",
+          "type": "mc",
+          "prompt": "How do you say \"the cough syrup\"?",
+          "options": [
+            "la farmacia",
+            "una receta",
+            "el jarabe",
+            "la medicina"
+          ],
+          "answer": 2,
+          "wordId": "es-a2u12-w28"
+        },
+        {
+          "id": "es-a2-u12-l7-s",
+          "type": "translate",
+          "prompt": "Where is the pharmacy?",
+          "answer": [
+            "Dónde",
+            "está",
+            "la",
+            "farmacia"
+          ],
+          "bank": [
+            "el",
+            "está",
+            "es",
+            "farmacia",
+            "Dónde",
+            "la"
+          ],
+          "wordIds": []
+        }
+      ],
+      "intro": [
+        {
+          "target": "la farmacia",
+          "english": "the pharmacy"
+        },
+        {
+          "target": "la medicina",
+          "english": "the medicine"
+        },
+        {
+          "target": "las pastillas",
+          "english": "the tablets"
+        },
+        {
+          "target": "el jarabe",
+          "english": "the cough syrup"
+        }
+      ],
+      "tip": {
+        "title": "How often",
+        "body": "Use vez or veces to say how many times. Una vez al día is once a day. Dos veces al día is twice a day. Al día means per day."
+      }
+    },
+    {
+      "id": "es-a2-u12-l8",
+      "title": "At the pharmacy, part 2",
+      "theme": "at the pharmacy",
+      "exercises": [
+        {
+          "id": "es-a2u12-w29-te",
+          "type": "mc",
+          "prompt": "What does \"una receta\" mean?",
+          "speak": "una receta",
+          "options": [
+            "a prescription",
+            "the tablets",
+            "the pharmacy",
+            "after dinner"
+          ],
+          "answer": 0,
+          "wordId": "es-a2u12-w29"
+        },
+        {
+          "id": "es-a2u12-w30-et",
+          "type": "mc",
+          "prompt": "How do you say \"twice a day\"?",
+          "options": [
+            "dos veces al día",
+            "una receta",
+            "la farmacia",
+            "el jarabe"
+          ],
+          "answer": 0,
+          "wordId": "es-a2u12-w30"
+        },
+        {
+          "id": "es-a2-u12-l8-m",
+          "type": "match",
+          "prompt": "Match each pair",
+          "pairs": [
+            {
+              "wordId": "es-a2u12-w29",
+              "target": "una receta",
+              "english": "a prescription"
+            },
+            {
+              "wordId": "es-a2u12-w30",
+              "target": "dos veces al día",
+              "english": "twice a day"
+            },
+            {
+              "wordId": "es-a2u12-w31",
+              "target": "antes de comer",
+              "english": "before eating"
+            },
+            {
+              "wordId": "es-a2u12-w32",
+              "target": "después de la cena",
+              "english": "after dinner"
+            }
+          ]
+        },
+        {
+          "id": "es-a2u12-w31-te",
+          "type": "mc",
+          "prompt": "What does \"antes de comer\" mean?",
+          "speak": "antes de comer",
+          "options": [
+            "the cough syrup",
+            "before eating",
+            "the pharmacy",
+            "the medicine"
+          ],
+          "answer": 1,
+          "wordId": "es-a2u12-w31"
+        },
+        {
+          "id": "es-a2u12-w32-et",
+          "type": "mc",
+          "prompt": "How do you say \"after dinner\"?",
+          "options": [
+            "una receta",
+            "las pastillas",
+            "después de la cena",
+            "el jarabe"
+          ],
+          "answer": 2,
+          "wordId": "es-a2u12-w32"
+        },
+        {
+          "id": "es-a2-u12-l8-s",
+          "type": "translate",
+          "prompt": "Do you have a prescription?",
+          "answer": [
+            "Tiene",
+            "una",
+            "receta"
+          ],
+          "bank": [
+            "Tiene",
+            "receta",
+            "tengo",
+            "una",
+            "un"
+          ],
+          "wordIds": []
+        }
+      ],
+      "intro": [
+        {
+          "target": "una receta",
+          "english": "a prescription"
+        },
+        {
+          "target": "dos veces al día",
+          "english": "twice a day"
+        },
+        {
+          "target": "antes de comer",
+          "english": "before eating"
+        },
+        {
+          "target": "después de la cena",
+          "english": "after dinner"
+        }
+      ]
+    },
+    {
+      "id": "es-a2-u12-l9",
+      "title": "Seeing the doctor, part 1",
+      "theme": "seeing the doctor",
+      "exercises": [
+        {
+          "id": "es-a2u12-w33-te",
+          "type": "mc",
+          "prompt": "What does \"la enfermera\" mean?",
+          "speak": "la enfermera",
+          "options": [
+            "health",
+            "the nurse",
+            "open your mouth",
+            "it is serious"
+          ],
+          "answer": 1,
+          "wordId": "es-a2u12-w33"
+        },
+        {
+          "id": "es-a2u12-w34-et",
+          "type": "mc",
+          "prompt": "How do you say \"health\"?",
+          "options": [
+            "desde cuándo",
+            "es grave",
+            "la salud",
+            "quédese en cama"
+          ],
+          "answer": 2,
+          "wordId": "es-a2u12-w34"
+        },
+        {
+          "id": "es-a2-u12-l9-m",
+          "type": "match",
+          "prompt": "Match each pair",
+          "pairs": [
+            {
+              "wordId": "es-a2u12-w33",
+              "target": "la enfermera",
+              "english": "the nurse"
+            },
+            {
+              "wordId": "es-a2u12-w34",
+              "target": "la salud",
+              "english": "health"
+            },
+            {
+              "wordId": "es-a2u12-w35",
+              "target": "una inyección",
+              "english": "an injection"
+            },
+            {
+              "wordId": "es-a2u12-w36",
+              "target": "desde cuándo",
+              "english": "since when"
+            }
+          ]
+        },
+        {
+          "id": "es-a2u12-w35-te",
+          "type": "mc",
+          "prompt": "What does \"una inyección\" mean?",
+          "speak": "una inyección",
+          "options": [
+            "it is serious",
+            "an injection",
+            "breathe",
+            "since when"
+          ],
+          "answer": 1,
+          "wordId": "es-a2u12-w35"
+        },
+        {
+          "id": "es-a2u12-w36-et",
+          "type": "mc",
+          "prompt": "How do you say \"since when\"?",
+          "options": [
+            "desde cuándo",
+            "abra la boca",
+            "respire",
+            "es grave"
+          ],
+          "answer": 0,
+          "wordId": "es-a2u12-w36"
+        },
+        {
+          "id": "es-a2-u12-l9-s",
+          "type": "translate",
+          "prompt": "You have to stay in bed",
+          "answer": [
+            "Usted",
+            "tiene",
+            "que",
+            "quedarse",
+            "en",
+            "cama"
+          ],
+          "bank": [
+            "quédese",
+            "quedarse",
+            "tienes",
+            "en",
+            "tiene",
+            "cama",
+            "Usted",
+            "que"
+          ],
+          "wordIds": []
+        }
+      ],
+      "intro": [
+        {
+          "target": "la enfermera",
+          "english": "the nurse"
+        },
+        {
+          "target": "la salud",
+          "english": "health"
+        },
+        {
+          "target": "una inyección",
+          "english": "an injection"
+        },
+        {
+          "target": "desde cuándo",
+          "english": "since when"
+        }
+      ],
+      "tip": {
+        "title": "Instructions",
+        "body": "Doctors use the polite form: abra, respire, quédese. To a friend, say abre, respira, quédate. Add por favor to sound kinder."
+      }
+    },
+    {
+      "id": "es-a2-u12-l10",
+      "title": "Seeing the doctor, part 2",
+      "theme": "seeing the doctor",
+      "exercises": [
+        {
+          "id": "es-a2u12-w37-te",
+          "type": "mc",
+          "prompt": "What does \"abra la boca\" mean?",
+          "speak": "abra la boca",
+          "options": [
+            "open your mouth",
+            "breathe",
+            "the nurse",
+            "since when"
+          ],
+          "answer": 0,
+          "wordId": "es-a2u12-w37"
+        },
+        {
+          "id": "es-a2u12-w38-et",
+          "type": "mc",
+          "prompt": "How do you say \"breathe\"?",
+          "options": [
+            "quédese en cama",
+            "respire",
+            "la salud",
+            "una inyección"
+          ],
+          "answer": 1,
+          "wordId": "es-a2u12-w38"
+        },
+        {
+          "id": "es-a2-u12-l10-m",
+          "type": "match",
+          "prompt": "Match each pair",
+          "pairs": [
+            {
+              "wordId": "es-a2u12-w37",
+              "target": "abra la boca",
+              "english": "open your mouth"
+            },
+            {
+              "wordId": "es-a2u12-w38",
+              "target": "respire",
+              "english": "breathe"
+            },
+            {
+              "wordId": "es-a2u12-w39",
+              "target": "quédese en cama",
+              "english": "stay in bed"
+            },
+            {
+              "wordId": "es-a2u12-w40",
+              "target": "es grave",
+              "english": "it is serious"
+            }
+          ]
+        },
+        {
+          "id": "es-a2u12-w39-te",
+          "type": "mc",
+          "prompt": "What does \"quédese en cama\" mean?",
+          "speak": "quédese en cama",
+          "options": [
+            "since when",
+            "stay in bed",
+            "breathe",
+            "it is serious"
+          ],
+          "answer": 1,
+          "wordId": "es-a2u12-w39"
+        },
+        {
+          "id": "es-a2u12-w40-et",
+          "type": "mc",
+          "prompt": "How do you say \"it is serious\"?",
+          "options": [
+            "respire",
+            "quédese en cama",
+            "es grave",
+            "desde cuándo"
+          ],
+          "answer": 2,
+          "wordId": "es-a2u12-w40"
+        },
+        {
+          "id": "es-a2-u12-l10-s",
+          "type": "translate",
+          "prompt": "Open your mouth, please",
+          "answer": [
+            "Abra",
+            "la",
+            "boca",
+            "por",
+            "favor"
+          ],
+          "bank": [
+            "boca",
+            "la",
+            "Abra",
+            "favor",
+            "el",
+            "abrir",
+            "por"
+          ],
+          "wordIds": []
+        }
+      ],
+      "intro": [
+        {
+          "target": "abra la boca",
+          "english": "open your mouth"
+        },
+        {
+          "target": "respire",
+          "english": "breathe"
+        },
+        {
+          "target": "quédese en cama",
+          "english": "stay in bed"
+        },
+        {
+          "target": "es grave",
+          "english": "it is serious"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "id": "es-a2-u12-cp",
+    "title": "Unit 12 checkpoint",
+    "pool": [
+      {
+        "id": "es-a2-u12-cp-es-a2u12-w1",
+        "type": "mc",
+        "prompt": "What does \"me duele la cabeza\" mean?",
+        "speak": "me duele la cabeza",
+        "options": [
+          "stay in bed",
+          "an injection",
+          "open your mouth",
+          "my head hurts"
+        ],
+        "answer": 3,
+        "wordId": "es-a2u12-w1"
+      },
+      {
+        "id": "es-a2-u12-cp-es-a2u12-w2",
+        "type": "mc",
+        "prompt": "How do you say \"my stomach hurts\"?",
+        "options": [
+          "soy alérgico",
+          "la enfermera",
+          "me duele el estómago",
+          "el jarabe"
+        ],
+        "answer": 2,
+        "wordId": "es-a2u12-w2"
+      },
+      {
+        "id": "es-a2-u12-cp-es-a2u12-w3",
+        "type": "mc",
+        "prompt": "What does \"me duele la espalda\" mean?",
+        "speak": "me duele la espalda",
+        "options": [
+          "my stomach hurts",
+          "the tablets",
+          "my back hurts",
+          "twice a day"
+        ],
+        "answer": 2,
+        "wordId": "es-a2u12-w3"
+      },
+      {
+        "id": "es-a2-u12-cp-es-a2u12-w4",
+        "type": "mc",
+        "prompt": "How do you say \"my feet hurt\"?",
+        "options": [
+          "abra la boca",
+          "me duelen los pies",
+          "tenemos que",
+          "tienes que"
+        ],
+        "answer": 1,
+        "wordId": "es-a2u12-w4"
+      },
+      {
+        "id": "es-a2-u12-cp-es-a2u12-w5",
+        "type": "mc",
+        "prompt": "What does \"la garganta\" mean?",
+        "speak": "la garganta",
+        "options": [
+          "the ear",
+          "I have the flu",
+          "the throat",
+          "he or she has to"
+        ],
+        "answer": 2,
+        "wordId": "es-a2u12-w5"
+      },
+      {
+        "id": "es-a2-u12-cp-es-a2u12-w6",
+        "type": "mc",
+        "prompt": "How do you say \"the leg\"?",
+        "options": [
+          "la farmacia",
+          "tengo que",
+          "la pierna",
+          "el oído"
+        ],
+        "answer": 2,
+        "wordId": "es-a2u12-w6"
+      },
+      {
+        "id": "es-a2-u12-cp-es-a2u12-w7",
+        "type": "mc",
+        "prompt": "What does \"el oído\" mean?",
+        "speak": "el oído",
+        "options": [
+          "an injection",
+          "the ear",
+          "I have the flu",
+          "I have a fever"
+        ],
+        "answer": 1,
+        "wordId": "es-a2u12-w7"
+      },
+      {
+        "id": "es-a2-u12-cp-es-a2u12-w8",
+        "type": "mc",
+        "prompt": "How do you say \"the pain\"?",
+        "options": [
+          "antes de comer",
+          "el dolor",
+          "tengo que",
+          "la medicina"
+        ],
+        "answer": 1,
+        "wordId": "es-a2u12-w8"
+      },
+      {
+        "id": "es-a2-u12-cp-es-a2u12-w9",
+        "type": "mc",
+        "prompt": "What does \"tengo fiebre\" mean?",
+        "speak": "tengo fiebre",
+        "options": [
+          "they have to",
+          "I have a fever",
+          "the cough syrup",
+          "before eating"
+        ],
+        "answer": 1,
+        "wordId": "es-a2u12-w9"
+      },
+      {
+        "id": "es-a2-u12-cp-es-a2u12-w10",
+        "type": "mc",
+        "prompt": "How do you say \"I have a cough\"?",
+        "options": [
+          "tiene que",
+          "tengo tos",
+          "tienes que",
+          "tenemos que"
+        ],
+        "answer": 1,
+        "wordId": "es-a2u12-w10"
+      },
+      {
+        "id": "es-a2-u12-cp-es-a2u12-w11",
+        "type": "mc",
+        "prompt": "What does \"tengo un resfriado\" mean?",
+        "speak": "tengo un resfriado",
+        "options": [
+          "health",
+          "twice a day",
+          "I have a cold",
+          "I have a fever"
+        ],
+        "answer": 2,
+        "wordId": "es-a2u12-w11"
+      },
+      {
+        "id": "es-a2-u12-cp-es-a2u12-w12",
+        "type": "mc",
+        "prompt": "How do you say \"I have the flu\"?",
+        "options": [
+          "tienen que",
+          "tengo fiebre",
+          "tengo gripe",
+          "me duele la cabeza"
+        ],
+        "answer": 2,
+        "wordId": "es-a2u12-w12"
+      },
+      {
+        "id": "es-a2-u12-cp-es-a2u12-w13",
+        "type": "mc",
+        "prompt": "What does \"me siento mal\" mean?",
+        "speak": "me siento mal",
+        "options": [
+          "open your mouth",
+          "the pain",
+          "an injection",
+          "I feel unwell"
+        ],
+        "answer": 3,
+        "wordId": "es-a2u12-w13"
+      },
+      {
+        "id": "es-a2-u12-cp-es-a2u12-w14",
+        "type": "mc",
+        "prompt": "How do you say \"I feel better\"?",
+        "options": [
+          "el dolor",
+          "desde cuándo",
+          "abra la boca",
+          "me siento mejor"
+        ],
+        "answer": 3,
+        "wordId": "es-a2u12-w14"
+      },
+      {
+        "id": "es-a2-u12-cp-es-a2u12-w15",
+        "type": "mc",
+        "prompt": "What does \"soy alérgico\" mean?",
+        "speak": "soy alérgico",
+        "options": [
+          "you should",
+          "my stomach hurts",
+          "you have to",
+          "I am allergic"
+        ],
+        "answer": 3,
+        "wordId": "es-a2u12-w15"
+      },
+      {
+        "id": "es-a2-u12-cp-es-a2u12-w16",
+        "type": "mc",
+        "prompt": "How do you say \"pregnant\"?",
+        "options": [
+          "la salud",
+          "la pierna",
+          "embarazada",
+          "la medicina"
+        ],
+        "answer": 2,
+        "wordId": "es-a2u12-w16"
+      },
+      {
+        "id": "es-a2-u12-cp-es-a2u12-w17",
+        "type": "mc",
+        "prompt": "What does \"tengo que\" mean?",
+        "speak": "tengo que",
+        "options": [
+          "it is necessary to",
+          "I have to",
+          "pregnant",
+          "I am allergic"
+        ],
+        "answer": 1,
+        "wordId": "es-a2u12-w17"
+      },
+      {
+        "id": "es-a2-u12-cp-es-a2u12-w18",
+        "type": "mc",
+        "prompt": "How do you say \"you have to\" to a friend?",
+        "options": [
+          "soy alérgico",
+          "la enfermera",
+          "tienes que",
+          "las pastillas"
+        ],
+        "answer": 2,
+        "wordId": "es-a2u12-w18"
+      },
+      {
+        "id": "es-a2-u12-cp-es-a2u12-w19",
+        "type": "mc",
+        "prompt": "What does \"tiene que\" mean?",
+        "speak": "tiene que",
+        "options": [
+          "you have to",
+          "I have the flu",
+          "he or she has to",
+          "an injection"
+        ],
+        "answer": 2,
+        "wordId": "es-a2u12-w19"
+      },
+      {
+        "id": "es-a2-u12-cp-es-a2u12-w20",
+        "type": "mc",
+        "prompt": "How do you say \"we have to\"?",
+        "options": [
+          "me siento mal",
+          "tenemos que",
+          "abra la boca",
+          "las pastillas"
+        ],
+        "answer": 1,
+        "wordId": "es-a2u12-w20"
+      },
+      {
+        "id": "es-a2-u12-cp-es-a2u12-w21",
+        "type": "mc",
+        "prompt": "What does \"tienen que\" mean?",
+        "speak": "tienen que",
+        "options": [
+          "the pain",
+          "I have to",
+          "the ear",
+          "they have to"
+        ],
+        "answer": 3,
+        "wordId": "es-a2u12-w21"
+      },
+      {
+        "id": "es-a2-u12-cp-es-a2u12-w22",
+        "type": "mc",
+        "prompt": "How do you say \"I must\"?",
+        "options": [
+          "me siento mejor",
+          "debo",
+          "tienen que",
+          "el dolor"
+        ],
+        "answer": 1,
+        "wordId": "es-a2u12-w22"
+      },
+      {
+        "id": "es-a2-u12-cp-es-a2u12-w23",
+        "type": "mc",
+        "prompt": "What does \"hay que\" mean?",
+        "speak": "hay que",
+        "options": [
+          "I have a cold",
+          "the leg",
+          "it is necessary to",
+          "I feel unwell"
+        ],
+        "answer": 2,
+        "wordId": "es-a2u12-w23"
+      },
+      {
+        "id": "es-a2-u12-cp-es-a2u12-w24",
+        "type": "mc",
+        "prompt": "How do you say \"you should\" to a friend?",
+        "options": [
+          "deberías",
+          "el dolor",
+          "me duele el estómago",
+          "respire"
+        ],
+        "answer": 0,
+        "wordId": "es-a2u12-w24"
+      },
+      {
+        "id": "es-a2-u12-cp-es-a2u12-w25",
+        "type": "mc",
+        "prompt": "What does \"la farmacia\" mean?",
+        "speak": "la farmacia",
+        "options": [
+          "the pharmacy",
+          "it is necessary to",
+          "twice a day",
+          "before eating"
+        ],
+        "answer": 0,
+        "wordId": "es-a2u12-w25"
+      },
+      {
+        "id": "es-a2-u12-cp-es-a2u12-w26",
+        "type": "mc",
+        "prompt": "How do you say \"the medicine\"?",
+        "options": [
+          "la medicina",
+          "debo",
+          "tengo fiebre",
+          "una receta"
+        ],
+        "answer": 0,
+        "wordId": "es-a2u12-w26"
+      },
+      {
+        "id": "es-a2-u12-cp-es-a2u12-w27",
+        "type": "mc",
+        "prompt": "What does \"las pastillas\" mean?",
+        "speak": "las pastillas",
+        "options": [
+          "the tablets",
+          "an injection",
+          "the throat",
+          "before eating"
+        ],
+        "answer": 0,
+        "wordId": "es-a2u12-w27"
+      },
+      {
+        "id": "es-a2-u12-cp-es-a2u12-w28",
+        "type": "mc",
+        "prompt": "How do you say \"the cough syrup\"?",
+        "options": [
+          "el dolor",
+          "el jarabe",
+          "quédese en cama",
+          "dos veces al día"
+        ],
+        "answer": 1,
+        "wordId": "es-a2u12-w28"
+      },
+      {
+        "id": "es-a2-u12-cp-es-a2u12-w29",
+        "type": "mc",
+        "prompt": "What does \"una receta\" mean?",
+        "speak": "una receta",
+        "options": [
+          "the tablets",
+          "I have a cold",
+          "a prescription",
+          "you have to"
+        ],
+        "answer": 2,
+        "wordId": "es-a2u12-w29"
+      },
+      {
+        "id": "es-a2-u12-cp-es-a2u12-w30",
+        "type": "mc",
+        "prompt": "How do you say \"twice a day\"?",
+        "options": [
+          "dos veces al día",
+          "las pastillas",
+          "tienen que",
+          "tengo un resfriado"
+        ],
+        "answer": 0,
+        "wordId": "es-a2u12-w30"
+      },
+      {
+        "id": "es-a2-u12-cp-es-a2u12-w31",
+        "type": "mc",
+        "prompt": "What does \"antes de comer\" mean?",
+        "speak": "antes de comer",
+        "options": [
+          "I feel unwell",
+          "I feel better",
+          "before eating",
+          "stay in bed"
+        ],
+        "answer": 2,
+        "wordId": "es-a2u12-w31"
+      },
+      {
+        "id": "es-a2-u12-cp-es-a2u12-w32",
+        "type": "mc",
+        "prompt": "How do you say \"after dinner\"?",
+        "options": [
+          "el dolor",
+          "después de la cena",
+          "me duele la espalda",
+          "me duelen los pies"
+        ],
+        "answer": 1,
+        "wordId": "es-a2u12-w32"
+      },
+      {
+        "id": "es-a2-u12-cp-es-a2u12-w33",
+        "type": "mc",
+        "prompt": "What does \"la enfermera\" mean?",
+        "speak": "la enfermera",
+        "options": [
+          "you have to",
+          "I have the flu",
+          "my head hurts",
+          "the nurse"
+        ],
+        "answer": 3,
+        "wordId": "es-a2u12-w33"
+      },
+      {
+        "id": "es-a2-u12-cp-es-a2u12-w34",
+        "type": "mc",
+        "prompt": "How do you say \"health\"?",
+        "options": [
+          "tienen que",
+          "tiene que",
+          "la salud",
+          "me duele el estómago"
+        ],
+        "answer": 2,
+        "wordId": "es-a2u12-w34"
+      },
+      {
+        "id": "es-a2-u12-cp-es-a2u12-w35",
+        "type": "mc",
+        "prompt": "What does \"una inyección\" mean?",
+        "speak": "una inyección",
+        "options": [
+          "I feel unwell",
+          "the throat",
+          "pregnant",
+          "an injection"
+        ],
+        "answer": 3,
+        "wordId": "es-a2u12-w35"
+      },
+      {
+        "id": "es-a2-u12-cp-es-a2u12-w36",
+        "type": "mc",
+        "prompt": "How do you say \"since when\"?",
+        "options": [
+          "soy alérgico",
+          "la salud",
+          "desde cuándo",
+          "tengo fiebre"
+        ],
+        "answer": 2,
+        "wordId": "es-a2u12-w36"
+      },
+      {
+        "id": "es-a2-u12-cp-es-a2u12-w37",
+        "type": "mc",
+        "prompt": "What does \"abra la boca\" mean?",
+        "speak": "abra la boca",
+        "options": [
+          "the medicine",
+          "I feel better",
+          "you should",
+          "open your mouth"
+        ],
+        "answer": 3,
+        "wordId": "es-a2u12-w37"
+      },
+      {
+        "id": "es-a2-u12-cp-es-a2u12-w38",
+        "type": "mc",
+        "prompt": "How do you say \"breathe\"?",
+        "options": [
+          "tienen que",
+          "respire",
+          "tengo gripe",
+          "tengo un resfriado"
+        ],
+        "answer": 1,
+        "wordId": "es-a2u12-w38"
+      },
+      {
+        "id": "es-a2-u12-cp-es-a2u12-w39",
+        "type": "mc",
+        "prompt": "What does \"quédese en cama\" mean?",
+        "speak": "quédese en cama",
+        "options": [
+          "stay in bed",
+          "my stomach hurts",
+          "I have a cold",
+          "the throat"
+        ],
+        "answer": 0,
+        "wordId": "es-a2u12-w39"
+      },
+      {
+        "id": "es-a2-u12-cp-es-a2u12-w40",
+        "type": "mc",
+        "prompt": "How do you say \"it is serious\"?",
+        "options": [
+          "tengo gripe",
+          "me duele la espalda",
+          "es grave",
+          "me siento mejor"
+        ],
+        "answer": 2,
+        "wordId": "es-a2u12-w40"
+      },
+      {
+        "id": "es-a2-u12-cp-l1-s1",
+        "type": "translate",
+        "prompt": "My throat hurts",
+        "answer": [
+          "Me",
+          "duele",
+          "la",
+          "garganta"
+        ],
+        "bank": [
+          "garganta",
+          "duelen",
+          "la",
+          "Me",
+          "el",
+          "duele"
+        ],
+        "wordIds": []
+      },
+      {
+        "id": "es-a2-u12-cp-l1-s2",
+        "type": "translate",
+        "prompt": "Today my eyes hurt",
+        "answer": [
+          "Hoy",
+          "me",
+          "duelen",
+          "los",
+          "ojos"
+        ],
+        "bank": [
+          "me",
+          "duelen",
+          "las",
+          "duele",
+          "ojos",
+          "los",
+          "Hoy"
+        ],
+        "wordIds": []
+      },
+      {
+        "id": "es-a2-u12-cp-l1-s3",
+        "type": "translate",
+        "prompt": "My brother's leg hurts",
+        "answer": [
+          "A",
+          "mi",
+          "hermano",
+          "le",
+          "duele",
+          "la",
+          "pierna"
+        ],
+        "bank": [
+          "hermano",
+          "A",
+          "mi",
+          "pierna",
+          "la",
+          "le",
+          "duele",
+          "el",
+          "duelen"
+        ],
+        "wordIds": []
+      },
+      {
+        "id": "es-a2-u12-cp-l2-s1",
+        "type": "translate",
+        "prompt": "I have had a cough for 2 days",
+        "answer": [
+          "Tengo",
+          "tos",
+          "desde",
+          "hace",
+          "dos",
+          "días"
+        ],
+        "bank": [
+          "tos",
+          "tienes",
+          "hasta",
+          "días",
+          "desde",
+          "Tengo",
+          "hace",
+          "dos"
+        ],
+        "wordIds": []
+      },
+      {
+        "id": "es-a2-u12-cp-l2-s2",
+        "type": "translate",
+        "prompt": "Today I feel better",
+        "answer": [
+          "Hoy",
+          "me",
+          "siento",
+          "mejor"
+        ],
+        "bank": [
+          "mal",
+          "me",
+          "siento",
+          "mejor",
+          "Hoy",
+          "sientes"
+        ],
+        "wordIds": []
+      },
+      {
+        "id": "es-a2-u12-cp-l2-s3",
+        "type": "translate",
+        "prompt": "I have a fever and I feel unwell",
+        "answer": [
+          "Tengo",
+          "fiebre",
+          "y",
+          "me",
+          "siento",
+          "mal"
+        ],
+        "bank": [
+          "fiebre",
+          "y",
+          "Tengo",
+          "me",
+          "siento",
+          "mal",
+          "mejor",
+          "siente"
+        ],
+        "wordIds": []
+      },
+      {
+        "id": "es-a2-u12-cp-l3-s1",
+        "type": "translate",
+        "prompt": "You have to drink a lot of water",
+        "answer": [
+          "Tienes",
+          "que",
+          "beber",
+          "mucha",
+          "agua"
+        ],
+        "bank": [
+          "bebes",
+          "mucha",
+          "beber",
+          "tengo",
+          "Tienes",
+          "que",
+          "agua"
+        ],
+        "wordIds": []
+      },
+      {
+        "id": "es-a2-u12-cp-l3-s2",
+        "type": "translate",
+        "prompt": "I have to see the doctor",
+        "answer": [
+          "Tengo",
+          "que",
+          "ver",
+          "al",
+          "médico"
+        ],
+        "bank": [
+          "médico",
+          "veo",
+          "tiene",
+          "al",
+          "ver",
+          "Tengo",
+          "que"
+        ],
+        "wordIds": []
+      },
+      {
+        "id": "es-a2-u12-cp-l3-s3",
+        "type": "translate",
+        "prompt": "You should rest today",
+        "answer": [
+          "Deberías",
+          "descansar",
+          "hoy"
+        ],
+        "bank": [
+          "hoy",
+          "descansar",
+          "descansas",
+          "debo",
+          "Deberías"
+        ],
+        "wordIds": []
+      },
+      {
+        "id": "es-a2-u12-cp-l4-s1",
+        "type": "translate",
+        "prompt": "Where is the pharmacy?",
+        "answer": [
+          "Dónde",
+          "está",
+          "la",
+          "farmacia"
+        ],
+        "bank": [
+          "está",
+          "farmacia",
+          "es",
+          "Dónde",
+          "el",
+          "la"
+        ],
+        "wordIds": []
+      },
+      {
+        "id": "es-a2-u12-cp-l4-s2",
+        "type": "translate",
+        "prompt": "Do you have a prescription?",
+        "answer": [
+          "Tiene",
+          "una",
+          "receta"
+        ],
+        "bank": [
+          "un",
+          "receta",
+          "Tiene",
+          "una",
+          "tengo"
+        ],
+        "wordIds": []
+      },
+      {
+        "id": "es-a2-u12-cp-l4-s3",
+        "type": "translate",
+        "prompt": "Take this cough syrup twice a day",
+        "answer": [
+          "Tome",
+          "este",
+          "jarabe",
+          "dos",
+          "veces",
+          "al",
+          "día"
+        ],
+        "bank": [
+          "esta",
+          "veces",
+          "al",
+          "tomar",
+          "Tome",
+          "jarabe",
+          "dos",
+          "este",
+          "día"
+        ],
+        "wordIds": []
+      },
+      {
+        "id": "es-a2-u12-cp-l5-s1",
+        "type": "translate",
+        "prompt": "You have to stay in bed",
+        "answer": [
+          "Usted",
+          "tiene",
+          "que",
+          "quedarse",
+          "en",
+          "cama"
+        ],
+        "bank": [
+          "en",
+          "tiene",
+          "tienes",
+          "Usted",
+          "cama",
+          "quedarse",
+          "quédese",
+          "que"
+        ],
+        "wordIds": []
+      },
+      {
+        "id": "es-a2-u12-cp-l5-s2",
+        "type": "translate",
+        "prompt": "How long has it hurt?",
+        "answer": [
+          "Desde",
+          "cuándo",
+          "le",
+          "duele"
+        ],
+        "bank": [
+          "Desde",
+          "dónde",
+          "le",
+          "duele",
+          "cuándo",
+          "duelen"
+        ],
+        "wordIds": []
+      },
+      {
+        "id": "es-a2-u12-cp-l5-s3",
+        "type": "translate",
+        "prompt": "Open your mouth, please",
+        "answer": [
+          "Abra",
+          "la",
+          "boca",
+          "por",
+          "favor"
+        ],
+        "bank": [
+          "por",
+          "boca",
+          "abrir",
+          "Abra",
+          "favor",
+          "el",
+          "la"
+        ],
+        "wordIds": []
+      },
+      {
+        "id": "es-a2-u12-cp-m1",
+        "type": "match",
+        "prompt": "Match each pair",
+        "pairs": [
+          {
+            "wordId": "es-a2u12-w3",
+            "target": "me duele la espalda",
+            "english": "my back hurts"
+          },
+          {
+            "wordId": "es-a2u12-w2",
+            "target": "me duele el estómago",
+            "english": "my stomach hurts"
+          },
+          {
+            "wordId": "es-a2u12-w6",
+            "target": "la pierna",
+            "english": "the leg"
+          },
+          {
+            "wordId": "es-a2u12-w5",
+            "target": "la garganta",
+            "english": "the throat"
+          },
+          {
+            "wordId": "es-a2u12-w4",
+            "target": "me duelen los pies",
+            "english": "my feet hurt"
+          }
+        ]
+      },
+      {
+        "id": "es-a2-u12-cp-m2",
+        "type": "match",
+        "prompt": "Match each pair",
+        "pairs": [
+          {
+            "wordId": "es-a2u12-w15",
+            "target": "soy alérgico",
+            "english": "I am allergic"
+          },
+          {
+            "wordId": "es-a2u12-w11",
+            "target": "tengo un resfriado",
+            "english": "I have a cold"
+          },
+          {
+            "wordId": "es-a2u12-w16",
+            "target": "embarazada",
+            "english": "pregnant"
+          },
+          {
+            "wordId": "es-a2u12-w13",
+            "target": "me siento mal",
+            "english": "I feel unwell"
+          },
+          {
+            "wordId": "es-a2u12-w10",
+            "target": "tengo tos",
+            "english": "I have a cough"
+          }
+        ]
+      },
+      {
+        "id": "es-a2-u12-cp-m3",
+        "type": "match",
+        "prompt": "Match each pair",
+        "pairs": [
+          {
+            "wordId": "es-a2u12-w23",
+            "target": "hay que",
+            "english": "it is necessary to"
+          },
+          {
+            "wordId": "es-a2u12-w22",
+            "target": "debo",
+            "english": "I must"
+          },
+          {
+            "wordId": "es-a2u12-w19",
+            "target": "tiene que",
+            "english": "he or she has to"
+          },
+          {
+            "wordId": "es-a2u12-w18",
+            "target": "tienes que",
+            "english": "you have to"
+          },
+          {
+            "wordId": "es-a2u12-w24",
+            "target": "deberías",
+            "english": "you should"
+          }
+        ]
+      },
+      {
+        "id": "es-a2-u12-cp-m4",
+        "type": "match",
+        "prompt": "Match each pair",
+        "pairs": [
+          {
+            "wordId": "es-a2u12-w29",
+            "target": "una receta",
+            "english": "a prescription"
+          },
+          {
+            "wordId": "es-a2u12-w26",
+            "target": "la medicina",
+            "english": "the medicine"
+          },
+          {
+            "wordId": "es-a2u12-w31",
+            "target": "antes de comer",
+            "english": "before eating"
+          },
+          {
+            "wordId": "es-a2u12-w27",
+            "target": "las pastillas",
+            "english": "the tablets"
+          },
+          {
+            "wordId": "es-a2u12-w28",
+            "target": "el jarabe",
+            "english": "the cough syrup"
+          }
+        ]
+      },
+      {
+        "id": "es-a2-u12-cp-m5",
+        "type": "match",
+        "prompt": "Match each pair",
+        "pairs": [
+          {
+            "wordId": "es-a2u12-w35",
+            "target": "una inyección",
+            "english": "an injection"
+          },
+          {
+            "wordId": "es-a2u12-w33",
+            "target": "la enfermera",
+            "english": "the nurse"
+          },
+          {
+            "wordId": "es-a2u12-w37",
+            "target": "abra la boca",
+            "english": "open your mouth"
+          },
+          {
+            "wordId": "es-a2u12-w39",
+            "target": "quédese en cama",
+            "english": "stay in bed"
+          },
+          {
+            "wordId": "es-a2u12-w34",
+            "target": "la salud",
+            "english": "health"
+          }
+        ]
+      }
+    ],
+    "draw": 20
+  }
+}

@@ -1,0 +1,2361 @@
+{
+  "lang": "fr",
+  "unit": 12,
+  "level": "A2",
+  "title": "Health and the body",
+  "blurb": "Say what hurts, visit a pharmacy and understand a doctor's advice.",
+  "speechLang": "fr-FR",
+  "lessons": [
+    {
+      "id": "fr-a2-u12-l1",
+      "title": "What hurts, part 1",
+      "theme": "what hurts",
+      "exercises": [
+        {
+          "id": "fr-a2u12-w1-te",
+          "type": "mc",
+          "prompt": "What does \"j'ai mal à la tête\" mean?",
+          "speak": "j'ai mal à la tête",
+          "options": [
+            "I have a stomach ache",
+            "my back hurts",
+            "the throat",
+            "I have a headache"
+          ],
+          "answer": 3,
+          "wordId": "fr-a2u12-w1"
+        },
+        {
+          "id": "fr-a2u12-w2-et",
+          "type": "mc",
+          "prompt": "How do you say \"I have a stomach ache\"?",
+          "options": [
+            "l'oreille",
+            "j'ai mal à la gorge",
+            "le ventre",
+            "j'ai mal au ventre"
+          ],
+          "answer": 3,
+          "wordId": "fr-a2u12-w2"
+        },
+        {
+          "id": "fr-a2-u12-l1-m",
+          "type": "match",
+          "prompt": "Match each pair",
+          "pairs": [
+            {
+              "wordId": "fr-a2u12-w1",
+              "target": "j'ai mal à la tête",
+              "english": "I have a headache"
+            },
+            {
+              "wordId": "fr-a2u12-w2",
+              "target": "j'ai mal au ventre",
+              "english": "I have a stomach ache"
+            },
+            {
+              "wordId": "fr-a2u12-w3",
+              "target": "j'ai mal à la gorge",
+              "english": "I have a sore throat"
+            },
+            {
+              "wordId": "fr-a2u12-w4",
+              "target": "j'ai mal au dos",
+              "english": "my back hurts"
+            }
+          ]
+        },
+        {
+          "id": "fr-a2u12-w3-te",
+          "type": "mc",
+          "prompt": "What does \"j'ai mal à la gorge\" mean?",
+          "speak": "j'ai mal à la gorge",
+          "options": [
+            "I have a headache",
+            "I have a sore throat",
+            "the leg",
+            "my back hurts"
+          ],
+          "answer": 1,
+          "wordId": "fr-a2u12-w3"
+        },
+        {
+          "id": "fr-a2u12-w4-et",
+          "type": "mc",
+          "prompt": "How do you say \"my back hurts\"?",
+          "options": [
+            "l'oreille",
+            "le ventre",
+            "la gorge",
+            "j'ai mal au dos"
+          ],
+          "answer": 3,
+          "wordId": "fr-a2u12-w4"
+        },
+        {
+          "id": "fr-a2-u12-l1-s",
+          "type": "translate",
+          "prompt": "She has a headache",
+          "answer": [
+            "Elle",
+            "a",
+            "mal",
+            "à",
+            "la",
+            "tête"
+          ],
+          "bank": [
+            "mal",
+            "ai",
+            "au",
+            "la",
+            "tête",
+            "a",
+            "Elle",
+            "à"
+          ],
+          "wordIds": []
+        }
+      ],
+      "intro": [
+        {
+          "target": "j'ai mal à la tête",
+          "english": "I have a headache"
+        },
+        {
+          "target": "j'ai mal au ventre",
+          "english": "I have a stomach ache"
+        },
+        {
+          "target": "j'ai mal à la gorge",
+          "english": "I have a sore throat"
+        },
+        {
+          "target": "j'ai mal au dos",
+          "english": "my back hurts"
+        }
+      ],
+      "tip": {
+        "title": "Saying what hurts",
+        "body": "Use j'ai mal à plus the body part: j'ai mal à la tête. With le words, à and le join to make au: j'ai mal au dos. With les, use aux: j'ai mal aux yeux."
+      }
+    },
+    {
+      "id": "fr-a2-u12-l2",
+      "title": "What hurts, part 2",
+      "theme": "what hurts",
+      "exercises": [
+        {
+          "id": "fr-a2u12-w5-te",
+          "type": "mc",
+          "prompt": "What does \"le ventre\" mean?",
+          "speak": "le ventre",
+          "options": [
+            "the throat",
+            "the stomach",
+            "my back hurts",
+            "I have a sore throat"
+          ],
+          "answer": 1,
+          "wordId": "fr-a2u12-w5"
+        },
+        {
+          "id": "fr-a2u12-w6-et",
+          "type": "mc",
+          "prompt": "How do you say \"the throat\"?",
+          "options": [
+            "la jambe",
+            "j'ai mal à la gorge",
+            "la gorge",
+            "j'ai mal au dos"
+          ],
+          "answer": 2,
+          "wordId": "fr-a2u12-w6"
+        },
+        {
+          "id": "fr-a2-u12-l2-m",
+          "type": "match",
+          "prompt": "Match each pair",
+          "pairs": [
+            {
+              "wordId": "fr-a2u12-w5",
+              "target": "le ventre",
+              "english": "the stomach"
+            },
+            {
+              "wordId": "fr-a2u12-w6",
+              "target": "la gorge",
+              "english": "the throat"
+            },
+            {
+              "wordId": "fr-a2u12-w7",
+              "target": "la jambe",
+              "english": "the leg"
+            },
+            {
+              "wordId": "fr-a2u12-w8",
+              "target": "l'oreille",
+              "english": "the ear"
+            }
+          ]
+        },
+        {
+          "id": "fr-a2u12-w7-te",
+          "type": "mc",
+          "prompt": "What does \"la jambe\" mean?",
+          "speak": "la jambe",
+          "options": [
+            "the leg",
+            "I have a sore throat",
+            "the ear",
+            "my back hurts"
+          ],
+          "answer": 0,
+          "wordId": "fr-a2u12-w7"
+        },
+        {
+          "id": "fr-a2u12-w8-et",
+          "type": "mc",
+          "prompt": "How do you say \"the ear\"?",
+          "options": [
+            "j'ai mal à la tête",
+            "j'ai mal au dos",
+            "j'ai mal à la gorge",
+            "l'oreille"
+          ],
+          "answer": 3,
+          "wordId": "fr-a2u12-w8"
+        },
+        {
+          "id": "fr-a2-u12-l2-s",
+          "type": "translate",
+          "prompt": "My leg hurts",
+          "answer": [
+            "J'ai",
+            "mal",
+            "à",
+            "la",
+            "jambe"
+          ],
+          "bank": [
+            "au",
+            "bras",
+            "à",
+            "J'ai",
+            "jambe",
+            "la",
+            "mal"
+          ],
+          "wordIds": []
+        }
+      ],
+      "intro": [
+        {
+          "target": "le ventre",
+          "english": "the stomach"
+        },
+        {
+          "target": "la gorge",
+          "english": "the throat"
+        },
+        {
+          "target": "la jambe",
+          "english": "the leg"
+        },
+        {
+          "target": "l'oreille",
+          "english": "the ear"
+        }
+      ]
+    },
+    {
+      "id": "fr-a2-u12-l3",
+      "title": "Symptoms, part 1",
+      "theme": "symptoms",
+      "exercises": [
+        {
+          "id": "fr-a2u12-w9-te",
+          "type": "mc",
+          "prompt": "What does \"j'ai de la fièvre\" mean?",
+          "speak": "j'ai de la fièvre",
+          "options": [
+            "I have a fever",
+            "I feel better",
+            "I am coughing",
+            "I am allergic"
+          ],
+          "answer": 0,
+          "wordId": "fr-a2u12-w9"
+        },
+        {
+          "id": "fr-a2u12-w10-et",
+          "type": "mc",
+          "prompt": "How do you say \"I am coughing\"?",
+          "options": [
+            "je suis allergique",
+            "je me sens mal",
+            "j'ai la grippe",
+            "je tousse"
+          ],
+          "answer": 3,
+          "wordId": "fr-a2u12-w10"
+        },
+        {
+          "id": "fr-a2-u12-l3-m",
+          "type": "match",
+          "prompt": "Match each pair",
+          "pairs": [
+            {
+              "wordId": "fr-a2u12-w9",
+              "target": "j'ai de la fièvre",
+              "english": "I have a fever"
+            },
+            {
+              "wordId": "fr-a2u12-w10",
+              "target": "je tousse",
+              "english": "I am coughing"
+            },
+            {
+              "wordId": "fr-a2u12-w11",
+              "target": "j'ai un rhume",
+              "english": "I have a cold"
+            },
+            {
+              "wordId": "fr-a2u12-w12",
+              "target": "j'ai la grippe",
+              "english": "I have the flu"
+            }
+          ]
+        },
+        {
+          "id": "fr-a2u12-w11-te",
+          "type": "mc",
+          "prompt": "What does \"j'ai un rhume\" mean?",
+          "speak": "j'ai un rhume",
+          "options": [
+            "I have the flu",
+            "pregnant",
+            "I have a cold",
+            "I am coughing"
+          ],
+          "answer": 2,
+          "wordId": "fr-a2u12-w11"
+        },
+        {
+          "id": "fr-a2u12-w12-et",
+          "type": "mc",
+          "prompt": "How do you say \"I have the flu\"?",
+          "options": [
+            "je suis allergique",
+            "je me sens mal",
+            "j'ai la grippe",
+            "je tousse"
+          ],
+          "answer": 2,
+          "wordId": "fr-a2u12-w12"
+        },
+        {
+          "id": "fr-a2-u12-l3-s",
+          "type": "translate",
+          "prompt": "I have a fever and I am coughing",
+          "answer": [
+            "J'ai",
+            "de",
+            "la",
+            "fièvre",
+            "et",
+            "je",
+            "tousse"
+          ],
+          "bank": [
+            "et",
+            "J'ai",
+            "de",
+            "fièvre",
+            "je",
+            "la",
+            "tousse",
+            "le",
+            "un"
+          ],
+          "wordIds": []
+        }
+      ],
+      "intro": [
+        {
+          "target": "j'ai de la fièvre",
+          "english": "I have a fever"
+        },
+        {
+          "target": "je tousse",
+          "english": "I am coughing"
+        },
+        {
+          "target": "j'ai un rhume",
+          "english": "I have a cold"
+        },
+        {
+          "target": "j'ai la grippe",
+          "english": "I have the flu"
+        }
+      ],
+      "tip": {
+        "title": "How long",
+        "body": "Use depuis with the present tense for something still going on. Je tousse depuis deux jours means I have been coughing for 2 days. Je me sens mal depuis hier means I have felt unwell since yesterday."
+      }
+    },
+    {
+      "id": "fr-a2-u12-l4",
+      "title": "Symptoms, part 2",
+      "theme": "symptoms",
+      "exercises": [
+        {
+          "id": "fr-a2u12-w13-te",
+          "type": "mc",
+          "prompt": "What does \"je me sens mal\" mean?",
+          "speak": "je me sens mal",
+          "options": [
+            "I am allergic",
+            "I have the flu",
+            "I feel unwell",
+            "pregnant"
+          ],
+          "answer": 2,
+          "wordId": "fr-a2u12-w13"
+        },
+        {
+          "id": "fr-a2u12-w14-et",
+          "type": "mc",
+          "prompt": "How do you say \"I feel better\"?",
+          "options": [
+            "je me sens mieux",
+            "enceinte",
+            "je suis allergique",
+            "je me sens mal"
+          ],
+          "answer": 0,
+          "wordId": "fr-a2u12-w14"
+        },
+        {
+          "id": "fr-a2-u12-l4-m",
+          "type": "match",
+          "prompt": "Match each pair",
+          "pairs": [
+            {
+              "wordId": "fr-a2u12-w13",
+              "target": "je me sens mal",
+              "english": "I feel unwell"
+            },
+            {
+              "wordId": "fr-a2u12-w14",
+              "target": "je me sens mieux",
+              "english": "I feel better"
+            },
+            {
+              "wordId": "fr-a2u12-w15",
+              "target": "je suis allergique",
+              "english": "I am allergic"
+            },
+            {
+              "wordId": "fr-a2u12-w16",
+              "target": "enceinte",
+              "english": "pregnant"
+            }
+          ]
+        },
+        {
+          "id": "fr-a2u12-w15-te",
+          "type": "mc",
+          "prompt": "What does \"je suis allergique\" mean?",
+          "speak": "je suis allergique",
+          "options": [
+            "I have a fever",
+            "I have the flu",
+            "I feel better",
+            "I am allergic"
+          ],
+          "answer": 3,
+          "wordId": "fr-a2u12-w15"
+        },
+        {
+          "id": "fr-a2u12-w16-et",
+          "type": "mc",
+          "prompt": "How do you say \"pregnant\"?",
+          "options": [
+            "enceinte",
+            "j'ai un rhume",
+            "je suis allergique",
+            "je me sens mal"
+          ],
+          "answer": 0,
+          "wordId": "fr-a2u12-w16"
+        },
+        {
+          "id": "fr-a2-u12-l4-s",
+          "type": "translate",
+          "prompt": "I feel better today",
+          "answer": [
+            "Je",
+            "me",
+            "sens",
+            "mieux",
+            "aujourd'hui"
+          ],
+          "bank": [
+            "mal",
+            "sens",
+            "Je",
+            "me",
+            "hier",
+            "mieux",
+            "aujourd'hui"
+          ],
+          "wordIds": []
+        }
+      ],
+      "intro": [
+        {
+          "target": "je me sens mal",
+          "english": "I feel unwell"
+        },
+        {
+          "target": "je me sens mieux",
+          "english": "I feel better"
+        },
+        {
+          "target": "je suis allergique",
+          "english": "I am allergic"
+        },
+        {
+          "target": "enceinte",
+          "english": "pregnant"
+        }
+      ]
+    },
+    {
+      "id": "fr-a2-u12-l5",
+      "title": "Must and should, part 1",
+      "theme": "must and should",
+      "exercises": [
+        {
+          "id": "fr-a2u12-w17-te",
+          "type": "mc",
+          "prompt": "What does \"je dois\" mean?",
+          "speak": "je dois",
+          "options": [
+            "we must",
+            "you must",
+            "you should",
+            "I must"
+          ],
+          "answer": 3,
+          "wordId": "fr-a2u12-w17"
+        },
+        {
+          "id": "fr-a2u12-w18-et",
+          "type": "mc",
+          "prompt": "How do you say \"you must\" to a friend?",
+          "options": [
+            "il doit",
+            "tu dois",
+            "tu devrais",
+            "ils doivent"
+          ],
+          "answer": 1,
+          "wordId": "fr-a2u12-w18"
+        },
+        {
+          "id": "fr-a2-u12-l5-m",
+          "type": "match",
+          "prompt": "Match each pair",
+          "pairs": [
+            {
+              "wordId": "fr-a2u12-w17",
+              "target": "je dois",
+              "english": "I must"
+            },
+            {
+              "wordId": "fr-a2u12-w18",
+              "target": "tu dois",
+              "english": "you must"
+            },
+            {
+              "wordId": "fr-a2u12-w19",
+              "target": "il doit",
+              "english": "he must"
+            },
+            {
+              "wordId": "fr-a2u12-w20",
+              "target": "nous devons",
+              "english": "we must"
+            }
+          ]
+        },
+        {
+          "id": "fr-a2u12-w19-te",
+          "type": "mc",
+          "prompt": "What does \"il doit\" mean?",
+          "speak": "il doit",
+          "options": [
+            "he must",
+            "I must",
+            "it is necessary to",
+            "they must"
+          ],
+          "answer": 0,
+          "wordId": "fr-a2u12-w19"
+        },
+        {
+          "id": "fr-a2u12-w20-et",
+          "type": "mc",
+          "prompt": "How do you say \"we must\"?",
+          "options": [
+            "vous devez",
+            "nous devons",
+            "je dois",
+            "tu dois"
+          ],
+          "answer": 1,
+          "wordId": "fr-a2u12-w20"
+        },
+        {
+          "id": "fr-a2-u12-l5-s",
+          "type": "translate",
+          "prompt": "I must see a doctor",
+          "answer": [
+            "Je",
+            "dois",
+            "voir",
+            "un",
+            "médecin"
+          ],
+          "bank": [
+            "une",
+            "doit",
+            "médecin",
+            "Je",
+            "un",
+            "voir",
+            "dois"
+          ],
+          "wordIds": []
+        }
+      ],
+      "intro": [
+        {
+          "target": "je dois",
+          "english": "I must"
+        },
+        {
+          "target": "tu dois",
+          "english": "you must (informal)"
+        },
+        {
+          "target": "il doit",
+          "english": "he must"
+        },
+        {
+          "target": "nous devons",
+          "english": "we must"
+        }
+      ],
+      "tip": {
+        "title": "Devoir plus a verb",
+        "body": "Devoir means must. Its form changes with the person, but the next verb does not: je dois dormir, nous devons dormir. Tu devrais is softer and means you should. Il faut works for everyone."
+      }
+    },
+    {
+      "id": "fr-a2-u12-l6",
+      "title": "Must and should, part 2",
+      "theme": "must and should",
+      "exercises": [
+        {
+          "id": "fr-a2u12-w21-te",
+          "type": "mc",
+          "prompt": "What does \"vous devez\" mean?",
+          "speak": "vous devez",
+          "options": [
+            "you must",
+            "you should",
+            "I must",
+            "he must"
+          ],
+          "answer": 0,
+          "wordId": "fr-a2u12-w21"
+        },
+        {
+          "id": "fr-a2u12-w22-et",
+          "type": "mc",
+          "prompt": "How do you say \"they must\"?",
+          "options": [
+            "ils doivent",
+            "tu devrais",
+            "vous devez",
+            "tu dois"
+          ],
+          "answer": 0,
+          "wordId": "fr-a2u12-w22"
+        },
+        {
+          "id": "fr-a2-u12-l6-m",
+          "type": "match",
+          "prompt": "Match each pair",
+          "pairs": [
+            {
+              "wordId": "fr-a2u12-w21",
+              "target": "vous devez",
+              "english": "you must"
+            },
+            {
+              "wordId": "fr-a2u12-w22",
+              "target": "ils doivent",
+              "english": "they must"
+            },
+            {
+              "wordId": "fr-a2u12-w23",
+              "target": "il faut",
+              "english": "it is necessary to"
+            },
+            {
+              "wordId": "fr-a2u12-w24",
+              "target": "tu devrais",
+              "english": "you should"
+            }
+          ]
+        },
+        {
+          "id": "fr-a2u12-w23-te",
+          "type": "mc",
+          "prompt": "What does \"il faut\" mean?",
+          "speak": "il faut",
+          "options": [
+            "I must",
+            "you must",
+            "it is necessary to",
+            "you should"
+          ],
+          "answer": 2,
+          "wordId": "fr-a2u12-w23"
+        },
+        {
+          "id": "fr-a2u12-w24-et",
+          "type": "mc",
+          "prompt": "How do you say \"you should\" to a friend?",
+          "options": [
+            "tu dois",
+            "il faut",
+            "je dois",
+            "tu devrais"
+          ],
+          "answer": 3,
+          "wordId": "fr-a2u12-w24"
+        },
+        {
+          "id": "fr-a2-u12-l6-s",
+          "type": "translate",
+          "prompt": "You must drink a lot of water",
+          "answer": [
+            "Tu",
+            "dois",
+            "boire",
+            "beaucoup",
+            "d'eau"
+          ],
+          "bank": [
+            "doit",
+            "bois",
+            "dois",
+            "boire",
+            "beaucoup",
+            "d'eau",
+            "Tu"
+          ],
+          "wordIds": []
+        }
+      ],
+      "intro": [
+        {
+          "target": "vous devez",
+          "english": "you must (polite or plural)"
+        },
+        {
+          "target": "ils doivent",
+          "english": "they must"
+        },
+        {
+          "target": "il faut",
+          "english": "it is necessary to"
+        },
+        {
+          "target": "tu devrais",
+          "english": "you should (informal)"
+        }
+      ]
+    },
+    {
+      "id": "fr-a2-u12-l7",
+      "title": "At the pharmacy, part 1",
+      "theme": "at the pharmacy",
+      "exercises": [
+        {
+          "id": "fr-a2u12-w25-te",
+          "type": "mc",
+          "prompt": "What does \"la pharmacie\" mean?",
+          "speak": "la pharmacie",
+          "options": [
+            "the medicine",
+            "twice a day",
+            "a prescription",
+            "the pharmacy"
+          ],
+          "answer": 3,
+          "wordId": "fr-a2u12-w25"
+        },
+        {
+          "id": "fr-a2u12-w26-et",
+          "type": "mc",
+          "prompt": "How do you say \"the medicine\"?",
+          "options": [
+            "avant de manger",
+            "le médicament",
+            "deux fois par jour",
+            "une ordonnance"
+          ],
+          "answer": 1,
+          "wordId": "fr-a2u12-w26"
+        },
+        {
+          "id": "fr-a2-u12-l7-m",
+          "type": "match",
+          "prompt": "Match each pair",
+          "pairs": [
+            {
+              "wordId": "fr-a2u12-w25",
+              "target": "la pharmacie",
+              "english": "the pharmacy"
+            },
+            {
+              "wordId": "fr-a2u12-w26",
+              "target": "le médicament",
+              "english": "the medicine"
+            },
+            {
+              "wordId": "fr-a2u12-w27",
+              "target": "les comprimés",
+              "english": "the tablets"
+            },
+            {
+              "wordId": "fr-a2u12-w28",
+              "target": "le sirop",
+              "english": "the cough syrup"
+            }
+          ]
+        },
+        {
+          "id": "fr-a2u12-w27-te",
+          "type": "mc",
+          "prompt": "What does \"les comprimés\" mean?",
+          "speak": "les comprimés",
+          "options": [
+            "after the meal",
+            "the cough syrup",
+            "twice a day",
+            "the tablets"
+          ],
+          "answer": 3,
+          "wordId": "fr-a2u12-w27"
+        },
+        {
+          "id": "fr-a2u12-w28-et",
+          "type": "mc",
+          "prompt": "How do you say \"the cough syrup\"?",
+          "options": [
+            "le médicament",
+            "le sirop",
+            "les comprimés",
+            "deux fois par jour"
+          ],
+          "answer": 1,
+          "wordId": "fr-a2u12-w28"
+        },
+        {
+          "id": "fr-a2-u12-l7-s",
+          "type": "translate",
+          "prompt": "Where is the pharmacy?",
+          "answer": [
+            "Où",
+            "est",
+            "la",
+            "pharmacie"
+          ],
+          "bank": [
+            "est",
+            "Où",
+            "le",
+            "pharmacie",
+            "la",
+            "qui"
+          ],
+          "wordIds": []
+        }
+      ],
+      "intro": [
+        {
+          "target": "la pharmacie",
+          "english": "the pharmacy"
+        },
+        {
+          "target": "le médicament",
+          "english": "the medicine"
+        },
+        {
+          "target": "les comprimés",
+          "english": "the tablets"
+        },
+        {
+          "target": "le sirop",
+          "english": "the cough syrup"
+        }
+      ],
+      "tip": {
+        "title": "How often",
+        "body": "Use fois to say how many times. Une fois par jour is once a day. Deux fois par jour is twice a day. Par means per, as in par semaine."
+      }
+    },
+    {
+      "id": "fr-a2-u12-l8",
+      "title": "At the pharmacy, part 2",
+      "theme": "at the pharmacy",
+      "exercises": [
+        {
+          "id": "fr-a2u12-w29-te",
+          "type": "mc",
+          "prompt": "What does \"une ordonnance\" mean?",
+          "speak": "une ordonnance",
+          "options": [
+            "before eating",
+            "a prescription",
+            "twice a day",
+            "the cough syrup"
+          ],
+          "answer": 1,
+          "wordId": "fr-a2u12-w29"
+        },
+        {
+          "id": "fr-a2u12-w30-et",
+          "type": "mc",
+          "prompt": "How do you say \"twice a day\"?",
+          "options": [
+            "deux fois par jour",
+            "une ordonnance",
+            "après le repas",
+            "le sirop"
+          ],
+          "answer": 0,
+          "wordId": "fr-a2u12-w30"
+        },
+        {
+          "id": "fr-a2-u12-l8-m",
+          "type": "match",
+          "prompt": "Match each pair",
+          "pairs": [
+            {
+              "wordId": "fr-a2u12-w29",
+              "target": "une ordonnance",
+              "english": "a prescription"
+            },
+            {
+              "wordId": "fr-a2u12-w30",
+              "target": "deux fois par jour",
+              "english": "twice a day"
+            },
+            {
+              "wordId": "fr-a2u12-w31",
+              "target": "avant de manger",
+              "english": "before eating"
+            },
+            {
+              "wordId": "fr-a2u12-w32",
+              "target": "après le repas",
+              "english": "after the meal"
+            }
+          ]
+        },
+        {
+          "id": "fr-a2u12-w31-te",
+          "type": "mc",
+          "prompt": "What does \"avant de manger\" mean?",
+          "speak": "avant de manger",
+          "options": [
+            "a prescription",
+            "the medicine",
+            "the pharmacy",
+            "before eating"
+          ],
+          "answer": 3,
+          "wordId": "fr-a2u12-w31"
+        },
+        {
+          "id": "fr-a2u12-w32-et",
+          "type": "mc",
+          "prompt": "How do you say \"after the meal\"?",
+          "options": [
+            "la pharmacie",
+            "avant de manger",
+            "après le repas",
+            "deux fois par jour"
+          ],
+          "answer": 2,
+          "wordId": "fr-a2u12-w32"
+        },
+        {
+          "id": "fr-a2-u12-l8-s",
+          "type": "translate",
+          "prompt": "Take this cough syrup twice a day",
+          "answer": [
+            "Prenez",
+            "ce",
+            "sirop",
+            "deux",
+            "fois",
+            "par",
+            "jour"
+          ],
+          "bank": [
+            "par",
+            "Prenez",
+            "deux",
+            "prendre",
+            "jour",
+            "ce",
+            "sirop",
+            "fois",
+            "cette"
+          ],
+          "wordIds": []
+        }
+      ],
+      "intro": [
+        {
+          "target": "une ordonnance",
+          "english": "a prescription"
+        },
+        {
+          "target": "deux fois par jour",
+          "english": "twice a day"
+        },
+        {
+          "target": "avant de manger",
+          "english": "before eating"
+        },
+        {
+          "target": "après le repas",
+          "english": "after the meal"
+        }
+      ]
+    },
+    {
+      "id": "fr-a2-u12-l9",
+      "title": "Seeing the doctor, part 1",
+      "theme": "seeing the doctor",
+      "exercises": [
+        {
+          "id": "fr-a2u12-w33-te",
+          "type": "mc",
+          "prompt": "What does \"l'infirmière\" mean?",
+          "speak": "l'infirmière",
+          "options": [
+            "the nurse",
+            "an injection",
+            "it is serious",
+            "since when"
+          ],
+          "answer": 0,
+          "wordId": "fr-a2u12-w33"
+        },
+        {
+          "id": "fr-a2u12-w34-et",
+          "type": "mc",
+          "prompt": "How do you say \"health\"?",
+          "options": [
+            "respirez",
+            "c'est grave",
+            "la santé",
+            "l'infirmière"
+          ],
+          "answer": 2,
+          "wordId": "fr-a2u12-w34"
+        },
+        {
+          "id": "fr-a2-u12-l9-m",
+          "type": "match",
+          "prompt": "Match each pair",
+          "pairs": [
+            {
+              "wordId": "fr-a2u12-w33",
+              "target": "l'infirmière",
+              "english": "the nurse"
+            },
+            {
+              "wordId": "fr-a2u12-w34",
+              "target": "la santé",
+              "english": "health"
+            },
+            {
+              "wordId": "fr-a2u12-w35",
+              "target": "une piqûre",
+              "english": "an injection"
+            },
+            {
+              "wordId": "fr-a2u12-w36",
+              "target": "depuis quand",
+              "english": "since when"
+            }
+          ]
+        },
+        {
+          "id": "fr-a2u12-w35-te",
+          "type": "mc",
+          "prompt": "What does \"une piqûre\" mean?",
+          "speak": "une piqûre",
+          "options": [
+            "it is serious",
+            "an injection",
+            "breathe",
+            "the nurse"
+          ],
+          "answer": 1,
+          "wordId": "fr-a2u12-w35"
+        },
+        {
+          "id": "fr-a2u12-w36-et",
+          "type": "mc",
+          "prompt": "How do you say \"since when\"?",
+          "options": [
+            "la santé",
+            "ouvrez la bouche",
+            "l'infirmière",
+            "depuis quand"
+          ],
+          "answer": 3,
+          "wordId": "fr-a2u12-w36"
+        },
+        {
+          "id": "fr-a2-u12-l9-s",
+          "type": "translate",
+          "prompt": "Open your mouth, please",
+          "answer": [
+            "Ouvrez",
+            "la",
+            "bouche",
+            "s'il",
+            "vous",
+            "plaît"
+          ],
+          "bank": [
+            "la",
+            "le",
+            "s'il",
+            "ouvrir",
+            "vous",
+            "plaît",
+            "bouche",
+            "Ouvrez"
+          ],
+          "wordIds": []
+        }
+      ],
+      "intro": [
+        {
+          "target": "l'infirmière",
+          "english": "the nurse"
+        },
+        {
+          "target": "la santé",
+          "english": "health"
+        },
+        {
+          "target": "une piqûre",
+          "english": "an injection"
+        },
+        {
+          "target": "depuis quand",
+          "english": "since when"
+        }
+      ],
+      "tip": {
+        "title": "Instructions",
+        "body": "Doctors use the vous form without the word vous: ouvrez, respirez, restez. Most of these end in ez. To a friend, say ouvre, respire, reste."
+      }
+    },
+    {
+      "id": "fr-a2-u12-l10",
+      "title": "Seeing the doctor, part 2",
+      "theme": "seeing the doctor",
+      "exercises": [
+        {
+          "id": "fr-a2u12-w37-te",
+          "type": "mc",
+          "prompt": "What does \"ouvrez la bouche\" mean?",
+          "speak": "ouvrez la bouche",
+          "options": [
+            "the nurse",
+            "open your mouth",
+            "since when",
+            "breathe"
+          ],
+          "answer": 1,
+          "wordId": "fr-a2u12-w37"
+        },
+        {
+          "id": "fr-a2u12-w38-et",
+          "type": "mc",
+          "prompt": "How do you say \"breathe\"?",
+          "options": [
+            "respirez",
+            "la santé",
+            "depuis quand",
+            "une piqûre"
+          ],
+          "answer": 0,
+          "wordId": "fr-a2u12-w38"
+        },
+        {
+          "id": "fr-a2-u12-l10-m",
+          "type": "match",
+          "prompt": "Match each pair",
+          "pairs": [
+            {
+              "wordId": "fr-a2u12-w37",
+              "target": "ouvrez la bouche",
+              "english": "open your mouth"
+            },
+            {
+              "wordId": "fr-a2u12-w38",
+              "target": "respirez",
+              "english": "breathe"
+            },
+            {
+              "wordId": "fr-a2u12-w39",
+              "target": "restez au lit",
+              "english": "stay in bed"
+            },
+            {
+              "wordId": "fr-a2u12-w40",
+              "target": "c'est grave",
+              "english": "it is serious"
+            }
+          ]
+        },
+        {
+          "id": "fr-a2u12-w39-te",
+          "type": "mc",
+          "prompt": "What does \"restez au lit\" mean?",
+          "speak": "restez au lit",
+          "options": [
+            "since when",
+            "the nurse",
+            "an injection",
+            "stay in bed"
+          ],
+          "answer": 3,
+          "wordId": "fr-a2u12-w39"
+        },
+        {
+          "id": "fr-a2u12-w40-et",
+          "type": "mc",
+          "prompt": "How do you say \"it is serious\"?",
+          "options": [
+            "c'est grave",
+            "depuis quand",
+            "la santé",
+            "respirez"
+          ],
+          "answer": 0,
+          "wordId": "fr-a2u12-w40"
+        },
+        {
+          "id": "fr-a2-u12-l10-s",
+          "type": "translate",
+          "prompt": "You must stay in bed",
+          "answer": [
+            "Vous",
+            "devez",
+            "rester",
+            "au",
+            "lit"
+          ],
+          "bank": [
+            "devez",
+            "lit",
+            "dois",
+            "au",
+            "restez",
+            "Vous",
+            "rester"
+          ],
+          "wordIds": []
+        }
+      ],
+      "intro": [
+        {
+          "target": "ouvrez la bouche",
+          "english": "open your mouth"
+        },
+        {
+          "target": "respirez",
+          "english": "breathe"
+        },
+        {
+          "target": "restez au lit",
+          "english": "stay in bed"
+        },
+        {
+          "target": "c'est grave",
+          "english": "it is serious"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "id": "fr-a2-u12-cp",
+    "title": "Unit 12 checkpoint",
+    "pool": [
+      {
+        "id": "fr-a2-u12-cp-fr-a2u12-w1",
+        "type": "mc",
+        "prompt": "What does \"j'ai mal à la tête\" mean?",
+        "speak": "j'ai mal à la tête",
+        "options": [
+          "health",
+          "breathe",
+          "I have a headache",
+          "the nurse"
+        ],
+        "answer": 2,
+        "wordId": "fr-a2u12-w1"
+      },
+      {
+        "id": "fr-a2-u12-cp-fr-a2u12-w2",
+        "type": "mc",
+        "prompt": "How do you say \"I have a stomach ache\"?",
+        "options": [
+          "enceinte",
+          "vous devez",
+          "restez au lit",
+          "j'ai mal au ventre"
+        ],
+        "answer": 3,
+        "wordId": "fr-a2u12-w2"
+      },
+      {
+        "id": "fr-a2-u12-cp-fr-a2u12-w3",
+        "type": "mc",
+        "prompt": "What does \"j'ai mal à la gorge\" mean?",
+        "speak": "j'ai mal à la gorge",
+        "options": [
+          "after the meal",
+          "I have a headache",
+          "the leg",
+          "I have a sore throat"
+        ],
+        "answer": 3,
+        "wordId": "fr-a2u12-w3"
+      },
+      {
+        "id": "fr-a2-u12-cp-fr-a2u12-w4",
+        "type": "mc",
+        "prompt": "How do you say \"my back hurts\"?",
+        "options": [
+          "le médicament",
+          "les comprimés",
+          "j'ai mal au dos",
+          "tu devrais"
+        ],
+        "answer": 2,
+        "wordId": "fr-a2u12-w4"
+      },
+      {
+        "id": "fr-a2-u12-cp-fr-a2u12-w5",
+        "type": "mc",
+        "prompt": "What does \"le ventre\" mean?",
+        "speak": "le ventre",
+        "options": [
+          "the stomach",
+          "pregnant",
+          "they must",
+          "breathe"
+        ],
+        "answer": 0,
+        "wordId": "fr-a2u12-w5"
+      },
+      {
+        "id": "fr-a2-u12-cp-fr-a2u12-w6",
+        "type": "mc",
+        "prompt": "How do you say \"the throat\"?",
+        "options": [
+          "il faut",
+          "le sirop",
+          "la pharmacie",
+          "la gorge"
+        ],
+        "answer": 3,
+        "wordId": "fr-a2u12-w6"
+      },
+      {
+        "id": "fr-a2-u12-cp-fr-a2u12-w7",
+        "type": "mc",
+        "prompt": "What does \"la jambe\" mean?",
+        "speak": "la jambe",
+        "options": [
+          "he must",
+          "I have a sore throat",
+          "the leg",
+          "breathe"
+        ],
+        "answer": 2,
+        "wordId": "fr-a2u12-w7"
+      },
+      {
+        "id": "fr-a2-u12-cp-fr-a2u12-w8",
+        "type": "mc",
+        "prompt": "How do you say \"the ear\"?",
+        "options": [
+          "nous devons",
+          "l'oreille",
+          "le ventre",
+          "tu dois"
+        ],
+        "answer": 1,
+        "wordId": "fr-a2u12-w8"
+      },
+      {
+        "id": "fr-a2-u12-cp-fr-a2u12-w9",
+        "type": "mc",
+        "prompt": "What does \"j'ai de la fièvre\" mean?",
+        "speak": "j'ai de la fièvre",
+        "options": [
+          "it is serious",
+          "a prescription",
+          "I have a fever",
+          "I am allergic"
+        ],
+        "answer": 2,
+        "wordId": "fr-a2u12-w9"
+      },
+      {
+        "id": "fr-a2-u12-cp-fr-a2u12-w10",
+        "type": "mc",
+        "prompt": "How do you say \"I am coughing\"?",
+        "options": [
+          "enceinte",
+          "j'ai mal à la tête",
+          "je tousse",
+          "le sirop"
+        ],
+        "answer": 2,
+        "wordId": "fr-a2u12-w10"
+      },
+      {
+        "id": "fr-a2-u12-cp-fr-a2u12-w11",
+        "type": "mc",
+        "prompt": "What does \"j'ai un rhume\" mean?",
+        "speak": "j'ai un rhume",
+        "options": [
+          "we must",
+          "I have a cold",
+          "I have a fever",
+          "I must"
+        ],
+        "answer": 1,
+        "wordId": "fr-a2u12-w11"
+      },
+      {
+        "id": "fr-a2-u12-cp-fr-a2u12-w12",
+        "type": "mc",
+        "prompt": "How do you say \"I have the flu\"?",
+        "options": [
+          "j'ai la grippe",
+          "je tousse",
+          "respirez",
+          "j'ai mal au dos"
+        ],
+        "answer": 0,
+        "wordId": "fr-a2u12-w12"
+      },
+      {
+        "id": "fr-a2-u12-cp-fr-a2u12-w13",
+        "type": "mc",
+        "prompt": "What does \"je me sens mal\" mean?",
+        "speak": "je me sens mal",
+        "options": [
+          "the throat",
+          "open your mouth",
+          "I have a cold",
+          "I feel unwell"
+        ],
+        "answer": 3,
+        "wordId": "fr-a2u12-w13"
+      },
+      {
+        "id": "fr-a2-u12-cp-fr-a2u12-w14",
+        "type": "mc",
+        "prompt": "How do you say \"I feel better\"?",
+        "options": [
+          "je me sens mieux",
+          "la santé",
+          "la jambe",
+          "j'ai la grippe"
+        ],
+        "answer": 0,
+        "wordId": "fr-a2u12-w14"
+      },
+      {
+        "id": "fr-a2-u12-cp-fr-a2u12-w15",
+        "type": "mc",
+        "prompt": "What does \"je suis allergique\" mean?",
+        "speak": "je suis allergique",
+        "options": [
+          "I feel better",
+          "I have the flu",
+          "I feel unwell",
+          "I am allergic"
+        ],
+        "answer": 3,
+        "wordId": "fr-a2u12-w15"
+      },
+      {
+        "id": "fr-a2-u12-cp-fr-a2u12-w16",
+        "type": "mc",
+        "prompt": "How do you say \"pregnant\"?",
+        "options": [
+          "enceinte",
+          "respirez",
+          "il doit",
+          "les comprimés"
+        ],
+        "answer": 0,
+        "wordId": "fr-a2u12-w16"
+      },
+      {
+        "id": "fr-a2-u12-cp-fr-a2u12-w17",
+        "type": "mc",
+        "prompt": "What does \"je dois\" mean?",
+        "speak": "je dois",
+        "options": [
+          "they must",
+          "I must",
+          "it is necessary to",
+          "I have the flu"
+        ],
+        "answer": 1,
+        "wordId": "fr-a2u12-w17"
+      },
+      {
+        "id": "fr-a2-u12-cp-fr-a2u12-w18",
+        "type": "mc",
+        "prompt": "How do you say \"you must\" to a friend?",
+        "options": [
+          "je tousse",
+          "avant de manger",
+          "la jambe",
+          "tu dois"
+        ],
+        "answer": 3,
+        "wordId": "fr-a2u12-w18"
+      },
+      {
+        "id": "fr-a2-u12-cp-fr-a2u12-w19",
+        "type": "mc",
+        "prompt": "What does \"il doit\" mean?",
+        "speak": "il doit",
+        "options": [
+          "the throat",
+          "we must",
+          "I am coughing",
+          "he must"
+        ],
+        "answer": 3,
+        "wordId": "fr-a2u12-w19"
+      },
+      {
+        "id": "fr-a2-u12-cp-fr-a2u12-w20",
+        "type": "mc",
+        "prompt": "How do you say \"we must\"?",
+        "options": [
+          "nous devons",
+          "avant de manger",
+          "une piqûre",
+          "depuis quand"
+        ],
+        "answer": 0,
+        "wordId": "fr-a2u12-w20"
+      },
+      {
+        "id": "fr-a2-u12-cp-fr-a2u12-w21",
+        "type": "mc",
+        "prompt": "What does \"vous devez\" mean?",
+        "speak": "vous devez",
+        "options": [
+          "I am coughing",
+          "you must",
+          "the ear",
+          "the nurse"
+        ],
+        "answer": 1,
+        "wordId": "fr-a2u12-w21"
+      },
+      {
+        "id": "fr-a2-u12-cp-fr-a2u12-w22",
+        "type": "mc",
+        "prompt": "How do you say \"they must\"?",
+        "options": [
+          "respirez",
+          "les comprimés",
+          "ils doivent",
+          "ouvrez la bouche"
+        ],
+        "answer": 2,
+        "wordId": "fr-a2u12-w22"
+      },
+      {
+        "id": "fr-a2-u12-cp-fr-a2u12-w23",
+        "type": "mc",
+        "prompt": "What does \"il faut\" mean?",
+        "speak": "il faut",
+        "options": [
+          "I have a headache",
+          "it is necessary to",
+          "after the meal",
+          "I feel unwell"
+        ],
+        "answer": 1,
+        "wordId": "fr-a2u12-w23"
+      },
+      {
+        "id": "fr-a2-u12-cp-fr-a2u12-w24",
+        "type": "mc",
+        "prompt": "How do you say \"you should\" to a friend?",
+        "options": [
+          "la pharmacie",
+          "les comprimés",
+          "tu devrais",
+          "il faut"
+        ],
+        "answer": 2,
+        "wordId": "fr-a2u12-w24"
+      },
+      {
+        "id": "fr-a2-u12-cp-fr-a2u12-w25",
+        "type": "mc",
+        "prompt": "What does \"la pharmacie\" mean?",
+        "speak": "la pharmacie",
+        "options": [
+          "a prescription",
+          "the pharmacy",
+          "since when",
+          "it is necessary to"
+        ],
+        "answer": 1,
+        "wordId": "fr-a2u12-w25"
+      },
+      {
+        "id": "fr-a2-u12-cp-fr-a2u12-w26",
+        "type": "mc",
+        "prompt": "How do you say \"the medicine\"?",
+        "options": [
+          "l'oreille",
+          "je me sens mieux",
+          "la santé",
+          "le médicament"
+        ],
+        "answer": 3,
+        "wordId": "fr-a2u12-w26"
+      },
+      {
+        "id": "fr-a2-u12-cp-fr-a2u12-w27",
+        "type": "mc",
+        "prompt": "What does \"les comprimés\" mean?",
+        "speak": "les comprimés",
+        "options": [
+          "the nurse",
+          "health",
+          "the tablets",
+          "my back hurts"
+        ],
+        "answer": 2,
+        "wordId": "fr-a2u12-w27"
+      },
+      {
+        "id": "fr-a2-u12-cp-fr-a2u12-w28",
+        "type": "mc",
+        "prompt": "How do you say \"the cough syrup\"?",
+        "options": [
+          "la santé",
+          "j'ai la grippe",
+          "le sirop",
+          "tu dois"
+        ],
+        "answer": 2,
+        "wordId": "fr-a2u12-w28"
+      },
+      {
+        "id": "fr-a2-u12-cp-fr-a2u12-w29",
+        "type": "mc",
+        "prompt": "What does \"une ordonnance\" mean?",
+        "speak": "une ordonnance",
+        "options": [
+          "they must",
+          "a prescription",
+          "my back hurts",
+          "before eating"
+        ],
+        "answer": 1,
+        "wordId": "fr-a2u12-w29"
+      },
+      {
+        "id": "fr-a2-u12-cp-fr-a2u12-w30",
+        "type": "mc",
+        "prompt": "How do you say \"twice a day\"?",
+        "options": [
+          "deux fois par jour",
+          "il doit",
+          "une ordonnance",
+          "la santé"
+        ],
+        "answer": 0,
+        "wordId": "fr-a2u12-w30"
+      },
+      {
+        "id": "fr-a2-u12-cp-fr-a2u12-w31",
+        "type": "mc",
+        "prompt": "What does \"avant de manger\" mean?",
+        "speak": "avant de manger",
+        "options": [
+          "before eating",
+          "twice a day",
+          "he must",
+          "the ear"
+        ],
+        "answer": 0,
+        "wordId": "fr-a2u12-w31"
+      },
+      {
+        "id": "fr-a2-u12-cp-fr-a2u12-w32",
+        "type": "mc",
+        "prompt": "How do you say \"after the meal\"?",
+        "options": [
+          "une ordonnance",
+          "il doit",
+          "la gorge",
+          "après le repas"
+        ],
+        "answer": 3,
+        "wordId": "fr-a2u12-w32"
+      },
+      {
+        "id": "fr-a2-u12-cp-fr-a2u12-w33",
+        "type": "mc",
+        "prompt": "What does \"l'infirmière\" mean?",
+        "speak": "l'infirmière",
+        "options": [
+          "I feel better",
+          "the nurse",
+          "twice a day",
+          "pregnant"
+        ],
+        "answer": 1,
+        "wordId": "fr-a2u12-w33"
+      },
+      {
+        "id": "fr-a2-u12-cp-fr-a2u12-w34",
+        "type": "mc",
+        "prompt": "How do you say \"health\"?",
+        "options": [
+          "la jambe",
+          "la santé",
+          "je tousse",
+          "j'ai mal au ventre"
+        ],
+        "answer": 1,
+        "wordId": "fr-a2u12-w34"
+      },
+      {
+        "id": "fr-a2-u12-cp-fr-a2u12-w35",
+        "type": "mc",
+        "prompt": "What does \"une piqûre\" mean?",
+        "speak": "une piqûre",
+        "options": [
+          "I feel better",
+          "the tablets",
+          "I have a sore throat",
+          "an injection"
+        ],
+        "answer": 3,
+        "wordId": "fr-a2u12-w35"
+      },
+      {
+        "id": "fr-a2-u12-cp-fr-a2u12-w36",
+        "type": "mc",
+        "prompt": "How do you say \"since when\"?",
+        "options": [
+          "depuis quand",
+          "avant de manger",
+          "l'oreille",
+          "respirez"
+        ],
+        "answer": 0,
+        "wordId": "fr-a2u12-w36"
+      },
+      {
+        "id": "fr-a2-u12-cp-fr-a2u12-w37",
+        "type": "mc",
+        "prompt": "What does \"ouvrez la bouche\" mean?",
+        "speak": "ouvrez la bouche",
+        "options": [
+          "I have a headache",
+          "open your mouth",
+          "health",
+          "breathe"
+        ],
+        "answer": 1,
+        "wordId": "fr-a2u12-w37"
+      },
+      {
+        "id": "fr-a2-u12-cp-fr-a2u12-w38",
+        "type": "mc",
+        "prompt": "How do you say \"breathe\"?",
+        "options": [
+          "respirez",
+          "j'ai la grippe",
+          "depuis quand",
+          "j'ai mal au ventre"
+        ],
+        "answer": 0,
+        "wordId": "fr-a2u12-w38"
+      },
+      {
+        "id": "fr-a2-u12-cp-fr-a2u12-w39",
+        "type": "mc",
+        "prompt": "What does \"restez au lit\" mean?",
+        "speak": "restez au lit",
+        "options": [
+          "it is serious",
+          "stay in bed",
+          "open your mouth",
+          "the throat"
+        ],
+        "answer": 1,
+        "wordId": "fr-a2u12-w39"
+      },
+      {
+        "id": "fr-a2-u12-cp-fr-a2u12-w40",
+        "type": "mc",
+        "prompt": "How do you say \"it is serious\"?",
+        "options": [
+          "je me sens mal",
+          "il doit",
+          "vous devez",
+          "c'est grave"
+        ],
+        "answer": 3,
+        "wordId": "fr-a2u12-w40"
+      },
+      {
+        "id": "fr-a2-u12-cp-l1-s1",
+        "type": "translate",
+        "prompt": "My leg hurts",
+        "answer": [
+          "J'ai",
+          "mal",
+          "à",
+          "la",
+          "jambe"
+        ],
+        "bank": [
+          "la",
+          "mal",
+          "J'ai",
+          "jambe",
+          "bras",
+          "à",
+          "au"
+        ],
+        "wordIds": []
+      },
+      {
+        "id": "fr-a2-u12-cp-l1-s2",
+        "type": "translate",
+        "prompt": "My foot has hurt since yesterday",
+        "answer": [
+          "J'ai",
+          "mal",
+          "au",
+          "pied",
+          "depuis",
+          "hier"
+        ],
+        "bank": [
+          "mal",
+          "J'ai",
+          "pied",
+          "demain",
+          "la",
+          "depuis",
+          "hier",
+          "au"
+        ],
+        "wordIds": []
+      },
+      {
+        "id": "fr-a2-u12-cp-l1-s3",
+        "type": "translate",
+        "prompt": "She has a headache",
+        "answer": [
+          "Elle",
+          "a",
+          "mal",
+          "à",
+          "la",
+          "tête"
+        ],
+        "bank": [
+          "tête",
+          "mal",
+          "a",
+          "à",
+          "au",
+          "la",
+          "ai",
+          "Elle"
+        ],
+        "wordIds": []
+      },
+      {
+        "id": "fr-a2-u12-cp-l2-s1",
+        "type": "translate",
+        "prompt": "I have been coughing for 2 days",
+        "answer": [
+          "Je",
+          "tousse",
+          "depuis",
+          "deux",
+          "jours"
+        ],
+        "bank": [
+          "tousse",
+          "jours",
+          "Je",
+          "tu",
+          "deux",
+          "depuis",
+          "hier"
+        ],
+        "wordIds": []
+      },
+      {
+        "id": "fr-a2-u12-cp-l2-s2",
+        "type": "translate",
+        "prompt": "I feel better today",
+        "answer": [
+          "Je",
+          "me",
+          "sens",
+          "mieux",
+          "aujourd'hui"
+        ],
+        "bank": [
+          "mal",
+          "hier",
+          "aujourd'hui",
+          "mieux",
+          "Je",
+          "sens",
+          "me"
+        ],
+        "wordIds": []
+      },
+      {
+        "id": "fr-a2-u12-cp-l2-s3",
+        "type": "translate",
+        "prompt": "I have a fever and I am coughing",
+        "answer": [
+          "J'ai",
+          "de",
+          "la",
+          "fièvre",
+          "et",
+          "je",
+          "tousse"
+        ],
+        "bank": [
+          "je",
+          "un",
+          "J'ai",
+          "et",
+          "fièvre",
+          "de",
+          "la",
+          "tousse",
+          "le"
+        ],
+        "wordIds": []
+      },
+      {
+        "id": "fr-a2-u12-cp-l3-s1",
+        "type": "translate",
+        "prompt": "You must drink a lot of water",
+        "answer": [
+          "Tu",
+          "dois",
+          "boire",
+          "beaucoup",
+          "d'eau"
+        ],
+        "bank": [
+          "doit",
+          "bois",
+          "beaucoup",
+          "dois",
+          "boire",
+          "Tu",
+          "d'eau"
+        ],
+        "wordIds": []
+      },
+      {
+        "id": "fr-a2-u12-cp-l3-s2",
+        "type": "translate",
+        "prompt": "I must see a doctor",
+        "answer": [
+          "Je",
+          "dois",
+          "voir",
+          "un",
+          "médecin"
+        ],
+        "bank": [
+          "doit",
+          "Je",
+          "dois",
+          "médecin",
+          "un",
+          "une",
+          "voir"
+        ],
+        "wordIds": []
+      },
+      {
+        "id": "fr-a2-u12-cp-l3-s3",
+        "type": "translate",
+        "prompt": "You should rest",
+        "answer": [
+          "Tu",
+          "devrais",
+          "te",
+          "reposer"
+        ],
+        "bank": [
+          "Tu",
+          "reposes",
+          "te",
+          "devrais",
+          "reposer",
+          "se"
+        ],
+        "wordIds": []
+      },
+      {
+        "id": "fr-a2-u12-cp-l4-s1",
+        "type": "translate",
+        "prompt": "Where is the pharmacy?",
+        "answer": [
+          "Où",
+          "est",
+          "la",
+          "pharmacie"
+        ],
+        "bank": [
+          "le",
+          "qui",
+          "Où",
+          "la",
+          "pharmacie",
+          "est"
+        ],
+        "wordIds": []
+      },
+      {
+        "id": "fr-a2-u12-cp-l4-s2",
+        "type": "translate",
+        "prompt": "Do you have a prescription?",
+        "answer": [
+          "Avez-vous",
+          "une",
+          "ordonnance"
+        ],
+        "bank": [
+          "un",
+          "Avez-vous",
+          "ordonnance",
+          "une",
+          "avoir"
+        ],
+        "wordIds": []
+      },
+      {
+        "id": "fr-a2-u12-cp-l4-s3",
+        "type": "translate",
+        "prompt": "Take this cough syrup twice a day",
+        "answer": [
+          "Prenez",
+          "ce",
+          "sirop",
+          "deux",
+          "fois",
+          "par",
+          "jour"
+        ],
+        "bank": [
+          "prendre",
+          "cette",
+          "fois",
+          "sirop",
+          "par",
+          "ce",
+          "Prenez",
+          "deux",
+          "jour"
+        ],
+        "wordIds": []
+      },
+      {
+        "id": "fr-a2-u12-cp-l5-s1",
+        "type": "translate",
+        "prompt": "You must stay in bed",
+        "answer": [
+          "Vous",
+          "devez",
+          "rester",
+          "au",
+          "lit"
+        ],
+        "bank": [
+          "rester",
+          "devez",
+          "au",
+          "lit",
+          "Vous",
+          "restez",
+          "dois"
+        ],
+        "wordIds": []
+      },
+      {
+        "id": "fr-a2-u12-cp-l5-s2",
+        "type": "translate",
+        "prompt": "How long have you been in pain?",
+        "answer": [
+          "Depuis",
+          "quand",
+          "avez-vous",
+          "mal"
+        ],
+        "bank": [
+          "où",
+          "combien",
+          "avez-vous",
+          "mal",
+          "Depuis",
+          "quand"
+        ],
+        "wordIds": []
+      },
+      {
+        "id": "fr-a2-u12-cp-l5-s3",
+        "type": "translate",
+        "prompt": "Open your mouth, please",
+        "answer": [
+          "Ouvrez",
+          "la",
+          "bouche",
+          "s'il",
+          "vous",
+          "plaît"
+        ],
+        "bank": [
+          "le",
+          "ouvrir",
+          "s'il",
+          "plaît",
+          "vous",
+          "la",
+          "bouche",
+          "Ouvrez"
+        ],
+        "wordIds": []
+      },
+      {
+        "id": "fr-a2-u12-cp-m1",
+        "type": "match",
+        "prompt": "Match each pair",
+        "pairs": [
+          {
+            "wordId": "fr-a2u12-w2",
+            "target": "j'ai mal au ventre",
+            "english": "I have a stomach ache"
+          },
+          {
+            "wordId": "fr-a2u12-w3",
+            "target": "j'ai mal à la gorge",
+            "english": "I have a sore throat"
+          },
+          {
+            "wordId": "fr-a2u12-w7",
+            "target": "la jambe",
+            "english": "the leg"
+          },
+          {
+            "wordId": "fr-a2u12-w5",
+            "target": "le ventre",
+            "english": "the stomach"
+          },
+          {
+            "wordId": "fr-a2u12-w4",
+            "target": "j'ai mal au dos",
+            "english": "my back hurts"
+          }
+        ]
+      },
+      {
+        "id": "fr-a2-u12-cp-m2",
+        "type": "match",
+        "prompt": "Match each pair",
+        "pairs": [
+          {
+            "wordId": "fr-a2u12-w11",
+            "target": "j'ai un rhume",
+            "english": "I have a cold"
+          },
+          {
+            "wordId": "fr-a2u12-w12",
+            "target": "j'ai la grippe",
+            "english": "I have the flu"
+          },
+          {
+            "wordId": "fr-a2u12-w13",
+            "target": "je me sens mal",
+            "english": "I feel unwell"
+          },
+          {
+            "wordId": "fr-a2u12-w14",
+            "target": "je me sens mieux",
+            "english": "I feel better"
+          },
+          {
+            "wordId": "fr-a2u12-w9",
+            "target": "j'ai de la fièvre",
+            "english": "I have a fever"
+          }
+        ]
+      },
+      {
+        "id": "fr-a2-u12-cp-m3",
+        "type": "match",
+        "prompt": "Match each pair",
+        "pairs": [
+          {
+            "wordId": "fr-a2u12-w22",
+            "target": "ils doivent",
+            "english": "they must"
+          },
+          {
+            "wordId": "fr-a2u12-w17",
+            "target": "je dois",
+            "english": "I must"
+          },
+          {
+            "wordId": "fr-a2u12-w20",
+            "target": "nous devons",
+            "english": "we must"
+          },
+          {
+            "wordId": "fr-a2u12-w19",
+            "target": "il doit",
+            "english": "he must"
+          },
+          {
+            "wordId": "fr-a2u12-w24",
+            "target": "tu devrais",
+            "english": "you should"
+          }
+        ]
+      },
+      {
+        "id": "fr-a2-u12-cp-m4",
+        "type": "match",
+        "prompt": "Match each pair",
+        "pairs": [
+          {
+            "wordId": "fr-a2u12-w30",
+            "target": "deux fois par jour",
+            "english": "twice a day"
+          },
+          {
+            "wordId": "fr-a2u12-w32",
+            "target": "après le repas",
+            "english": "after the meal"
+          },
+          {
+            "wordId": "fr-a2u12-w26",
+            "target": "le médicament",
+            "english": "the medicine"
+          },
+          {
+            "wordId": "fr-a2u12-w25",
+            "target": "la pharmacie",
+            "english": "the pharmacy"
+          },
+          {
+            "wordId": "fr-a2u12-w27",
+            "target": "les comprimés",
+            "english": "the tablets"
+          }
+        ]
+      },
+      {
+        "id": "fr-a2-u12-cp-m5",
+        "type": "match",
+        "prompt": "Match each pair",
+        "pairs": [
+          {
+            "wordId": "fr-a2u12-w35",
+            "target": "une piqûre",
+            "english": "an injection"
+          },
+          {
+            "wordId": "fr-a2u12-w40",
+            "target": "c'est grave",
+            "english": "it is serious"
+          },
+          {
+            "wordId": "fr-a2u12-w34",
+            "target": "la santé",
+            "english": "health"
+          },
+          {
+            "wordId": "fr-a2u12-w33",
+            "target": "l'infirmière",
+            "english": "the nurse"
+          },
+          {
+            "wordId": "fr-a2u12-w39",
+            "target": "restez au lit",
+            "english": "stay in bed"
+          }
+        ]
+      }
+    ],
+    "draw": 20
+  }
+}

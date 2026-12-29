@@ -1,0 +1,2357 @@
+{
+  "lang": "es",
+  "unit": 11,
+  "level": "A2",
+  "title": "Shopping and comparing",
+  "blurb": "Compare things, say what you prefer and shop for clothes.",
+  "speechLang": "es-ES",
+  "lessons": [
+    {
+      "id": "es-a2-u11-l1",
+      "title": "More and less, part 1",
+      "theme": "more and less",
+      "exercises": [
+        {
+          "id": "es-a2u11-w1-te",
+          "type": "mc",
+          "prompt": "What does \"más\" mean?",
+          "speak": "más",
+          "options": [
+            "less",
+            "more",
+            "cheaper",
+            "better"
+          ],
+          "answer": 1,
+          "wordId": "es-a2u11-w1"
+        },
+        {
+          "id": "es-a2u11-w2-et",
+          "type": "mc",
+          "prompt": "How do you say \"less\"?",
+          "options": [
+            "más caro",
+            "más barato",
+            "más pequeño",
+            "menos"
+          ],
+          "answer": 3,
+          "wordId": "es-a2u11-w2"
+        },
+        {
+          "id": "es-a2-u11-l1-m",
+          "type": "match",
+          "prompt": "Match each pair",
+          "pairs": [
+            {
+              "wordId": "es-a2u11-w1",
+              "target": "más",
+              "english": "more"
+            },
+            {
+              "wordId": "es-a2u11-w2",
+              "target": "menos",
+              "english": "less"
+            },
+            {
+              "wordId": "es-a2u11-w3",
+              "target": "más grande",
+              "english": "bigger"
+            },
+            {
+              "wordId": "es-a2u11-w4",
+              "target": "más pequeño",
+              "english": "smaller"
+            }
+          ]
+        },
+        {
+          "id": "es-a2u11-w3-te",
+          "type": "mc",
+          "prompt": "What does \"más grande\" mean?",
+          "speak": "más grande",
+          "options": [
+            "more expensive",
+            "bigger",
+            "as big as",
+            "less"
+          ],
+          "answer": 1,
+          "wordId": "es-a2u11-w3"
+        },
+        {
+          "id": "es-a2u11-w4-et",
+          "type": "mc",
+          "prompt": "How do you say \"smaller\"?",
+          "options": [
+            "más pequeño",
+            "más caro",
+            "tan grande como",
+            "menos"
+          ],
+          "answer": 0,
+          "wordId": "es-a2u11-w4"
+        },
+        {
+          "id": "es-a2-u11-l1-s",
+          "type": "translate",
+          "prompt": "The train is faster than the bus",
+          "answer": [
+            "El",
+            "tren",
+            "es",
+            "más",
+            "rápido",
+            "que",
+            "el",
+            "autobús"
+          ],
+          "bank": [
+            "muy",
+            "tren",
+            "el",
+            "es",
+            "rápido",
+            "menos",
+            "El",
+            "autobús",
+            "más",
+            "que"
+          ],
+          "wordIds": []
+        }
+      ],
+      "intro": [
+        {
+          "target": "más",
+          "english": "more"
+        },
+        {
+          "target": "menos",
+          "english": "less"
+        },
+        {
+          "target": "más grande",
+          "english": "bigger"
+        },
+        {
+          "target": "más pequeño",
+          "english": "smaller"
+        }
+      ],
+      "tip": {
+        "title": "Comparing",
+        "body": "Use más or menos before the word, and que for than. El tren es más rápido que el autobús. Better and worse have their own words: mejor and peor."
+      }
+    },
+    {
+      "id": "es-a2-u11-l2",
+      "title": "More and less, part 2",
+      "theme": "more and less",
+      "exercises": [
+        {
+          "id": "es-a2u11-w5-te",
+          "type": "mc",
+          "prompt": "What does \"más caro\" mean?",
+          "speak": "más caro",
+          "options": [
+            "more",
+            "bigger",
+            "more expensive",
+            "as big as"
+          ],
+          "answer": 2,
+          "wordId": "es-a2u11-w5"
+        },
+        {
+          "id": "es-a2u11-w6-et",
+          "type": "mc",
+          "prompt": "How do you say \"cheaper\"?",
+          "options": [
+            "más",
+            "más barato",
+            "menos",
+            "más pequeño"
+          ],
+          "answer": 1,
+          "wordId": "es-a2u11-w6"
+        },
+        {
+          "id": "es-a2-u11-l2-m",
+          "type": "match",
+          "prompt": "Match each pair",
+          "pairs": [
+            {
+              "wordId": "es-a2u11-w5",
+              "target": "más caro",
+              "english": "more expensive"
+            },
+            {
+              "wordId": "es-a2u11-w6",
+              "target": "más barato",
+              "english": "cheaper"
+            },
+            {
+              "wordId": "es-a2u11-w7",
+              "target": "mejor",
+              "english": "better"
+            },
+            {
+              "wordId": "es-a2u11-w8",
+              "target": "tan grande como",
+              "english": "as big as"
+            }
+          ]
+        },
+        {
+          "id": "es-a2u11-w7-te",
+          "type": "mc",
+          "prompt": "What does \"mejor\" mean?",
+          "speak": "mejor",
+          "options": [
+            "better",
+            "more expensive",
+            "as big as",
+            "bigger"
+          ],
+          "answer": 0,
+          "wordId": "es-a2u11-w7"
+        },
+        {
+          "id": "es-a2u11-w8-et",
+          "type": "mc",
+          "prompt": "How do you say \"as big as\"?",
+          "options": [
+            "más pequeño",
+            "más barato",
+            "más grande",
+            "tan grande como"
+          ],
+          "answer": 3,
+          "wordId": "es-a2u11-w8"
+        },
+        {
+          "id": "es-a2-u11-l2-s",
+          "type": "translate",
+          "prompt": "This bag is cheaper than the suitcase",
+          "answer": [
+            "Esta",
+            "bolsa",
+            "es",
+            "más",
+            "barata",
+            "que",
+            "la",
+            "maleta"
+          ],
+          "bank": [
+            "este",
+            "Esta",
+            "maleta",
+            "bolsa",
+            "barata",
+            "la",
+            "es",
+            "cara",
+            "más",
+            "que"
+          ],
+          "wordIds": []
+        }
+      ],
+      "intro": [
+        {
+          "target": "más caro",
+          "english": "more expensive"
+        },
+        {
+          "target": "más barato",
+          "english": "cheaper"
+        },
+        {
+          "target": "mejor",
+          "english": "better"
+        },
+        {
+          "target": "tan grande como",
+          "english": "as big as"
+        }
+      ]
+    },
+    {
+      "id": "es-a2-u11-l3",
+      "title": "This one or that one, part 1",
+      "theme": "this one or that one",
+      "exercises": [
+        {
+          "id": "es-a2u11-w9-te",
+          "type": "mc",
+          "prompt": "What does \"este vestido\" mean?",
+          "speak": "este vestido",
+          "options": [
+            "this dress",
+            "these shoes",
+            "the other one",
+            "that dress"
+          ],
+          "answer": 0,
+          "wordId": "es-a2u11-w9"
+        },
+        {
+          "id": "es-a2u11-w10-et",
+          "type": "mc",
+          "prompt": "How do you say \"this shirt\"?",
+          "options": [
+            "aquel hotel",
+            "estos zapatos",
+            "esta camisa",
+            "el otro"
+          ],
+          "answer": 2,
+          "wordId": "es-a2u11-w10"
+        },
+        {
+          "id": "es-a2-u11-l3-m",
+          "type": "match",
+          "prompt": "Match each pair",
+          "pairs": [
+            {
+              "wordId": "es-a2u11-w9",
+              "target": "este vestido",
+              "english": "this dress"
+            },
+            {
+              "wordId": "es-a2u11-w10",
+              "target": "esta camisa",
+              "english": "this shirt"
+            },
+            {
+              "wordId": "es-a2u11-w11",
+              "target": "estos zapatos",
+              "english": "these shoes"
+            },
+            {
+              "wordId": "es-a2u11-w12",
+              "target": "estas llaves",
+              "english": "these keys"
+            }
+          ]
+        },
+        {
+          "id": "es-a2u11-w11-te",
+          "type": "mc",
+          "prompt": "What does \"estos zapatos\" mean?",
+          "speak": "estos zapatos",
+          "options": [
+            "these keys",
+            "these shoes",
+            "that dress",
+            "this dress"
+          ],
+          "answer": 1,
+          "wordId": "es-a2u11-w11"
+        },
+        {
+          "id": "es-a2u11-w12-et",
+          "type": "mc",
+          "prompt": "How do you say \"these keys\"?",
+          "options": [
+            "ese vestido",
+            "aquel hotel",
+            "estas llaves",
+            "esta camisa"
+          ],
+          "answer": 2,
+          "wordId": "es-a2u11-w12"
+        },
+        {
+          "id": "es-a2-u11-l3-s",
+          "type": "translate",
+          "prompt": "This dress is very pretty",
+          "answer": [
+            "Este",
+            "vestido",
+            "es",
+            "muy",
+            "bonito"
+          ],
+          "bank": [
+            "es",
+            "muy",
+            "vestido",
+            "esta",
+            "Este",
+            "bonito",
+            "bonita"
+          ],
+          "wordIds": []
+        }
+      ],
+      "intro": [
+        {
+          "target": "este vestido",
+          "english": "this dress"
+        },
+        {
+          "target": "esta camisa",
+          "english": "this shirt"
+        },
+        {
+          "target": "estos zapatos",
+          "english": "these shoes"
+        },
+        {
+          "target": "estas llaves",
+          "english": "these keys"
+        }
+      ],
+      "tip": {
+        "title": "This and that",
+        "body": "Este and estos go with el words, esta and estas with la words. Use ese or esa for that. Use aquel or aquella for something further away."
+      }
+    },
+    {
+      "id": "es-a2-u11-l4",
+      "title": "This one or that one, part 2",
+      "theme": "this one or that one",
+      "exercises": [
+        {
+          "id": "es-a2u11-w13-te",
+          "type": "mc",
+          "prompt": "What does \"ese vestido\" mean?",
+          "speak": "ese vestido",
+          "options": [
+            "that hotel over there",
+            "that dress",
+            "these keys",
+            "this shirt"
+          ],
+          "answer": 1,
+          "wordId": "es-a2u11-w13"
+        },
+        {
+          "id": "es-a2u11-w14-et",
+          "type": "mc",
+          "prompt": "How do you say \"that shirt\"?",
+          "options": [
+            "esa camisa",
+            "esta camisa",
+            "el otro",
+            "este vestido"
+          ],
+          "answer": 0,
+          "wordId": "es-a2u11-w14"
+        },
+        {
+          "id": "es-a2-u11-l4-m",
+          "type": "match",
+          "prompt": "Match each pair",
+          "pairs": [
+            {
+              "wordId": "es-a2u11-w13",
+              "target": "ese vestido",
+              "english": "that dress"
+            },
+            {
+              "wordId": "es-a2u11-w14",
+              "target": "esa camisa",
+              "english": "that shirt"
+            },
+            {
+              "wordId": "es-a2u11-w15",
+              "target": "aquel hotel",
+              "english": "that hotel over there"
+            },
+            {
+              "wordId": "es-a2u11-w16",
+              "target": "el otro",
+              "english": "the other one"
+            }
+          ]
+        },
+        {
+          "id": "es-a2u11-w15-te",
+          "type": "mc",
+          "prompt": "What does \"aquel hotel\" mean?",
+          "speak": "aquel hotel",
+          "options": [
+            "these keys",
+            "this shirt",
+            "that dress",
+            "that hotel over there"
+          ],
+          "answer": 3,
+          "wordId": "es-a2u11-w15"
+        },
+        {
+          "id": "es-a2u11-w16-et",
+          "type": "mc",
+          "prompt": "How do you say \"the other one\"?",
+          "options": [
+            "esta camisa",
+            "el otro",
+            "esa camisa",
+            "estos zapatos"
+          ],
+          "answer": 1,
+          "wordId": "es-a2u11-w16"
+        },
+        {
+          "id": "es-a2-u11-l4-s",
+          "type": "translate",
+          "prompt": "I would like that one, please",
+          "answer": [
+            "Quisiera",
+            "ese",
+            "por",
+            "favor"
+          ],
+          "bank": [
+            "ese",
+            "favor",
+            "este",
+            "estos",
+            "por",
+            "Quisiera"
+          ],
+          "wordIds": []
+        }
+      ],
+      "intro": [
+        {
+          "target": "ese vestido",
+          "english": "that dress"
+        },
+        {
+          "target": "esa camisa",
+          "english": "that shirt"
+        },
+        {
+          "target": "aquel hotel",
+          "english": "that hotel over there"
+        },
+        {
+          "target": "el otro",
+          "english": "the other one"
+        }
+      ]
+    },
+    {
+      "id": "es-a2-u11-l5",
+      "title": "What you prefer, part 1",
+      "theme": "what you prefer",
+      "exercises": [
+        {
+          "id": "es-a2u11-w17-te",
+          "type": "mc",
+          "prompt": "What does \"prefiero\" mean?",
+          "speak": "prefiero",
+          "options": [
+            "he or she prefers",
+            "the worst",
+            "you prefer",
+            "I prefer"
+          ],
+          "answer": 3,
+          "wordId": "es-a2u11-w17"
+        },
+        {
+          "id": "es-a2u11-w18-et",
+          "type": "mc",
+          "prompt": "How do you say \"you prefer\" to a friend?",
+          "options": [
+            "prefieres",
+            "el más barato",
+            "el peor",
+            "creo que"
+          ],
+          "answer": 0,
+          "wordId": "es-a2u11-w18"
+        },
+        {
+          "id": "es-a2-u11-l5-m",
+          "type": "match",
+          "prompt": "Match each pair",
+          "pairs": [
+            {
+              "wordId": "es-a2u11-w17",
+              "target": "prefiero",
+              "english": "I prefer"
+            },
+            {
+              "wordId": "es-a2u11-w18",
+              "target": "prefieres",
+              "english": "you prefer"
+            },
+            {
+              "wordId": "es-a2u11-w19",
+              "target": "prefiere",
+              "english": "he or she prefers"
+            },
+            {
+              "wordId": "es-a2u11-w20",
+              "target": "creo que",
+              "english": "I think that"
+            }
+          ]
+        },
+        {
+          "id": "es-a2u11-w19-te",
+          "type": "mc",
+          "prompt": "What does \"prefiere\" mean?",
+          "speak": "prefiere",
+          "options": [
+            "I think that",
+            "I prefer",
+            "he or she prefers",
+            "you prefer"
+          ],
+          "answer": 2,
+          "wordId": "es-a2u11-w19"
+        },
+        {
+          "id": "es-a2u11-w20-et",
+          "type": "mc",
+          "prompt": "How do you say \"I think that\"?",
+          "options": [
+            "creo que",
+            "el mejor",
+            "el más barato",
+            "el más caro"
+          ],
+          "answer": 0,
+          "wordId": "es-a2u11-w20"
+        },
+        {
+          "id": "es-a2-u11-l5-s",
+          "type": "translate",
+          "prompt": "I think that it is difficult",
+          "answer": [
+            "Creo",
+            "que",
+            "es",
+            "difícil"
+          ],
+          "bank": [
+            "es",
+            "que",
+            "difícil",
+            "son",
+            "fácil",
+            "Creo"
+          ],
+          "wordIds": []
+        }
+      ],
+      "intro": [
+        {
+          "target": "prefiero",
+          "english": "I prefer"
+        },
+        {
+          "target": "prefieres",
+          "english": "you prefer (informal)"
+        },
+        {
+          "target": "prefiere",
+          "english": "he or she prefers"
+        },
+        {
+          "target": "creo que",
+          "english": "I think that"
+        }
+      ],
+      "tip": {
+        "title": "The most and the best",
+        "body": "Add el or la before más to say the most: el más caro, la más barata. The best is el mejor or la mejor. Preferir changes e to ie: prefiero, prefieres, prefiere."
+      }
+    },
+    {
+      "id": "es-a2-u11-l6",
+      "title": "What you prefer, part 2",
+      "theme": "what you prefer",
+      "exercises": [
+        {
+          "id": "es-a2u11-w21-te",
+          "type": "mc",
+          "prompt": "What does \"el mejor\" mean?",
+          "speak": "el mejor",
+          "options": [
+            "the worst",
+            "I prefer",
+            "the most expensive",
+            "the best"
+          ],
+          "answer": 3,
+          "wordId": "es-a2u11-w21"
+        },
+        {
+          "id": "es-a2u11-w22-et",
+          "type": "mc",
+          "prompt": "How do you say \"the worst\"?",
+          "options": [
+            "el mejor",
+            "el más caro",
+            "prefiere",
+            "el peor"
+          ],
+          "answer": 3,
+          "wordId": "es-a2u11-w22"
+        },
+        {
+          "id": "es-a2-u11-l6-m",
+          "type": "match",
+          "prompt": "Match each pair",
+          "pairs": [
+            {
+              "wordId": "es-a2u11-w21",
+              "target": "el mejor",
+              "english": "the best"
+            },
+            {
+              "wordId": "es-a2u11-w22",
+              "target": "el peor",
+              "english": "the worst"
+            },
+            {
+              "wordId": "es-a2u11-w23",
+              "target": "el más caro",
+              "english": "the most expensive"
+            },
+            {
+              "wordId": "es-a2u11-w24",
+              "target": "el más barato",
+              "english": "the cheapest"
+            }
+          ]
+        },
+        {
+          "id": "es-a2u11-w23-te",
+          "type": "mc",
+          "prompt": "What does \"el más caro\" mean?",
+          "speak": "el más caro",
+          "options": [
+            "he or she prefers",
+            "the most expensive",
+            "the best",
+            "the worst"
+          ],
+          "answer": 1,
+          "wordId": "es-a2u11-w23"
+        },
+        {
+          "id": "es-a2u11-w24-et",
+          "type": "mc",
+          "prompt": "How do you say \"the cheapest\"?",
+          "options": [
+            "el peor",
+            "prefiero",
+            "el más caro",
+            "el más barato"
+          ],
+          "answer": 3,
+          "wordId": "es-a2u11-w24"
+        },
+        {
+          "id": "es-a2-u11-l6-s",
+          "type": "translate",
+          "prompt": "This is the best restaurant in the city",
+          "answer": [
+            "Este",
+            "es",
+            "el",
+            "mejor",
+            "restaurante",
+            "de",
+            "la",
+            "ciudad"
+          ],
+          "bank": [
+            "Este",
+            "es",
+            "el",
+            "la",
+            "restaurante",
+            "ciudad",
+            "de",
+            "mejor",
+            "peor",
+            "buena"
+          ],
+          "wordIds": []
+        }
+      ],
+      "intro": [
+        {
+          "target": "el mejor",
+          "english": "the best"
+        },
+        {
+          "target": "el peor",
+          "english": "the worst"
+        },
+        {
+          "target": "el más caro",
+          "english": "the most expensive"
+        },
+        {
+          "target": "el más barato",
+          "english": "the cheapest"
+        }
+      ]
+    },
+    {
+      "id": "es-a2-u11-l7",
+      "title": "Trying things on, part 1",
+      "theme": "trying things on",
+      "exercises": [
+        {
+          "id": "es-a2u11-w25-te",
+          "type": "mc",
+          "prompt": "What does \"probarse\" mean?",
+          "speak": "probarse",
+          "options": [
+            "to try on",
+            "I'll take it",
+            "too big",
+            "my size"
+          ],
+          "answer": 0,
+          "wordId": "es-a2u11-w25"
+        },
+        {
+          "id": "es-a2u11-w26-et",
+          "type": "mc",
+          "prompt": "How do you say \"my size\"?",
+          "options": [
+            "me queda bien",
+            "demasiado grande",
+            "mi talla",
+            "me lo llevo"
+          ],
+          "answer": 2,
+          "wordId": "es-a2u11-w26"
+        },
+        {
+          "id": "es-a2-u11-l7-m",
+          "type": "match",
+          "prompt": "Match each pair",
+          "pairs": [
+            {
+              "wordId": "es-a2u11-w25",
+              "target": "probarse",
+              "english": "to try on"
+            },
+            {
+              "wordId": "es-a2u11-w26",
+              "target": "mi talla",
+              "english": "my size"
+            },
+            {
+              "wordId": "es-a2u11-w27",
+              "target": "demasiado grande",
+              "english": "too big"
+            },
+            {
+              "wordId": "es-a2u11-w28",
+              "target": "demasiado pequeño",
+              "english": "too small"
+            }
+          ]
+        },
+        {
+          "id": "es-a2u11-w27-te",
+          "type": "mc",
+          "prompt": "What does \"demasiado grande\" mean?",
+          "speak": "demasiado grande",
+          "options": [
+            "I'll think about it",
+            "I'll take it",
+            "too big",
+            "to try on"
+          ],
+          "answer": 2,
+          "wordId": "es-a2u11-w27"
+        },
+        {
+          "id": "es-a2u11-w28-et",
+          "type": "mc",
+          "prompt": "How do you say \"too small\"?",
+          "options": [
+            "lo voy a pensar",
+            "demasiado grande",
+            "demasiado pequeño",
+            "probarse"
+          ],
+          "answer": 2,
+          "wordId": "es-a2u11-w28"
+        },
+        {
+          "id": "es-a2-u11-l7-s",
+          "type": "translate",
+          "prompt": "This jacket is too small",
+          "answer": [
+            "Esta",
+            "chaqueta",
+            "es",
+            "demasiado",
+            "pequeña"
+          ],
+          "bank": [
+            "este",
+            "demasiado",
+            "es",
+            "Esta",
+            "chaqueta",
+            "pequeña",
+            "grande"
+          ],
+          "wordIds": []
+        }
+      ],
+      "intro": [
+        {
+          "target": "probarse",
+          "english": "to try on"
+        },
+        {
+          "target": "mi talla",
+          "english": "my size"
+        },
+        {
+          "target": "demasiado grande",
+          "english": "too big"
+        },
+        {
+          "target": "demasiado pequeño",
+          "english": "too small"
+        }
+      ],
+      "tip": {
+        "title": "How it fits",
+        "body": "Say me queda bien for one item and me quedan bien for more than one. Este vestido me queda bien. Estos zapatos me quedan bien."
+      }
+    },
+    {
+      "id": "es-a2-u11-l8",
+      "title": "Trying things on, part 2",
+      "theme": "trying things on",
+      "exercises": [
+        {
+          "id": "es-a2u11-w29-te",
+          "type": "mc",
+          "prompt": "What does \"el probador\" mean?",
+          "speak": "el probador",
+          "options": [
+            "to try on",
+            "I'll take it",
+            "the fitting room",
+            "I'll think about it"
+          ],
+          "answer": 2,
+          "wordId": "es-a2u11-w29"
+        },
+        {
+          "id": "es-a2u11-w30-et",
+          "type": "mc",
+          "prompt": "How do you say \"it fits me well\"?",
+          "options": [
+            "el probador",
+            "demasiado grande",
+            "me lo llevo",
+            "me queda bien"
+          ],
+          "answer": 3,
+          "wordId": "es-a2u11-w30"
+        },
+        {
+          "id": "es-a2-u11-l8-m",
+          "type": "match",
+          "prompt": "Match each pair",
+          "pairs": [
+            {
+              "wordId": "es-a2u11-w29",
+              "target": "el probador",
+              "english": "the fitting room"
+            },
+            {
+              "wordId": "es-a2u11-w30",
+              "target": "me queda bien",
+              "english": "it fits me well"
+            },
+            {
+              "wordId": "es-a2u11-w31",
+              "target": "me lo llevo",
+              "english": "I'll take it"
+            },
+            {
+              "wordId": "es-a2u11-w32",
+              "target": "lo voy a pensar",
+              "english": "I'll think about it"
+            }
+          ]
+        },
+        {
+          "id": "es-a2u11-w31-te",
+          "type": "mc",
+          "prompt": "What does \"me lo llevo\" mean?",
+          "speak": "me lo llevo",
+          "options": [
+            "I'll take it",
+            "I'll think about it",
+            "my size",
+            "too big"
+          ],
+          "answer": 0,
+          "wordId": "es-a2u11-w31"
+        },
+        {
+          "id": "es-a2u11-w32-et",
+          "type": "mc",
+          "prompt": "How do you say \"I'll think about it\"?",
+          "options": [
+            "mi talla",
+            "lo voy a pensar",
+            "me queda bien",
+            "el probador"
+          ],
+          "answer": 1,
+          "wordId": "es-a2u11-w32"
+        },
+        {
+          "id": "es-a2-u11-l8-s",
+          "type": "translate",
+          "prompt": "Do you have my size?",
+          "answer": [
+            "Tiene",
+            "mi",
+            "talla"
+          ],
+          "bank": [
+            "Tiene",
+            "tengo",
+            "tu",
+            "talla",
+            "mi"
+          ],
+          "wordIds": []
+        }
+      ],
+      "intro": [
+        {
+          "target": "el probador",
+          "english": "the fitting room"
+        },
+        {
+          "target": "me queda bien",
+          "english": "it fits me well"
+        },
+        {
+          "target": "me lo llevo",
+          "english": "I'll take it"
+        },
+        {
+          "target": "lo voy a pensar",
+          "english": "I'll think about it"
+        }
+      ]
+    },
+    {
+      "id": "es-a2-u11-l9",
+      "title": "At the shop, part 1",
+      "theme": "at the shop",
+      "exercises": [
+        {
+          "id": "es-a2u11-w33-te",
+          "type": "mc",
+          "prompt": "What does \"la oferta\" mean?",
+          "speak": "la oferta",
+          "options": [
+            "the shop assistant",
+            "the special offer",
+            "a discount",
+            "free (no cost)"
+          ],
+          "answer": 1,
+          "wordId": "es-a2u11-w33"
+        },
+        {
+          "id": "es-a2u11-w34-et",
+          "type": "mc",
+          "prompt": "How do you say \"the sales\"?",
+          "options": [
+            "el recibo",
+            "el vendedor",
+            "gratis",
+            "las rebajas"
+          ],
+          "answer": 3,
+          "wordId": "es-a2u11-w34"
+        },
+        {
+          "id": "es-a2-u11-l9-m",
+          "type": "match",
+          "prompt": "Match each pair",
+          "pairs": [
+            {
+              "wordId": "es-a2u11-w33",
+              "target": "la oferta",
+              "english": "the special offer"
+            },
+            {
+              "wordId": "es-a2u11-w34",
+              "target": "las rebajas",
+              "english": "the sales"
+            },
+            {
+              "wordId": "es-a2u11-w35",
+              "target": "un descuento",
+              "english": "a discount"
+            },
+            {
+              "wordId": "es-a2u11-w36",
+              "target": "gratis",
+              "english": "free (no cost)"
+            }
+          ]
+        },
+        {
+          "id": "es-a2u11-w35-te",
+          "type": "mc",
+          "prompt": "What does \"un descuento\" mean?",
+          "speak": "un descuento",
+          "options": [
+            "a discount",
+            "the special offer",
+            "the shop assistant",
+            "free (no cost)"
+          ],
+          "answer": 0,
+          "wordId": "es-a2u11-w35"
+        },
+        {
+          "id": "es-a2u11-w36-et",
+          "type": "mc",
+          "prompt": "How do you say \"free (no cost)\"?",
+          "options": [
+            "devolver",
+            "la oferta",
+            "gratis",
+            "el recibo"
+          ],
+          "answer": 2,
+          "wordId": "es-a2u11-w36"
+        },
+        {
+          "id": "es-a2-u11-l9-s",
+          "type": "translate",
+          "prompt": "There is a discount today",
+          "answer": [
+            "Hay",
+            "un",
+            "descuento",
+            "hoy"
+          ],
+          "bank": [
+            "descuento",
+            "Hay",
+            "una",
+            "son",
+            "un",
+            "hoy"
+          ],
+          "wordIds": []
+        }
+      ],
+      "intro": [
+        {
+          "target": "la oferta",
+          "english": "the special offer"
+        },
+        {
+          "target": "las rebajas",
+          "english": "the sales"
+        },
+        {
+          "target": "un descuento",
+          "english": "a discount"
+        },
+        {
+          "target": "gratis",
+          "english": "free (no cost)"
+        }
+      ],
+      "tip": {
+        "title": "Asking politely",
+        "body": "Start with quisiera plus a verb: quisiera cambiar esta camisa. Add por favor at the end. To ask the price, say ¿Cuánto cuesta?"
+      }
+    },
+    {
+      "id": "es-a2-u11-l10",
+      "title": "At the shop, part 2",
+      "theme": "at the shop",
+      "exercises": [
+        {
+          "id": "es-a2u11-w37-te",
+          "type": "mc",
+          "prompt": "What does \"el recibo\" mean?",
+          "speak": "el recibo",
+          "options": [
+            "to return an item",
+            "free (no cost)",
+            "the receipt",
+            "the sales"
+          ],
+          "answer": 2,
+          "wordId": "es-a2u11-w37"
+        },
+        {
+          "id": "es-a2u11-w38-et",
+          "type": "mc",
+          "prompt": "How do you say \"to exchange\"?",
+          "options": [
+            "cambiar",
+            "gratis",
+            "devolver",
+            "el vendedor"
+          ],
+          "answer": 0,
+          "wordId": "es-a2u11-w38"
+        },
+        {
+          "id": "es-a2-u11-l10-m",
+          "type": "match",
+          "prompt": "Match each pair",
+          "pairs": [
+            {
+              "wordId": "es-a2u11-w37",
+              "target": "el recibo",
+              "english": "the receipt"
+            },
+            {
+              "wordId": "es-a2u11-w38",
+              "target": "cambiar",
+              "english": "to exchange"
+            },
+            {
+              "wordId": "es-a2u11-w39",
+              "target": "devolver",
+              "english": "to return an item"
+            },
+            {
+              "wordId": "es-a2u11-w40",
+              "target": "el vendedor",
+              "english": "the shop assistant"
+            }
+          ]
+        },
+        {
+          "id": "es-a2u11-w39-te",
+          "type": "mc",
+          "prompt": "What does \"devolver\" mean?",
+          "speak": "devolver",
+          "options": [
+            "to exchange",
+            "the sales",
+            "to return an item",
+            "free (no cost)"
+          ],
+          "answer": 2,
+          "wordId": "es-a2u11-w39"
+        },
+        {
+          "id": "es-a2u11-w40-et",
+          "type": "mc",
+          "prompt": "How do you say \"the shop assistant\"?",
+          "options": [
+            "la oferta",
+            "cambiar",
+            "el vendedor",
+            "devolver"
+          ],
+          "answer": 2,
+          "wordId": "es-a2u11-w40"
+        },
+        {
+          "id": "es-a2-u11-l10-s",
+          "type": "translate",
+          "prompt": "I would like to exchange this shirt",
+          "answer": [
+            "Quisiera",
+            "cambiar",
+            "esta",
+            "camisa"
+          ],
+          "bank": [
+            "devolver",
+            "este",
+            "camisa",
+            "Quisiera",
+            "cambiar",
+            "esta"
+          ],
+          "wordIds": []
+        }
+      ],
+      "intro": [
+        {
+          "target": "el recibo",
+          "english": "the receipt"
+        },
+        {
+          "target": "cambiar",
+          "english": "to exchange"
+        },
+        {
+          "target": "devolver",
+          "english": "to return an item"
+        },
+        {
+          "target": "el vendedor",
+          "english": "the shop assistant"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "id": "es-a2-u11-cp",
+    "title": "Unit 11 checkpoint",
+    "pool": [
+      {
+        "id": "es-a2-u11-cp-es-a2u11-w1",
+        "type": "mc",
+        "prompt": "What does \"más\" mean?",
+        "speak": "más",
+        "options": [
+          "the cheapest",
+          "more",
+          "you prefer",
+          "it fits me well"
+        ],
+        "answer": 1,
+        "wordId": "es-a2u11-w1"
+      },
+      {
+        "id": "es-a2-u11-cp-es-a2u11-w2",
+        "type": "mc",
+        "prompt": "How do you say \"less\"?",
+        "options": [
+          "menos",
+          "este vestido",
+          "esa camisa",
+          "más caro"
+        ],
+        "answer": 0,
+        "wordId": "es-a2u11-w2"
+      },
+      {
+        "id": "es-a2-u11-cp-es-a2u11-w3",
+        "type": "mc",
+        "prompt": "What does \"más grande\" mean?",
+        "speak": "más grande",
+        "options": [
+          "bigger",
+          "as big as",
+          "the other one",
+          "these keys"
+        ],
+        "answer": 0,
+        "wordId": "es-a2u11-w3"
+      },
+      {
+        "id": "es-a2-u11-cp-es-a2u11-w4",
+        "type": "mc",
+        "prompt": "How do you say \"smaller\"?",
+        "options": [
+          "tan grande como",
+          "prefieres",
+          "mi talla",
+          "más pequeño"
+        ],
+        "answer": 3,
+        "wordId": "es-a2u11-w4"
+      },
+      {
+        "id": "es-a2-u11-cp-es-a2u11-w5",
+        "type": "mc",
+        "prompt": "What does \"más caro\" mean?",
+        "speak": "más caro",
+        "options": [
+          "as big as",
+          "to return an item",
+          "I'll think about it",
+          "more expensive"
+        ],
+        "answer": 3,
+        "wordId": "es-a2u11-w5"
+      },
+      {
+        "id": "es-a2-u11-cp-es-a2u11-w6",
+        "type": "mc",
+        "prompt": "How do you say \"cheaper\"?",
+        "options": [
+          "más pequeño",
+          "más barato",
+          "el recibo",
+          "aquel hotel"
+        ],
+        "answer": 1,
+        "wordId": "es-a2u11-w6"
+      },
+      {
+        "id": "es-a2-u11-cp-es-a2u11-w7",
+        "type": "mc",
+        "prompt": "What does \"mejor\" mean?",
+        "speak": "mejor",
+        "options": [
+          "to return an item",
+          "I'll think about it",
+          "these keys",
+          "better"
+        ],
+        "answer": 3,
+        "wordId": "es-a2u11-w7"
+      },
+      {
+        "id": "es-a2-u11-cp-es-a2u11-w8",
+        "type": "mc",
+        "prompt": "How do you say \"as big as\"?",
+        "options": [
+          "cambiar",
+          "tan grande como",
+          "la oferta",
+          "un descuento"
+        ],
+        "answer": 1,
+        "wordId": "es-a2u11-w8"
+      },
+      {
+        "id": "es-a2-u11-cp-es-a2u11-w9",
+        "type": "mc",
+        "prompt": "What does \"este vestido\" mean?",
+        "speak": "este vestido",
+        "options": [
+          "I'll take it",
+          "the most expensive",
+          "this dress",
+          "the worst"
+        ],
+        "answer": 2,
+        "wordId": "es-a2u11-w9"
+      },
+      {
+        "id": "es-a2-u11-cp-es-a2u11-w10",
+        "type": "mc",
+        "prompt": "How do you say \"this shirt\"?",
+        "options": [
+          "el recibo",
+          "más grande",
+          "las rebajas",
+          "esta camisa"
+        ],
+        "answer": 3,
+        "wordId": "es-a2u11-w10"
+      },
+      {
+        "id": "es-a2-u11-cp-es-a2u11-w11",
+        "type": "mc",
+        "prompt": "What does \"estos zapatos\" mean?",
+        "speak": "estos zapatos",
+        "options": [
+          "these shoes",
+          "these keys",
+          "too big",
+          "the cheapest"
+        ],
+        "answer": 0,
+        "wordId": "es-a2u11-w11"
+      },
+      {
+        "id": "es-a2-u11-cp-es-a2u11-w12",
+        "type": "mc",
+        "prompt": "How do you say \"these keys\"?",
+        "options": [
+          "menos",
+          "estas llaves",
+          "cambiar",
+          "el probador"
+        ],
+        "answer": 1,
+        "wordId": "es-a2u11-w12"
+      },
+      {
+        "id": "es-a2-u11-cp-es-a2u11-w13",
+        "type": "mc",
+        "prompt": "What does \"ese vestido\" mean?",
+        "speak": "ese vestido",
+        "options": [
+          "bigger",
+          "that dress",
+          "the shop assistant",
+          "too big"
+        ],
+        "answer": 1,
+        "wordId": "es-a2u11-w13"
+      },
+      {
+        "id": "es-a2-u11-cp-es-a2u11-w14",
+        "type": "mc",
+        "prompt": "How do you say \"that shirt\"?",
+        "options": [
+          "las rebajas",
+          "cambiar",
+          "ese vestido",
+          "esa camisa"
+        ],
+        "answer": 3,
+        "wordId": "es-a2u11-w14"
+      },
+      {
+        "id": "es-a2-u11-cp-es-a2u11-w15",
+        "type": "mc",
+        "prompt": "What does \"aquel hotel\" mean?",
+        "speak": "aquel hotel",
+        "options": [
+          "free (no cost)",
+          "that shirt",
+          "that hotel over there",
+          "you prefer"
+        ],
+        "answer": 2,
+        "wordId": "es-a2u11-w15"
+      },
+      {
+        "id": "es-a2-u11-cp-es-a2u11-w16",
+        "type": "mc",
+        "prompt": "How do you say \"the other one\"?",
+        "options": [
+          "el más barato",
+          "aquel hotel",
+          "el otro",
+          "me queda bien"
+        ],
+        "answer": 2,
+        "wordId": "es-a2u11-w16"
+      },
+      {
+        "id": "es-a2-u11-cp-es-a2u11-w17",
+        "type": "mc",
+        "prompt": "What does \"prefiero\" mean?",
+        "speak": "prefiero",
+        "options": [
+          "that hotel over there",
+          "that shirt",
+          "too small",
+          "I prefer"
+        ],
+        "answer": 3,
+        "wordId": "es-a2u11-w17"
+      },
+      {
+        "id": "es-a2-u11-cp-es-a2u11-w18",
+        "type": "mc",
+        "prompt": "How do you say \"you prefer\" to a friend?",
+        "options": [
+          "las rebajas",
+          "más pequeño",
+          "el peor",
+          "prefieres"
+        ],
+        "answer": 3,
+        "wordId": "es-a2u11-w18"
+      },
+      {
+        "id": "es-a2-u11-cp-es-a2u11-w19",
+        "type": "mc",
+        "prompt": "What does \"prefiere\" mean?",
+        "speak": "prefiere",
+        "options": [
+          "the best",
+          "he or she prefers",
+          "that shirt",
+          "too big"
+        ],
+        "answer": 1,
+        "wordId": "es-a2u11-w19"
+      },
+      {
+        "id": "es-a2-u11-cp-es-a2u11-w20",
+        "type": "mc",
+        "prompt": "How do you say \"I think that\"?",
+        "options": [
+          "creo que",
+          "más",
+          "un descuento",
+          "el probador"
+        ],
+        "answer": 0,
+        "wordId": "es-a2u11-w20"
+      },
+      {
+        "id": "es-a2-u11-cp-es-a2u11-w21",
+        "type": "mc",
+        "prompt": "What does \"el mejor\" mean?",
+        "speak": "el mejor",
+        "options": [
+          "these shoes",
+          "the best",
+          "free (no cost)",
+          "I'll take it"
+        ],
+        "answer": 1,
+        "wordId": "es-a2u11-w21"
+      },
+      {
+        "id": "es-a2-u11-cp-es-a2u11-w22",
+        "type": "mc",
+        "prompt": "How do you say \"the worst\"?",
+        "options": [
+          "probarse",
+          "el peor",
+          "cambiar",
+          "más"
+        ],
+        "answer": 1,
+        "wordId": "es-a2u11-w22"
+      },
+      {
+        "id": "es-a2-u11-cp-es-a2u11-w23",
+        "type": "mc",
+        "prompt": "What does \"el más caro\" mean?",
+        "speak": "el más caro",
+        "options": [
+          "too small",
+          "the most expensive",
+          "my size",
+          "the receipt"
+        ],
+        "answer": 1,
+        "wordId": "es-a2u11-w23"
+      },
+      {
+        "id": "es-a2-u11-cp-es-a2u11-w24",
+        "type": "mc",
+        "prompt": "How do you say \"the cheapest\"?",
+        "options": [
+          "creo que",
+          "el más barato",
+          "demasiado pequeño",
+          "prefiere"
+        ],
+        "answer": 1,
+        "wordId": "es-a2u11-w24"
+      },
+      {
+        "id": "es-a2-u11-cp-es-a2u11-w25",
+        "type": "mc",
+        "prompt": "What does \"probarse\" mean?",
+        "speak": "probarse",
+        "options": [
+          "the fitting room",
+          "to try on",
+          "I prefer",
+          "the other one"
+        ],
+        "answer": 1,
+        "wordId": "es-a2u11-w25"
+      },
+      {
+        "id": "es-a2-u11-cp-es-a2u11-w26",
+        "type": "mc",
+        "prompt": "How do you say \"my size\"?",
+        "options": [
+          "mi talla",
+          "menos",
+          "ese vestido",
+          "más"
+        ],
+        "answer": 0,
+        "wordId": "es-a2u11-w26"
+      },
+      {
+        "id": "es-a2-u11-cp-es-a2u11-w27",
+        "type": "mc",
+        "prompt": "What does \"demasiado grande\" mean?",
+        "speak": "demasiado grande",
+        "options": [
+          "the sales",
+          "that shirt",
+          "the other one",
+          "too big"
+        ],
+        "answer": 3,
+        "wordId": "es-a2u11-w27"
+      },
+      {
+        "id": "es-a2-u11-cp-es-a2u11-w28",
+        "type": "mc",
+        "prompt": "How do you say \"too small\"?",
+        "options": [
+          "ese vestido",
+          "devolver",
+          "esta camisa",
+          "demasiado pequeño"
+        ],
+        "answer": 3,
+        "wordId": "es-a2u11-w28"
+      },
+      {
+        "id": "es-a2-u11-cp-es-a2u11-w29",
+        "type": "mc",
+        "prompt": "What does \"el probador\" mean?",
+        "speak": "el probador",
+        "options": [
+          "to return an item",
+          "the fitting room",
+          "that hotel over there",
+          "less"
+        ],
+        "answer": 1,
+        "wordId": "es-a2u11-w29"
+      },
+      {
+        "id": "es-a2-u11-cp-es-a2u11-w30",
+        "type": "mc",
+        "prompt": "How do you say \"it fits me well\"?",
+        "options": [
+          "más",
+          "lo voy a pensar",
+          "el peor",
+          "me queda bien"
+        ],
+        "answer": 3,
+        "wordId": "es-a2u11-w30"
+      },
+      {
+        "id": "es-a2-u11-cp-es-a2u11-w31",
+        "type": "mc",
+        "prompt": "What does \"me lo llevo\" mean?",
+        "speak": "me lo llevo",
+        "options": [
+          "I'll take it",
+          "the shop assistant",
+          "to return an item",
+          "better"
+        ],
+        "answer": 0,
+        "wordId": "es-a2u11-w31"
+      },
+      {
+        "id": "es-a2-u11-cp-es-a2u11-w32",
+        "type": "mc",
+        "prompt": "How do you say \"I'll think about it\"?",
+        "options": [
+          "esa camisa",
+          "el más barato",
+          "prefiero",
+          "lo voy a pensar"
+        ],
+        "answer": 3,
+        "wordId": "es-a2u11-w32"
+      },
+      {
+        "id": "es-a2-u11-cp-es-a2u11-w33",
+        "type": "mc",
+        "prompt": "What does \"la oferta\" mean?",
+        "speak": "la oferta",
+        "options": [
+          "the special offer",
+          "the other one",
+          "a discount",
+          "the cheapest"
+        ],
+        "answer": 0,
+        "wordId": "es-a2u11-w33"
+      },
+      {
+        "id": "es-a2-u11-cp-es-a2u11-w34",
+        "type": "mc",
+        "prompt": "How do you say \"the sales\"?",
+        "options": [
+          "probarse",
+          "más barato",
+          "prefieres",
+          "las rebajas"
+        ],
+        "answer": 3,
+        "wordId": "es-a2u11-w34"
+      },
+      {
+        "id": "es-a2-u11-cp-es-a2u11-w35",
+        "type": "mc",
+        "prompt": "What does \"un descuento\" mean?",
+        "speak": "un descuento",
+        "options": [
+          "free (no cost)",
+          "I'll think about it",
+          "these keys",
+          "a discount"
+        ],
+        "answer": 3,
+        "wordId": "es-a2u11-w35"
+      },
+      {
+        "id": "es-a2-u11-cp-es-a2u11-w36",
+        "type": "mc",
+        "prompt": "How do you say \"free (no cost)\"?",
+        "options": [
+          "esta camisa",
+          "gratis",
+          "el más barato",
+          "mi talla"
+        ],
+        "answer": 1,
+        "wordId": "es-a2u11-w36"
+      },
+      {
+        "id": "es-a2-u11-cp-es-a2u11-w37",
+        "type": "mc",
+        "prompt": "What does \"el recibo\" mean?",
+        "speak": "el recibo",
+        "options": [
+          "you prefer",
+          "free (no cost)",
+          "the receipt",
+          "the best"
+        ],
+        "answer": 2,
+        "wordId": "es-a2u11-w37"
+      },
+      {
+        "id": "es-a2-u11-cp-es-a2u11-w38",
+        "type": "mc",
+        "prompt": "How do you say \"to exchange\"?",
+        "options": [
+          "más pequeño",
+          "la oferta",
+          "cambiar",
+          "prefiero"
+        ],
+        "answer": 2,
+        "wordId": "es-a2u11-w38"
+      },
+      {
+        "id": "es-a2-u11-cp-es-a2u11-w39",
+        "type": "mc",
+        "prompt": "What does \"devolver\" mean?",
+        "speak": "devolver",
+        "options": [
+          "I prefer",
+          "too small",
+          "I think that",
+          "to return an item"
+        ],
+        "answer": 3,
+        "wordId": "es-a2u11-w39"
+      },
+      {
+        "id": "es-a2-u11-cp-es-a2u11-w40",
+        "type": "mc",
+        "prompt": "How do you say \"the shop assistant\"?",
+        "options": [
+          "más pequeño",
+          "tan grande como",
+          "el vendedor",
+          "estas llaves"
+        ],
+        "answer": 2,
+        "wordId": "es-a2u11-w40"
+      },
+      {
+        "id": "es-a2-u11-cp-l1-s1",
+        "type": "translate",
+        "prompt": "The train is faster than the bus",
+        "answer": [
+          "El",
+          "tren",
+          "es",
+          "más",
+          "rápido",
+          "que",
+          "el",
+          "autobús"
+        ],
+        "bank": [
+          "que",
+          "es",
+          "autobús",
+          "menos",
+          "más",
+          "rápido",
+          "tren",
+          "muy",
+          "el",
+          "El"
+        ],
+        "wordIds": []
+      },
+      {
+        "id": "es-a2-u11-cp-l1-s2",
+        "type": "translate",
+        "prompt": "This bag is cheaper than the suitcase",
+        "answer": [
+          "Esta",
+          "bolsa",
+          "es",
+          "más",
+          "barata",
+          "que",
+          "la",
+          "maleta"
+        ],
+        "bank": [
+          "es",
+          "la",
+          "cara",
+          "maleta",
+          "este",
+          "más",
+          "que",
+          "bolsa",
+          "Esta",
+          "barata"
+        ],
+        "wordIds": []
+      },
+      {
+        "id": "es-a2-u11-cp-l1-s3",
+        "type": "translate",
+        "prompt": "My sister is taller than me",
+        "answer": [
+          "Mi",
+          "hermana",
+          "es",
+          "más",
+          "alta",
+          "que",
+          "yo"
+        ],
+        "bank": [
+          "alta",
+          "baja",
+          "más",
+          "soy",
+          "que",
+          "Mi",
+          "hermana",
+          "es",
+          "yo"
+        ],
+        "wordIds": []
+      },
+      {
+        "id": "es-a2-u11-cp-l2-s1",
+        "type": "translate",
+        "prompt": "This dress is very pretty",
+        "answer": [
+          "Este",
+          "vestido",
+          "es",
+          "muy",
+          "bonito"
+        ],
+        "bank": [
+          "es",
+          "vestido",
+          "muy",
+          "Este",
+          "esta",
+          "bonito",
+          "bonita"
+        ],
+        "wordIds": []
+      },
+      {
+        "id": "es-a2-u11-cp-l2-s2",
+        "type": "translate",
+        "prompt": "These shoes are more expensive",
+        "answer": [
+          "Estos",
+          "zapatos",
+          "son",
+          "más",
+          "caros"
+        ],
+        "bank": [
+          "estas",
+          "Estos",
+          "zapatos",
+          "es",
+          "caros",
+          "más",
+          "son"
+        ],
+        "wordIds": []
+      },
+      {
+        "id": "es-a2-u11-cp-l2-s3",
+        "type": "translate",
+        "prompt": "I would like that one, please",
+        "answer": [
+          "Quisiera",
+          "ese",
+          "por",
+          "favor"
+        ],
+        "bank": [
+          "por",
+          "estos",
+          "este",
+          "favor",
+          "ese",
+          "Quisiera"
+        ],
+        "wordIds": []
+      },
+      {
+        "id": "es-a2-u11-cp-l3-s1",
+        "type": "translate",
+        "prompt": "I prefer tea to coffee",
+        "answer": [
+          "Prefiero",
+          "el",
+          "té",
+          "al",
+          "café"
+        ],
+        "bank": [
+          "Prefiero",
+          "el",
+          "al",
+          "que",
+          "del",
+          "café",
+          "té"
+        ],
+        "wordIds": []
+      },
+      {
+        "id": "es-a2-u11-cp-l3-s2",
+        "type": "translate",
+        "prompt": "I think that it is difficult",
+        "answer": [
+          "Creo",
+          "que",
+          "es",
+          "difícil"
+        ],
+        "bank": [
+          "que",
+          "difícil",
+          "fácil",
+          "Creo",
+          "son",
+          "es"
+        ],
+        "wordIds": []
+      },
+      {
+        "id": "es-a2-u11-cp-l3-s3",
+        "type": "translate",
+        "prompt": "This is the best restaurant in the city",
+        "answer": [
+          "Este",
+          "es",
+          "el",
+          "mejor",
+          "restaurante",
+          "de",
+          "la",
+          "ciudad"
+        ],
+        "bank": [
+          "buena",
+          "restaurante",
+          "ciudad",
+          "de",
+          "mejor",
+          "es",
+          "el",
+          "peor",
+          "la",
+          "Este"
+        ],
+        "wordIds": []
+      },
+      {
+        "id": "es-a2-u11-cp-l4-s1",
+        "type": "translate",
+        "prompt": "Can I try on this coat?",
+        "answer": [
+          "Puedo",
+          "probarme",
+          "este",
+          "abrigo"
+        ],
+        "bank": [
+          "abrigo",
+          "esta",
+          "Puedo",
+          "este",
+          "probarme",
+          "probarse"
+        ],
+        "wordIds": []
+      },
+      {
+        "id": "es-a2-u11-cp-l4-s2",
+        "type": "translate",
+        "prompt": "Do you have my size?",
+        "answer": [
+          "Tiene",
+          "mi",
+          "talla"
+        ],
+        "bank": [
+          "Tiene",
+          "tu",
+          "mi",
+          "tengo",
+          "talla"
+        ],
+        "wordIds": []
+      },
+      {
+        "id": "es-a2-u11-cp-l4-s3",
+        "type": "translate",
+        "prompt": "This jacket is too small",
+        "answer": [
+          "Esta",
+          "chaqueta",
+          "es",
+          "demasiado",
+          "pequeña"
+        ],
+        "bank": [
+          "chaqueta",
+          "pequeña",
+          "este",
+          "Esta",
+          "es",
+          "demasiado",
+          "grande"
+        ],
+        "wordIds": []
+      },
+      {
+        "id": "es-a2-u11-cp-l5-s1",
+        "type": "translate",
+        "prompt": "I would like to exchange this shirt",
+        "answer": [
+          "Quisiera",
+          "cambiar",
+          "esta",
+          "camisa"
+        ],
+        "bank": [
+          "camisa",
+          "Quisiera",
+          "devolver",
+          "cambiar",
+          "este",
+          "esta"
+        ],
+        "wordIds": []
+      },
+      {
+        "id": "es-a2-u11-cp-l5-s2",
+        "type": "translate",
+        "prompt": "I need the receipt",
+        "answer": [
+          "Necesito",
+          "el",
+          "recibo"
+        ],
+        "bank": [
+          "Necesito",
+          "recibo",
+          "el",
+          "necesitas",
+          "la"
+        ],
+        "wordIds": []
+      },
+      {
+        "id": "es-a2-u11-cp-l5-s3",
+        "type": "translate",
+        "prompt": "There is a discount today",
+        "answer": [
+          "Hay",
+          "un",
+          "descuento",
+          "hoy"
+        ],
+        "bank": [
+          "Hay",
+          "un",
+          "hoy",
+          "son",
+          "descuento",
+          "una"
+        ],
+        "wordIds": []
+      },
+      {
+        "id": "es-a2-u11-cp-m1",
+        "type": "match",
+        "prompt": "Match each pair",
+        "pairs": [
+          {
+            "wordId": "es-a2u11-w6",
+            "target": "más barato",
+            "english": "cheaper"
+          },
+          {
+            "wordId": "es-a2u11-w3",
+            "target": "más grande",
+            "english": "bigger"
+          },
+          {
+            "wordId": "es-a2u11-w7",
+            "target": "mejor",
+            "english": "better"
+          },
+          {
+            "wordId": "es-a2u11-w2",
+            "target": "menos",
+            "english": "less"
+          },
+          {
+            "wordId": "es-a2u11-w1",
+            "target": "más",
+            "english": "more"
+          }
+        ]
+      },
+      {
+        "id": "es-a2-u11-cp-m2",
+        "type": "match",
+        "prompt": "Match each pair",
+        "pairs": [
+          {
+            "wordId": "es-a2u11-w16",
+            "target": "el otro",
+            "english": "the other one"
+          },
+          {
+            "wordId": "es-a2u11-w13",
+            "target": "ese vestido",
+            "english": "that dress"
+          },
+          {
+            "wordId": "es-a2u11-w14",
+            "target": "esa camisa",
+            "english": "that shirt"
+          },
+          {
+            "wordId": "es-a2u11-w9",
+            "target": "este vestido",
+            "english": "this dress"
+          },
+          {
+            "wordId": "es-a2u11-w10",
+            "target": "esta camisa",
+            "english": "this shirt"
+          }
+        ]
+      },
+      {
+        "id": "es-a2-u11-cp-m3",
+        "type": "match",
+        "prompt": "Match each pair",
+        "pairs": [
+          {
+            "wordId": "es-a2u11-w18",
+            "target": "prefieres",
+            "english": "you prefer"
+          },
+          {
+            "wordId": "es-a2u11-w23",
+            "target": "el más caro",
+            "english": "the most expensive"
+          },
+          {
+            "wordId": "es-a2u11-w19",
+            "target": "prefiere",
+            "english": "he or she prefers"
+          },
+          {
+            "wordId": "es-a2u11-w24",
+            "target": "el más barato",
+            "english": "the cheapest"
+          },
+          {
+            "wordId": "es-a2u11-w21",
+            "target": "el mejor",
+            "english": "the best"
+          }
+        ]
+      },
+      {
+        "id": "es-a2-u11-cp-m4",
+        "type": "match",
+        "prompt": "Match each pair",
+        "pairs": [
+          {
+            "wordId": "es-a2u11-w30",
+            "target": "me queda bien",
+            "english": "it fits me well"
+          },
+          {
+            "wordId": "es-a2u11-w25",
+            "target": "probarse",
+            "english": "to try on"
+          },
+          {
+            "wordId": "es-a2u11-w27",
+            "target": "demasiado grande",
+            "english": "too big"
+          },
+          {
+            "wordId": "es-a2u11-w29",
+            "target": "el probador",
+            "english": "the fitting room"
+          },
+          {
+            "wordId": "es-a2u11-w28",
+            "target": "demasiado pequeño",
+            "english": "too small"
+          }
+        ]
+      },
+      {
+        "id": "es-a2-u11-cp-m5",
+        "type": "match",
+        "prompt": "Match each pair",
+        "pairs": [
+          {
+            "wordId": "es-a2u11-w37",
+            "target": "el recibo",
+            "english": "the receipt"
+          },
+          {
+            "wordId": "es-a2u11-w33",
+            "target": "la oferta",
+            "english": "the special offer"
+          },
+          {
+            "wordId": "es-a2u11-w38",
+            "target": "cambiar",
+            "english": "to exchange"
+          },
+          {
+            "wordId": "es-a2u11-w39",
+            "target": "devolver",
+            "english": "to return an item"
+          },
+          {
+            "wordId": "es-a2u11-w35",
+            "target": "un descuento",
+            "english": "a discount"
+          }
+        ]
+      }
+    ],
+    "draw": 20
+  }
+}

@@ -1,6 +1,6 @@
 # LearnIt curriculum: A0 to A2
 
-Last updated: 26 November 2026. Applies to French and Spanish. Both courses follow the same unit map, so a unit number means the same thing in either language.
+Last updated: 29 December 2026. Applies to French and Spanish. Both courses follow the same unit map, so a unit number means the same thing in either language.
 
 ## Status
 
@@ -9,8 +9,9 @@ Last updated: 26 November 2026. Applies to French and Spanish. Both courses foll
 | Part | Status |
 |---|---|
 | Units 1 to 8 (word lessons, shown as A1 today; units 1 to 3 can be relabelled A0 later without touching ids) | Built and live |
-| A2 units 9 and 10 (word lessons with grammar tips) | Built, no native-speaker review needed, ready to publish |
-| A2 units 11 to 16 | Planned below, not written |
+| A2 units 9 and 10 (word lessons with grammar tips) | Built and live |
+| A2 units 11 and 12 (word lessons with grammar tips) | Built, goes live when merged |
+| A2 units 13 to 16 | Planned below, not written |
 | Essays, story lessons, revision units, new-word card rule | Specified in this document, not built |
 
 The roadmap commits to the first 2 A2 units per language only (French by 24 January 2027, Spanish by 31 January 2027). Everything else here is the proposed shape of the course, not a dated promise.
@@ -126,11 +127,11 @@ Unit numbers are the same in both languages.
 | Revision | A1 | A1 revision | Units 4 to 8 | Specified |
 | 9 | A2 | Yesterday | The past tense of common verbs, time markers, asking about someone's day | Built |
 | 10 | A2 | Plans | Going to, invitations, accepting and declining, appointments, forecasts | Built |
-| 11 | A2 | Daily routine | Frequency words, reflexive verbs, clock times, chores, habits | Planned |
-| 12 | A2 | Health and the body | Symptoms, pharmacy, doctor, advice with have to and should | Planned |
-| 13 | A2 | Work and study | Jobs, workplace, timetables, phone calls, simple emails | Planned |
-| 14 | A2 | Travel problems | Tickets, delays, lost items, changing a booking, hotel complaints | Planned |
-| 15 | A2 | Comparing and choosing | More than and less than, the best, preferences, simple opinions | Planned |
+| 11 | A2 | Shopping and comparing | More than and less than, this and that, the best, preferences, trying clothes on, exchanges | Built |
+| 12 | A2 | Health and the body | Symptoms, pharmacy, doctor, advice with must, have to and should | Built |
+| 13 | A2 | Daily routine | Frequency words, reflexive verbs, clock times, chores, habits | Planned |
+| 14 | A2 | Work and study | Jobs, workplace, timetables, phone calls, simple emails | Planned |
+| 15 | A2 | Travel problems | Tickets, delays, lost items, changing a booking, hotel complaints | Planned |
 | 16 | A2 | Telling a story | First, then, because, but, describing past events and people | Planned |
 | Revision | A2 | A2 revision | Units 9 to 16 | Specified, built after unit 16 |
 
@@ -158,7 +159,7 @@ Every unit teaches 40 new words or chunks (5 themes of 8) and 15 sentences (3 pe
 
 | | Regular units | Words per language | Sentences per language | Essays per language | Stories per language |
 |---|---|---|---|---|---|
-| Today (built) | 10 | 400 | 150 | 0 | 0 |
+| Today (built) | 12 | 480 | 180 | 0 | 0 |
 | With essays and stories for units 1 to 10 | 10 | 400 | 150 | 50 | 10 |
 | At 16 units | 16 | 640 | 240 | 80 | 16 |
 
