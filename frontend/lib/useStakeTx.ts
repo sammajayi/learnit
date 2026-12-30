@@ -1,5 +1,6 @@
 "use client";
-import { useAccount, usePublicClient, useWriteContract } from "wagmi";
+import { useAccount, usePublicClient } from "wagmi";
+import { usePay } from "./usePay";
 import { erc20Abi } from "viem";
 import { streakVaultAbi } from "@learnit/backend/abis";
 import { ADDR } from "@learnit/backend/chain";
@@ -17,7 +18,7 @@ export const STAKE_STEP_LABEL: Record<StakeStep, string> = {
 export function useStakeTx() {
   const pc = usePublicClient();
   const { address } = useAccount();
-  const { writeContractAsync } = useWriteContract();
+  const { pay } = usePay();
   return async (c: StakeCohort, wei: bigint, onStep: (s: StakeStep) => void) => {
     if (!pc || !address) throw new Error("Connect your wallet first.");
     if (wei < BigInt(c.min) || wei > BigInt(c.max)) throw new Error(`Stake between ${fmtGD(c.min)} and ${fmtGD(c.max)} G$.`);
@@ -26,14 +27,14 @@ export function useStakeTx() {
     const allowance = await pc.readContract({ address: ADDR.gd, abi: erc20Abi, functionName: "allowance", args: [address, ADDR.streakVault] });
     if (allowance < wei) {
       onStep("approve");
-      const h = await writeContractAsync({ address: ADDR.gd, abi: erc20Abi, functionName: "approve", args: [ADDR.streakVault, wei] });
+      const h = await pay({ address: ADDR.gd, abi: erc20Abi, functionName: "approve", args: [ADDR.streakVault, wei] });
       const r = await pc.waitForTransactionReceipt({ hash: h });
       if (r.status !== "success") throw new Error("The approval did not go through. Nothing was staked.");
     }
     onStep("checking");
     const { request } = await pc.simulateContract({ account: address, address: ADDR.streakVault, abi: streakVaultAbi, functionName: "stake", args: [BigInt(c.id), wei] });
     onStep("stake");
-    const h2 = await writeContractAsync(request);
+    const h2 = await pay(request);
     const r2 = await pc.waitForTransactionReceipt({ hash: h2 });
     if (r2.status !== "success") throw new Error("The stake did not go through. Your G$ stayed in your wallet.");
   };

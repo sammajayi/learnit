@@ -1,5 +1,6 @@
 import { BaseError, ContractFunctionRevertedError, UserRejectedRequestError } from "viem";
 import { CELO_HELP_URL } from "./links";
+import { isLowCelo } from "@learnit/backend/networkFee";
 import { showLowGas } from "./lowGas";
 
 const MESSAGES: Record<string, string> = {
@@ -39,6 +40,11 @@ const MESSAGES: Record<string, string> = {
   BonusCapExceeded: "That bonus rate is above the 50% cap.",
 };
 
+function lowCelo() {
+  showLowGas();
+  return `Not enough CELO to pay the network fee. Get more in our Telegram group: ${CELO_HELP_URL}`;
+}
+
 /** Turns wallet and contract failures into a sentence a person can act on. */
 export function friendlyError(e: unknown): string {
   if (e instanceof BaseError) {
@@ -48,12 +54,13 @@ export function friendlyError(e: unknown): string {
     if (name && MESSAGES[name]) return MESSAGES[name];
     // Token reverts often carry their reason only in the details, not the short message.
     if (/transfer amount exceeds balance|insufficient balance/i.test(`${e.shortMessage} ${e.details ?? ""}`)) return "You do not have enough G$ for that amount.";
-    if (/insufficient funds|exceeds the balance/i.test(e.shortMessage)) { showLowGas(); return `Not enough CELO to pay the network fee. Get more in our Telegram group: ${CELO_HELP_URL}`; }
+    if (isLowCelo(`${e.shortMessage} ${e.details ?? ""}`)) return lowCelo();
     if (/allowance/i.test(e.shortMessage)) return "G$ spending was not approved. Try again and approve when your wallet asks.";
     return "We could not complete that. Nothing was sent. Try again in a moment.";
   }
   const code = (e as { code?: number } | null)?.code;
   if (code === 4001) return "You cancelled the request in your wallet. Nothing was sent.";
+  if (e instanceof Error && isLowCelo(e.message)) return lowCelo();
   return e instanceof Error ? e.message.split("\n")[0] : "Something went wrong. Please try again.";
 }
 

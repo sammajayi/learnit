@@ -1,7 +1,8 @@
 "use client";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { useAccount, usePublicClient, useSignMessage, useWriteContract } from "wagmi";
+import { useAccount, usePublicClient, useSignMessage } from "wagmi";
+import { usePay } from "@/lib/usePay";
 import { celo } from "wagmi/chains";
 import { friendlyError } from "@/lib/txErrors";
 import { ApiError, useApi } from "@/lib/useApi";
@@ -63,7 +64,8 @@ function useNextBallot() {
 /** Everything a vote button needs: whether this wallet has voted, the label for the button, and the tap itself.
  *  Shared by the profile card and the Tips card on Home, so both agree and a person who has voted sees neither ask again. */
 export function useVote() {
-  const { writeContractAsync, isPending } = useWriteContract();
+  const { pay } = usePay();
+  const [isPending, setIsPending] = useState(false);
   const { signMessageAsync } = useSignMessage();
   const { address } = useAccount();
   const api = useApi();
@@ -101,7 +103,8 @@ export function useVote() {
         if (b.kind === "already-voted") return;
         if (b.kind !== "none-to-add") { setResult({ ok: false, message: "Your voting rights are on, but there are no spare votes to place." }); return; }
       }
-      await writeContractAsync({ address: COUNCIL, abi, functionName: "vote", chainId: celo.id, args: [b.votes] });
+      setIsPending(true);
+      try { await pay({ address: COUNCIL, abi, functionName: "vote", chainId: celo.id, args: [b.votes] }); } finally { setIsPending(false); }
       setResult({ ok: true, message: "Thank you! Your vote for LearnIt is in." });
     } catch (e) {
       setClaiming(false);

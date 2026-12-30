@@ -1,7 +1,8 @@
 "use client";
 import { useEffect, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useAccount, useWriteContract, usePublicClient } from "wagmi";
+import { useAccount, usePublicClient } from "wagmi";
+import { usePay } from "@/lib/usePay";
 import { useApi } from "@/lib/useApi";
 import { useMe } from "@/lib/useMe";
 import { useBalances } from "@/lib/useBalances";
@@ -36,7 +37,7 @@ export default function Stake() {
   const { data: me } = useMe();
   const { data: balances } = useBalances();
   const { data: today } = useToday();
-  const { writeContractAsync } = useWriteContract();
+  const { pay } = usePay();
   const sendStake = useStakeTx();
   const [step, setStep] = useState<Step>(null);
   const [paying, setPaying] = useState<number | null>(null); // which payout is being withdrawn, so only that row shows progress
@@ -110,7 +111,7 @@ export default function Stake() {
     setStep("checking");
     const { request } = await pc!.simulateContract({ account: address!, address: ADDR.streakVault, abi: streakVaultAbi, functionName: "withdraw", args: [BigInt(id)] });
     setStep("withdraw");
-    const h = await writeContractAsync(request);
+    const h = await pay(request);
     const r = await pc!.waitForTransactionReceipt({ hash: h });
     if (r.status !== "success") throw new Error("The withdrawal did not go through. Your payout is still waiting for you.");
   }
@@ -130,7 +131,7 @@ export default function Stake() {
     setStep("checking");
     const { request } = await pc.simulateContract({ account: address, address: ADDR.streakVault, abi: streakVaultAbi, functionName: "voidCohort", args: [BigInt(id)] });
     setStep("cancel");
-    const h = await writeContractAsync(request);
+    const h = await pay(request);
     const r = await pc.waitForTransactionReceipt({ hash: h });
     if (r.status !== "success") throw new Error("The cancellation did not go through. Your G$ is still staked.");
     await sendWithdraw(id);
