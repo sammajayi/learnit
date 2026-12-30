@@ -32,7 +32,7 @@ const freezeShownToday = () => stored(FREEZE_PROMPT_KEY) - WEEK_MS > Date.now() 
  * The popup itself. It opens once `when` is true and there is a stake this person can take (stakeOffer), waits behind any other popup, and then rests for
  * `restMs`. The amount is typed and staked right here, with the same wallet steps as the Stake page.
  */
-function StakeSheet({ to, title, when, storageKey, restMs, delayMs }: { to: "new" | "returning"; title: string; when: boolean; storageKey: string; restMs: number; delayMs: number }) {
+function StakeSheet({ to, title, when, storageKey, restMs, delayMs, onShow }: { onShow?: () => void; to: "new" | "returning"; title: string; when: boolean; storageKey: string; restMs: number; delayMs: number }) {
   const api = useApi();
   const qc = useQueryClient();
   const pc = usePublicClient();
@@ -58,6 +58,8 @@ function StakeSheet({ to, title, when, storageKey, restMs, delayMs }: { to: "new
   const eligible = able && when && !open && !!offer && paused.data === false;
   const latest = useRef(offer);
   latest.current = offer;
+  const shown = useRef(onShow);
+  shown.current = onShow;
 
   useEffect(() => {
     if (!eligible) return;
@@ -65,7 +67,7 @@ function StakeSheet({ to, title, when, storageKey, restMs, delayMs }: { to: "new
       const o = latest.current;
       if (!o || document.querySelector('[role="dialog"]') || stored(storageKey) > Date.now()) return;
       try { localStorage.setItem(storageKey, String(Date.now() + restMs)); } catch { /* it can show again next visit */ }
-      setC(o); setText(minText(o.min)); setOpen(true);
+      setC(o); setText(minText(o.min)); setOpen(true); shown.current?.();
     }, delayMs);
     return () => clearInterval(id);
   }, [eligible, storageKey, restMs, delayMs]);
@@ -123,7 +125,7 @@ export function StakePrompt({ today }: { today: Today }) {
   return <StakeSheet to="returning" title="Put G$ on your streak?" when={!freezeShown && today.todayDone && today.streak >= MIN_STREAK} storageKey={HOME_KEY} restMs={WEEK_MS} delayMs={4000} />;
 }
 
-/** After a passed lesson, at most once every 3 days, for someone who has never staked. `ready` is true once the score and any reward are on screen. */
-export function StakeAfterLesson({ ready }: { ready: boolean }) {
-  return <StakeSheet to="new" title="Stake to stay accountable" when={ready} storageKey={LESSON_KEY} restMs={3 * DAY_MS} delayMs={1500} />;
+/** After a passed lesson, at most once every 3 days, for someone who has never staked. `ready` is true once the score and any reward are on screen, and `onShow` runs when it opens. */
+export function StakeAfterLesson({ ready, onShow }: { ready: boolean; onShow?: () => void }) {
+  return <StakeSheet to="new" title="Stake to stay accountable" when={ready} storageKey={LESSON_KEY} restMs={3 * DAY_MS} delayMs={1500} onShow={onShow} />;
 }

@@ -7,6 +7,8 @@ const HASH = `0x${"ab".repeat(32)}` as const;
 
 const person = { lives: 0, livesAt: new Date() as Date | null, streakFreezes: 0 };
 let entries = new Map<string, Record<string, unknown>>();
+let hard = new Set<string>();
+let passedLesson = true;
 vi.mock("@prisma/client", () => ({ Prisma: { PrismaClientKnownRequestError: class extends Error { code = "P2002"; } } }));
 vi.mock("../src/db", async () => {
   const { Prisma } = await import("@prisma/client");
@@ -16,6 +18,14 @@ vi.mock("../src/db", async () => {
       create: async ({ data }: { data: { ref: string } }) => {
         if (entries.has(data.ref)) throw new Prisma.PrismaClientKnownRequestError("dup", { code: "P2002", clientVersion: "t" });
         entries.set(data.ref, data);
+      },
+    },
+    lessonAttempt: { findFirst: async () => (passedLesson ? { id: "a" } : null) },
+    hardLesson: {
+      findUnique: async ({ where }: { where: { userId_lessonId: { lessonId: string } } }) => (hard.has(where.userId_lessonId.lessonId) ? {} : null),
+      create: async ({ data }: { data: { lessonId: string } }) => {
+        if (hard.has(data.lessonId)) throw new Prisma.PrismaClientKnownRequestError("dup", { code: "P2002", clientVersion: "t" });
+        hard.add(data.lessonId);
       },
     },
     stakeEvent: { findMany: async () => (chain.known ? [{ cohortId: 1 }] : []) },
@@ -29,7 +39,7 @@ vi.mock("../src/db", async () => {
   };
   // Like the real thing: when anything in the transaction throws, nothing in it is kept, and two writes of one key wait for each other.
   let last: Promise<unknown> = Promise.resolve();
-  const run = async (f: (t: typeof tx) => Promise<unknown>) => { const e = new Map(entries), p = { ...person }; try { return await f(tx); } catch (x) { entries = e; Object.assign(person, p); throw x; } };
+  const run = async (f: (t: typeof tx) => Promise<unknown>) => { const e = new Map(entries), h = new Set(hard), p = { ...person }; try { return await f(tx); } catch (x) { entries = e; hard = h; Object.assign(person, p); throw x; } };
   return { db: { ...tx, $transaction: (f: (t: typeof tx) => Promise<unknown>) => { const r = last.then(() => run(f)); last = r.catch(() => {}); return r; } } };
 });
 const chain = { receipt: null as unknown, stake: 0n, settled: false, voided: false, known: false };
@@ -51,7 +61,7 @@ const pay = (g: string, { from = ME, to = SAFE, token = GD, status = "success" }
 }] });
 
 beforeEach(() => {
-  entries = new Map(); Object.assign(person, { lives: 0, livesAt: new Date(), streakFreezes: 0 });
+  entries = new Map(); hard = new Set(); passedLesson = true; Object.assign(person, { lives: 0, livesAt: new Date(), streakFreezes: 0 });
   Object.assign(chain, { receipt: pay("50"), stake: 0n, settled: false, voided: false, known: false });
 });
 
@@ -131,5 +141,41 @@ describe("buying", () => {
     expect(await buyItem(user, "freeze", HASH)).toEqual({ already: false });
     chain.settled = false; chain.voided = true;
     expect(await buyItem(user, "freeze", `0x${"cd".repeat(32)}`)).toEqual({ already: false });
+  });
+});
+
+describe("unlocking hard mode", () => {
+  const L = "fr-a1-u1-l1", HASH2 = `0x${"cd".repeat(32)}` as const;
+  beforeEach(() => { chain.receipt = pay("25"); });
+  it("unlocks one lesson for 25 G$, once per payment, and touches nothing else", async () => {
+    expect(await buyItem(user, "hard", HASH, L)).toEqual({ already: false });
+    expect(await buyItem(user, "hard", HASH, L)).toEqual({ already: true });
+    expect([...hard]).toEqual([L]);
+    expect(entries.get(`tx:${HASH}`)).toMatchObject({ reason: "shop-hard", delta: 0, amount: parseUnits("25", 18).toString() });
+    expect(person).toMatchObject({ lives: 0, streakFreezes: 0 });
+  });
+  it("does not unlock a second lesson with a payment already used", async () => {
+    await buyItem(user, "hard", HASH, L);
+    await buyItem(user, "hard", HASH, "fr-a1-u1-l2");
+    expect([...hard]).toEqual([L]);
+  });
+  it("waits for the lesson to be passed, and keeps the payment usable until then", async () => {
+    passedLesson = false;
+    await expect(buyItem(user, "hard", HASH, L)).rejects.toMatchObject({ status: 409 });
+    await expect(buyItem(user, "hard", HASH)).rejects.toMatchObject({ status: 409 });
+    expect(entries.size).toBe(0);
+    passedLesson = true;
+    expect(await buyItem(user, "hard", HASH, L)).toEqual({ already: false });
+  });
+  it("says so when a second payment arrives for the same lesson, even at the same moment", async () => {
+    const r = await Promise.allSettled([buyItem(user, "hard", HASH, L), buyItem(user, "hard", HASH2, L)]);
+    expect(r.map((x) => x.status).sort()).toEqual(["fulfilled", "rejected"]);
+    expect(entries.size).toBe(1);
+    await expect(buyItem(user, "hard", HASH2, L)).rejects.toMatchObject({ status: 400 });
+  });
+  it("refuses less than the price", async () => {
+    chain.receipt = pay("24.99");
+    await expect(buyItem(user, "hard", HASH, L)).rejects.toMatchObject({ status: 400 });
+    expect(hard.size).toBe(0);
   });
 });

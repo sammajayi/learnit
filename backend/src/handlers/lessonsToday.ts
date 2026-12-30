@@ -4,6 +4,7 @@ import { streakFor } from "../attempts";
 import { freezeNotice } from "../streak";
 import { getLives } from "../lives";
 import { COURSES, unitIsOpen } from "../lessons";
+import { goldLessons } from "../hard";
 import type { Lang } from "../content/schema";
 import { freeLessonLimit } from "../freeLessons";
 
@@ -12,11 +13,12 @@ type State = "passed" | "next" | "locked";
 export async function GET(req: Request) {
   try {
     const user = await requireUser(req);
-    const [passed, recentFails, st, lives] = await Promise.all([
+    const [passed, recentFails, st, lives, gold] = await Promise.all([
       db.lessonAttempt.findMany({ where: { userId: user.id, passed: true }, select: { lessonId: true } }),
       db.lessonAttempt.findMany({ where: { userId: user.id, kind: "checkpoint", passed: false, createdAt: { gte: new Date(Date.now() - 86400_000) } }, orderBy: { createdAt: "desc" }, select: { lessonId: true, createdAt: true } }),
       streakFor(user),
       getLives(user.id),
+      goldLessons(user.id),
     ]);
     const passedSet = new Set(passed.map((p) => p.lessonId));
     const lessonsDone = new Set(passed.filter((p) => !p.lessonId.endsWith("-cp")).map((p) => p.lessonId)).size;
@@ -34,7 +36,7 @@ export async function GET(req: Request) {
         const state: State = isPassed ? "passed" : open ? "next" : "locked";
         if (!isPassed) open = false;
         if (state === "next" && !nextLessonId) nextLessonId = l.id;
-        return { id: l.id, title: l.title, state };
+        return { id: l.id, title: l.title, state, gold: gold.has(l.id) };
       });
       const lessonsDone = lessons.every((l) => l.state === "passed");
       const cpPassed = passedSet.has(u.checkpoint.id);
