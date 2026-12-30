@@ -1,7 +1,8 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useAccount, usePublicClient, useWriteContract } from "wagmi";
+import { useAccount, usePublicClient } from "wagmi";
+import { usePay } from "./usePay";
 import { erc20Abi, parseUnits } from "viem";
 import type { ShopItemId } from "@learnit/backend/shopRules";
 import type { LivesInfo } from "@/components/Lives";
@@ -32,7 +33,7 @@ export function useShop(enabled = true) {
   const qc = useQueryClient();
   const pc = usePublicClient();
   const { address } = useAccount();
-  const { writeContractAsync } = useWriteContract();
+  const { pay } = usePay();
   const balances = useBalances();
   const gd = balances.data?.gd;
   const [step, setStep] = useState<ShopStep>(null);
@@ -78,7 +79,7 @@ export function useShop(enabled = true) {
     try {
       // Simulated first, so a payment that would fail says why and costs nothing.
       const { request } = await pc.simulateContract({ account: address, address: data.token, abi: erc20Abi, functionName: "transfer", args: [data.treasury, parseUnits(item.priceG, 18)] });
-      const hash = await writeContractAsync(request);
+      const hash = await pay(request);
       const p = { item: item.id, lessonId, hash, wallet: address };
       keep(p); setStep("network");
       const r = await pc.waitForTransactionReceipt({ hash });

@@ -1,7 +1,8 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useAccount, usePublicClient, useWriteContract } from "wagmi";
+import { useAccount, usePublicClient } from "wagmi";
+import { usePay } from "@/lib/usePay";
 import { erc20Abi, formatUnits, parseUnits } from "viem";
 import { Coins, Keyboard, Mic, RotateCcw, SendHorizontal, Sparkles, Volume2 } from "@/components/icons";
 import { AppShell } from "@/components/AppShell";
@@ -320,7 +321,7 @@ function BuySheet({ open, onClose, credits, onBought }: { open: boolean; onClose
   const api = useApi();
   const pc = usePublicClient();
   const { address } = useAccount();
-  const { writeContractAsync } = useWriteContract();
+  const { pay } = usePay();
   const [step, setStep] = useState<Step>(null);
   const [busyPack, setBusyPack] = useState<number | null>(null);
   const [err, setErr] = useState<string | null>(null);
@@ -360,7 +361,7 @@ function BuySheet({ open, onClose, credits, onBought }: { open: boolean; onClose
       }
       const { request } = await pc.simulateContract({ account: address, address: credits.token, abi: erc20Abi, functionName: "transfer", args: [credits.treasury, value] });
       setStep("wallet");
-      const hash = await writeContractAsync(request);
+      const hash = await pay(request);
       setPendingTx(hash);
       setStep("network");
       const r = await pc.waitForTransactionReceipt({ hash });
