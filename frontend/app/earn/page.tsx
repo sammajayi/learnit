@@ -1,13 +1,13 @@
 "use client";
 import { useEffect, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useAccount, useWriteContract, usePublicClient } from "wagmi";
-import { useSendTransaction, useWallets } from "@privy-io/react-auth";
-import { encodeFunctionData, erc20Abi } from "viem";
+import { useAccount, usePublicClient } from "wagmi";
+import { usePay } from "@/lib/usePay";
+import { erc20Abi } from "viem";
 import { useApi } from "@/lib/useApi";
 import { friendlyError, STALE_ERRORS } from "@/lib/txErrors";
 import { rewardsPoolAbi } from "@learnit/backend/abis";
-import { ADDR, CHAIN } from "@learnit/backend/chain";
+import { ADDR } from "@learnit/backend/chain";
 import { fmtGD } from "@learnit/backend/format";
 import { claimRoom, fitClaims } from "@learnit/backend/claimFit";
 import { RewardsView, type Data, type Step, type V, type VoucherState } from "@/components/rewards/RewardsView";
@@ -26,15 +26,12 @@ export default function Earn() {
   const qc = useQueryClient();
   const pc = usePublicClient();
   const { address } = useAccount();
-  const { writeContractAsync } = useWriteContract();
   const [step, setStep] = useState<Step>(null);
   const [err, setErr] = useState<string | null>(null);
   const [done, setDone] = useState<string | null>(null);
   const [asking, setAsking] = useState<{ batch: V[]; withDaily: boolean } | null>(null);
-  const { sendTransaction } = useSendTransaction();
-  const { wallets } = useWallets();
-  // A LearnIt (built-in) wallet is the one Privy created for the person. Only there can we replace the wallet's own approval window.
-  const builtIn = !!address && wallets.some((w) => w.walletClientType === "privy" && w.address.toLowerCase() === address.toLowerCase());
+  // Only for a LearnIt (built-in) wallet can our own sheet replace the wallet's approval window.
+  const { pay, payQuietly, builtIn, walletsReady } = usePay();
   const live = Boolean(ADDR.rewardsPool);
 
   const { data } = useQuery({ queryKey: ["vouchers"], queryFn: () => api<Data>("/api/vouchers"), enabled: ok });
@@ -89,15 +86,7 @@ export default function Earn() {
       // Simulate first: a revert becomes a clear message instead of a failed, fee-costing transaction.
       const { request } = await pc.simulateContract({ account: address, address: ADDR.rewardsPool, abi: rewardsPoolAbi, ...call } as never);
       setStep(own ? "confirming" : "wallet"); // our own sheet already asked, so there is no wallet window to wait for
-      let hash: `0x${string}`;
-      if (own) {
-        try {
-          // The claim only pays into the person's wallet and the contract refuses a voucher used twice, so falling back to the wallet's own window is safe.
-          const r = request as unknown as { abi: typeof rewardsPoolAbi; functionName: string; args: readonly unknown[]; address: `0x${string}` };
-          const sent = await sendTransaction({ to: r.address, data: encodeFunctionData({ abi: r.abi, functionName: r.functionName, args: r.args } as never), chainId: CHAIN.id }, { address, uiOptions: { showWalletUIs: false } });
-          hash = sent.hash;
-        } catch { hash = await writeContractAsync(request as never); }
-      } else hash = await writeContractAsync(request as never);
+      const hash = own ? await payQuietly(request) : await pay(request as never);
       setStep("confirming");
       const receipt = await pc.waitForTransactionReceipt({ hash });
       if (receipt.status !== "success") throw new Error("The transaction failed on the network. Your reward is still here; try again.");
@@ -130,7 +119,7 @@ export default function Earn() {
     <>
       <RewardsView data={data} fits={fits} blocked={blocked} stateOf={stateOf} now={now} live={live} isPaused={isPaused} step={step} done={done} err={err ?? daily.err} resetAt={resetAt} 
         // Our own sheet only stands in for the wallet's window on the lesson rewards; the daily claim alone goes straight to the wallet.
-        onClaim={(batch, withDaily) => (builtIn && batch.length ? setAsking({ batch, withDaily }) : void claimAll(batch, withDaily))}
+        onClaim={(batch, withDaily) => (batch.length && !walletsReady ? setErr("Your wallet is still loading. Try again in a moment.") : builtIn && batch.length ? setAsking({ batch, withDaily }) : void claimAll(batch, withDaily))}
         daily={data.verified ? { loading: !daily.data, canClaim: !!daily.data?.canClaim, claimable: daily.data?.claimable ?? "0", left: daily.left, busy: daily.busy } : undefined} />
       {address && <ClaimSheet open={!!asking} onClose={() => setAsking(null)} amount={askTotal} withDaily={asking?.withDaily} address={address}
         onConfirm={() => { const a = asking; setAsking(null); if (a) void claimAll(a.batch, a.withDaily, true); }} />}
