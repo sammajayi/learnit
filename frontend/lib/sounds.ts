@@ -1,9 +1,9 @@
 "use client";
 
 /**
- * Feedback sounds. Each has a short recording in /sounds, loaded when a lesson opens. Until it has loaded, or if it cannot load, the
- * synthesized version below plays instead, so a slow connection never means silence. Playing needs a prior tap, which the Check
- * button and pair taps provide.
+ * Feedback sounds. Each has a short recording, loaded when a lesson opens: the playful set first, and the warm set for any sound that
+ * cannot load from it. Until one has loaded, or if neither can, the synthesized version below plays instead, so a slow connection never
+ * means silence. Playing needs a prior tap, which the Check button and pair taps provide.
  */
 let ctx: AudioContext | null = null;
 const KEY = "learnit.sound";
@@ -31,6 +31,8 @@ function ac(): AudioContext | null {
 
 const CLIPS = ["tap", "correct", "wrong", "accuracy", "time", "streak", "tile", "finish"] as const;
 type Clip = (typeof CLIPS)[number];
+/** Where the recordings live, in the order they are tried. Both sets use the same names and are timed to the same moments. */
+const SETS = ["/sounds/playful", "/sounds"];
 const clips = new Map<Clip, AudioBuffer>();
 let loading = false;
 
@@ -40,10 +42,14 @@ export async function preloadSounds() {
   if (!c || loading) return;
   loading = true;
   await Promise.all(CLIPS.filter((n) => !clips.has(n)).map(async (n) => {
-    try {
-      const res = await fetch(`/sounds/${n}.mp3`);
-      if (res.ok) clips.set(n, await c.decodeAudioData(await res.arrayBuffer()));
-    } catch { /* the synthesized sound plays instead */ }
+    for (const set of SETS) {
+      try {
+        const res = await fetch(`${set}/${n}.mp3`);
+        if (!res.ok) continue;
+        clips.set(n, await c.decodeAudioData(await res.arrayBuffer()));
+        return;
+      } catch { /* try the next set; after the last one, the synthesized sound plays instead */ }
+    }
   }));
   loading = false;
 }
@@ -89,7 +95,7 @@ export function playCorrect(inARow = 1) {
   tone(987.77 * lift, 0.09, 0.28, "sine", 0.2); // B5
 }
 
-/** Two low notes stepping down: gentle, not a telling-off. */
+/** A soft low bloop stepping down: gentle, not a telling-off. */
 export function playWrong() {
   if (!soundEnabled()) return;
   if (clip("wrong")) return;
@@ -104,7 +110,7 @@ export function playBeat(moment: "accuracy" | "time") {
   tone(783.99, 0, 0.18, "sine", 0.12); // G5
 }
 
-/** A soft breath of fire under a quiet, warm chord, for the streak. */
+/** A small spark, then a lift, for the streak. */
 export function playFlame() {
   if (!soundEnabled()) return;
   if (clip("streak")) return;
@@ -120,10 +126,10 @@ export function playTile() {
   tone(880, 0, 0.1, "sine", 0.1); // A5
 }
 
-/** Milliseconds from the start of the finish recording to its big hit. */
-export const FINISH_HIT_MS = 850;
+/** Milliseconds from the start of the playful finish recording to its last chord. The warm one lands about 70ms later. */
+export const FINISH_HIT_MS = 780;
 
-/** The finish: a drum roll into a big, warm chord. Plays on every completed lesson, whatever the score. */
+/** The finish: a happy little jingle. Plays on every completed lesson, whatever the score. */
 export function playFinish() {
   if (!soundEnabled()) return;
   if (clip("finish")) return;

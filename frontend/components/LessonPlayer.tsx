@@ -559,7 +559,7 @@ function Results({ r, id }: { r: Result; id: string }) {
     if (reduce || !r.passed) return;
     if (beat === "acc") {
       playBeat("accuracy");
-      const t = setTimeout(playFinish, COUNT_MS.acc - FINISH_HIT_MS); // the big hit lands as the number does
+      const t = setTimeout(playFinish, COUNT_MS.acc - FINISH_HIT_MS); // its last chord lands as the number does
       return () => clearTimeout(t);
     }
     if (beat === "time") playBeat("time");
