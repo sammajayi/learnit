@@ -179,3 +179,5 @@ Found a security issue in the contracts or voucher flow? Please do not open a pu
 [MIT](LICENSE)
 
 Pronunciation recordings are made with [Piper](https://github.com/rhasspy/piper). Spanish voice: `es_MX-claude-high` (Apache-2.0). French voice: `fr_FR-siwis-medium`, trained on the SIWIS French Speech Synthesis Database (CC BY 4.0).
+
+Lesson sounds in `frontend/public/sounds` are made from recordings generated with [ElevenLabs](https://elevenlabs.io).

@@ -1,6 +1,10 @@
 "use client";
 
-/** Tiny synthesized feedback sounds (Web Audio, no files to download). Playing needs a prior tap, which the Check button and pair taps provide. */
+/**
+ * Feedback sounds. Each has a short recording in /sounds, loaded when a lesson opens. Until it has loaded, or if it cannot load, the
+ * synthesized version below plays instead, so a slow connection never means silence. Playing needs a prior tap, which the Check
+ * button and pair taps provide.
+ */
 let ctx: AudioContext | null = null;
 const KEY = "learnit.sound";
 
@@ -25,6 +29,36 @@ function ac(): AudioContext | null {
   return ctx;
 }
 
+const CLIPS = ["tap", "correct", "wrong", "accuracy", "time", "streak", "tile", "finish"] as const;
+type Clip = (typeof CLIPS)[number];
+const clips = new Map<Clip, AudioBuffer>();
+let loading = false;
+
+/** Fetches the recordings ahead of time, so each one plays the moment it is needed. Safe to call for every lesson: only missing ones load. */
+export async function preloadSounds() {
+  const c = ac();
+  if (!c || loading) return;
+  loading = true;
+  await Promise.all(CLIPS.filter((n) => !clips.has(n)).map(async (n) => {
+    try {
+      const res = await fetch(`/sounds/${n}.mp3`);
+      if (res.ok) clips.set(n, await c.decodeAudioData(await res.arrayBuffer()));
+    } catch { /* the synthesized sound plays instead */ }
+  }));
+  loading = false;
+}
+
+/** Plays a recording, `rate` times faster and higher. False when it is not loaded, so the caller can fall back. */
+function clip(name: Clip, rate = 1): boolean {
+  const c = ac(), buffer = clips.get(name);
+  if (!c || !buffer) return false;
+  const s = c.createBufferSource();
+  s.buffer = buffer; s.playbackRate.value = rate;
+  s.connect(c.destination);
+  s.start();
+  return true;
+}
+
 function tone(freq: number, start: number, dur: number, type: OscillatorType, gain: number) {
   const c = ac(); if (!c) return;
   const t0 = c.currentTime + start;
@@ -40,6 +74,7 @@ function tone(freq: number, start: number, dur: number, type: OscillatorType, ga
 /** Soft, very short tick the moment Check is pressed, so the button answers before the network does. */
 export function playTap() {
   if (!soundEnabled()) return;
+  if (clip("tap")) return;
   tone(440, 0, 0.05, "sine", 0.1);
   tone(660, 0.012, 0.05, "sine", 0.06);
 }
@@ -49,26 +84,30 @@ export function playCorrect(inARow = 1) {
   if (!soundEnabled()) return;
   // Each answer in a row lifts the chime a whole tone, up to a fifth, so a run feels like it is building.
   const lift = 2 ** ((Math.min(Math.max(inARow, 1) - 1, 4) * 2) / 12);
+  if (clip("correct", lift)) return;
   tone(659.25 * lift, 0, 0.16, "sine", 0.22);   // E5
   tone(987.77 * lift, 0.09, 0.28, "sine", 0.2); // B5
 }
 
-/** Low, short, descending buzz. */
+/** Two low notes stepping down: gentle, not a telling-off. */
 export function playWrong() {
   if (!soundEnabled()) return;
+  if (clip("wrong")) return;
   tone(196, 0, 0.18, "triangle", 0.25);    // G3
   tone(155.56, 0.12, 0.26, "triangle", 0.25); // Eb3
 }
 
-/** One soft blip per finish moment (accuracy, time). */
-export function playBeat() {
+/** The accuracy and time moments: notes that climb with the number, and a clock that ticks to a bell. */
+export function playBeat(moment: "accuracy" | "time") {
   if (!soundEnabled()) return;
+  if (clip(moment)) return;
   tone(783.99, 0, 0.18, "sine", 0.12); // G5
 }
 
-/** Bright three-note chime for the streak. */
+/** A soft breath of fire under a quiet, warm chord, for the streak. */
 export function playFlame() {
   if (!soundEnabled()) return;
+  if (clip("streak")) return;
   tone(587.33, 0, 0.14, "sine", 0.18);  // D5
   tone(739.99, 0.08, 0.14, "sine", 0.18); // F#5
   tone(987.77, 0.16, 0.3, "sine", 0.18);  // B5
@@ -77,12 +116,17 @@ export function playFlame() {
 /** A small pop as each result tile appears. */
 export function playTile() {
   if (!soundEnabled()) return;
+  if (clip("tile")) return;
   tone(880, 0, 0.1, "sine", 0.1); // A5
 }
 
-/** The finish: a warm major chord swelling in together. Plays on every completed lesson, whatever the score. */
+/** Milliseconds from the start of the finish recording to its big hit. */
+export const FINISH_HIT_MS = 850;
+
+/** The finish: a drum roll into a big, warm chord. Plays on every completed lesson, whatever the score. */
 export function playFinish() {
   if (!soundEnabled()) return;
+  if (clip("finish")) return;
   [261.63, 329.63, 392, 523.25].forEach((f, k) => { // C4 E4 G4 C5
     tone(f, k * 0.04, 1.1, "triangle", 0.14);
     tone(f * 2, k * 0.04, 0.9, "sine", 0.05);

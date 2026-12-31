@@ -24,7 +24,7 @@ import { useMe } from "@/lib/useMe";
 import { GoalReminder } from "./GoalReminder";
 import { GoalPrompt } from "./GoalPrompt";
 import { VerifyCard } from "./VerifyCard";
-import { playBeat, playCorrect, playFinish, playFlame, playTap, playTile, playWrong, soundEnabled, setSoundEnabled, setQuietLesson } from "@/lib/sounds";
+import { FINISH_HIT_MS, preloadSounds, playBeat, playCorrect, playFinish, playFlame, playTap, playTile, playWrong, soundEnabled, setSoundEnabled, setQuietLesson } from "@/lib/sounds";
 import { ClockMark } from "./FinishIcons";
 
 type Loaded = { id: string; title: string; theme?: string; speechLang: string; token: string; lives?: LivesInfo; intro?: { target: string; english: string }[]; tip?: { title: string; body: string } | null; /** How many of the first questions are a review of earlier words. The new-words card comes after them. */ review?: number; exercises: PublicExercise[] };
@@ -71,6 +71,7 @@ export function LessonPlayer({ id, onDone }: { id: string; onDone?: (r: Result) 
   const [quiet, setQuiet] = useState(false);
   useEffect(() => {
     setQuietLesson(false); setQuiet(false); setSound(soundEnabled());
+    void preloadSounds();
     return () => { setQuietLesson(false); stopSpeech(); };
   }, [id]);
   const base = isCheckpoint(id) ? `/api/checkpoints/${id}` : `/api/lessons/${id}`;
@@ -483,6 +484,8 @@ const GLOW = { sage: "#dbe8de", warm: "#eae6dc", coral: "#f7e0d6" } as const;
 type Beat = "acc" | "time" | "streak" | "sum";
 /** How long each finish moment stays on screen. */
 const BEAT_MS: Record<Beat, number> = { acc: 3000, time: 2400, streak: 2700, sum: 0 };
+/** How long the accuracy and time numbers take to count up. Their sounds are recorded to match. */
+const COUNT_MS = { acc: 1600, time: 1300 };
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 /** Counts from `from` up to `to` once it mounts. With `still` (reduced motion) it simply shows `to`. */
@@ -554,8 +557,12 @@ function Results({ r, id }: { r: Result; id: string }) {
   // Sounds, one per moment. They follow the Sound setting (the speaker in the lesson's top bar).
   useEffect(() => {
     if (reduce || !r.passed) return;
-    if (beat === "acc") { playBeat(); const t = setTimeout(playFinish, 1000); return () => clearTimeout(t); }
-    if (beat === "time") playBeat();
+    if (beat === "acc") {
+      playBeat("accuracy");
+      const t = setTimeout(playFinish, COUNT_MS.acc - FINISH_HIT_MS); // the big hit lands as the number does
+      return () => clearTimeout(t);
+    }
+    if (beat === "time") playBeat("time");
     if (beat === "streak") playFlame();
     if (beat === "sum") { const ts = [0, 420, 840].slice(0, r.streakExtended ? 3 : 2).map((d) => setTimeout(playTile, d)); return () => ts.forEach(clearTimeout); }
   }, [beat, reduce, r.passed, r.streakExtended]);
@@ -644,7 +651,7 @@ function Results({ r, id }: { r: Result; id: string }) {
 const beatMotion = (still: boolean) => (still ? {} : { initial: { opacity: 0, y: 14, scale: 0.96 }, animate: { opacity: 1, y: 0, scale: 1 }, exit: { opacity: 0, y: -14, scale: 0.96 }, transition: { duration: 0.45, ease: EASE } });
 
 function AccuracyBeat({ pct, still }: { pct: number; still: boolean }) {
-  const n = useCount(pct, 1600, still);
+  const n = useCount(pct, COUNT_MS.acc, still);
   return (
     <motion.div className="flex flex-col items-center" {...beatMotion(still)}>
       <ProgressRing value={pct / 100} size={150} stroke={9} tone="sage" label={`${pct}% accuracy`}>
@@ -656,7 +663,7 @@ function AccuracyBeat({ pct, still }: { pct: number; still: boolean }) {
 }
 
 function TimeBeat({ seconds, still }: { seconds: number; still: boolean }) {
-  const n = useCount(Math.round(seconds), 1300, still);
+  const n = useCount(Math.round(seconds), COUNT_MS.time, still);
   return (
     <motion.div className="flex flex-col items-center" {...beatMotion(still)}>
       <ClockMark size={92} />
