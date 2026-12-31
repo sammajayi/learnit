@@ -55,6 +55,7 @@ Make staying committed to a goal more fun: forgive one missed day, remember why 
 | Evening reminder when a stake is at risk | 20 Dec 2026 |
 | Optional lives mode: a limited number of lives per session that learners can switch on | 9 Jan 2027 |
 | Length bonus switched on: bonus reserve funded and rates set for 14 and 30 day challenges, with the bonus shown before staking | 9 Jan 2027 |
+| 1v1 challenges: learners can challenge another verified learner to a head-to-head streak | 17 Jan 2027 |
 | Two full challenge cycles run end to end, finalised and paid out on-chain | 24 Jan 2027 |
 
 Design notes:
